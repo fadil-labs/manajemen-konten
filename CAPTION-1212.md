@@ -29,7 +29,7 @@ Vertical 9:16, realistic handheld smartphone footage. A sleek 32-inch bezel-less
 
 - **🎙️ Voice Over:**
 Gaya suara: wanita, santai, tempo sedikit cepat, ramah — seperti teman sendiri yang merekomendasikan. Rekam sendiri atau pakai TTS di CapCut (jangan minta Veo membuat suara). Teks siap baca:
-"Kamar 3x3 tetap bisa punya bioskop. TV 32 inci Samsung ini tipis, bezel-less, tinggal taruh di meja. Cek keranjang kuning"
+"Kamar 3x3 tetap bisa punya bioskop. TV 32 inci Samsung ini tipis, bezel-less, tinggal taruh di meja. Cek keranjang kuning."
 
 - **✏️ Display Text:**
 Hook (0–3 detik, teks besar tebal, tengah-atas, warna kontras): "KAMAR 3×3 JADI BIOSKOP"
@@ -55,7 +55,7 @@ Vertical 9:16, realistic handheld smartphone footage. A sleek 32-inch bezel-less
 
 - **🎙️ Voice Over:**
 Gaya suara: wanita, santai, tempo sedikit cepat, ramah — seperti teman sendiri yang merekomendasikan. Rekam sendiri atau pakai TTS di CapCut (jangan minta Veo membuat suara). Teks siap baca:
-"Kamar 3x3 tetap bisa punya bioskop. TV 32 inci Samsung ini tipis, bezel-less, tinggal taruh di meja. Cek keranjang kuning Resolusi HD 1366 kali 768, jernih dari sudut mana pun kamu duduk."
+"Kamar 3x3 tetap bisa punya bioskop. TV 32 inci Samsung ini tipis, bezel-less, tinggal taruh di meja. Cek keranjang kuning. Resolusi HD 1366 kali 768, jernih dari sudut mana pun kamu duduk."
 
 - **✏️ Display Text:**
 Hook (0–3 detik, teks besar tebal, tengah-atas, warna kontras): "KAMAR 3×3 JADI BIOSKOP"
@@ -91,7 +91,7 @@ Vertical 9:16, realistic handheld smartphone footage. A white top-load washing m
 
 - **🎙️ Voice Over:**
 Gaya suara: wanita, santai, tempo sedikit cepat, ramah — seperti teman sendiri yang merekomendasikan. Rekam sendiri atau pakai TTS di CapCut (jangan minta Veo membuat suara). Teks siap baca:
-"Selimut tebal, seprai, sarung bantal — muat semua satu kali cuci, langsung wangi. Samsung WA80H 8kg. Keranjang kuning"
+"Selimut tebal, seprai, sarung bantal — muat semua satu kali cuci, langsung wangi. Samsung WA80H 8kg. Keranjang kuning."
 
 - **✏️ Display Text:**
 Hook (0–3 detik, teks besar tebal, tengah-atas, warna kontras): "SELIMUT TEBAL? MUAT."
@@ -117,7 +117,7 @@ Vertical 9:16, realistic handheld smartphone footage. A white top-load washing m
 
 - **🎙️ Voice Over:**
 Gaya suara: wanita, santai, tempo sedikit cepat, ramah — seperti teman sendiri yang merekomendasikan. Rekam sendiri atau pakai TTS di CapCut (jangan minta Veo membuat suara). Teks siap baca:
-"Selimut tebal, seprai, sarung bantal — muat semua satu kali cuci, langsung wangi. Samsung WA80H 8kg. Keranjang kuning Top load — isi dari atas, punggung tetap nyaman."
+"Selimut tebal, seprai, sarung bantal — muat semua satu kali cuci, langsung wangi. Samsung WA80H 8kg. Keranjang kuning. Top load — isi dari atas, punggung tetap nyaman."
 
 - **✏️ Display Text:**
 Hook (0–3 detik, teks besar tebal, tengah-atas, warna kontras): "SELIMUT TEBAL? MUAT."
@@ -153,7 +153,7 @@ Vertical 9:16, realistic handheld smartphone footage. A thick 10 cm foam mattres
 
 - **🎙️ Voice Over:**
 Gaya suara: wanita, santai, tempo sedikit cepat, ramah — seperti teman sendiri yang merekomendasikan. Rekam sendiri atau pakai TTS di CapCut (jangan minta Veo membuat suara). Teks siap baca:
-"Kasur busa muat 3 orang — ukuran 180x140x10 cm, tebal, empuk, langsung pakai. Cek keranjang kuning"
+"Kasur busa muat 3 orang — ukuran 180x140x10 cm, tebal, empuk, langsung pakai. Cek keranjang kuning."
 
 - **✏️ Display Text:**
 Hook (0–3 detik, teks besar tebal, tengah-atas, warna kontras): "MUAT 3 ORANG!"
@@ -179,7 +179,7 @@ Vertical 9:16, realistic handheld smartphone footage. A thick 10 cm foam mattres
 
 - **🎙️ Voice Over:**
 Gaya suara: wanita, santai, tempo sedikit cepat, ramah — seperti teman sendiri yang merekomendasikan. Rekam sendiri atau pakai TTS di CapCut (jangan minta Veo membuat suara). Teks siap baca:
-"Kasur busa muat 3 orang — ukuran 180x140x10 cm, tebal, empuk, langsung pakai. Cek keranjang kuning Busa setebal 10 senti — empuk, tapi tetap padat."
+"Kasur busa muat 3 orang — ukuran 180x140x10 cm, tebal, empuk, langsung pakai. Cek keranjang kuning. Busa setebal 10 senti — empuk, tapi tetap padat."
 
 - **✏️ Display Text:**
 Hook (0–3 detik, teks besar tebal, tengah-atas, warna kontras): "MUAT 3 ORANG!"
@@ -339,7 +339,7 @@ Vertical 9:16, realistic handheld smartphone footage. Side profile close-up of a
 
 - **🎙️ Voice Over:**
 Gaya suara: wanita, santai, tempo sedikit cepat, ramah — seperti teman sendiri yang merekomendasikan. Rekam sendiri atau pakai TTS di CapCut (jangan minta Veo membuat suara). Teks siap baca:
-"Busa setebal 10 cm — tidur gak ngerasain lantai lagi. Empuk tapi tetap padat. Kasur busa 180x140. Keranjang kuning"
+"Busa setebal 10 cm — tidur gak ngerasain lantai lagi. Empuk tapi tetap padat. Kasur busa 180x140. Keranjang kuning."
 
 - **✏️ Display Text:**
 Hook (0–3 detik, teks besar tebal, tengah-atas, warna kontras): "TIDUR GAK KERASAN LANTAI"
@@ -365,7 +365,7 @@ Vertical 9:16, realistic handheld smartphone footage. Side profile close-up of a
 
 - **🎙️ Voice Over:**
 Gaya suara: wanita, santai, tempo sedikit cepat, ramah — seperti teman sendiri yang merekomendasikan. Rekam sendiri atau pakai TTS di CapCut (jangan minta Veo membuat suara). Teks siap baca:
-"Busa setebal 10 cm — tidur gak ngerasain lantai lagi. Empuk tapi tetap padat. Kasur busa 180x140. Keranjang kuning Badan melayang, bukan tenggelam ke lantai."
+"Busa setebal 10 cm — tidur gak ngerasain lantai lagi. Empuk tapi tetap padat. Kasur busa 180x140. Keranjang kuning. Badan melayang, bukan tenggelam ke lantai."
 
 - **✏️ Display Text:**
 Hook (0–3 detik, teks besar tebal, tengah-atas, warna kontras): "TIDUR GAK KERASAN LANTAI"
@@ -525,7 +525,7 @@ Vertical 9:16, realistic handheld smartphone footage. In a small student boardin
 
 - **🎙️ Voice Over:**
 Gaya suara: wanita, santai, tempo sedikit cepat, ramah — seperti teman sendiri yang merekomendasikan. Rekam sendiri atau pakai TTS di CapCut (jangan minta Veo membuat suara). Teks siap baca:
-"Kamar kos butuh kasur praktis: 180x140 cm, tanpa rangka, langsung pakai. Buka bungkus, langsung tidur. Keranjang kuning"
+"Kamar kos butuh kasur praktis: 180x140 cm, tanpa rangka, langsung pakai. Buka bungkus, langsung tidur. Keranjang kuning."
 
 - **✏️ Display Text:**
 Hook (0–3 detik, teks besar tebal, tengah-atas, warna kontras): "ANAK KOS WAJIB PUNYA"
@@ -551,7 +551,7 @@ Vertical 9:16, realistic handheld smartphone footage. In a small student boardin
 
 - **🎙️ Voice Over:**
 Gaya suara: wanita, santai, tempo sedikit cepat, ramah — seperti teman sendiri yang merekomendasikan. Rekam sendiri atau pakai TTS di CapCut (jangan minta Veo membuat suara). Teks siap baca:
-"Kamar kos butuh kasur praktis: 180x140 cm, tanpa rangka, langsung pakai. Buka bungkus, langsung tidur. Keranjang kuning Tanpa rangka — buka bungkus, langsung pakai."
+"Kamar kos butuh kasur praktis: 180x140 cm, tanpa rangka, langsung pakai. Buka bungkus, langsung tidur. Keranjang kuning. Tanpa rangka — buka bungkus, langsung pakai."
 
 - **✏️ Display Text:**
 Hook (0–3 detik, teks besar tebal, tengah-atas, warna kontras): "ANAK KOS WAJIB PUNYA"
@@ -649,7 +649,7 @@ Vertical 9:16, realistic handheld smartphone footage. Hands toss a small load of
 
 - **🎙️ Voice Over:**
 Gaya suara: wanita, santai, tempo sedikit cepat, ramah — seperti teman sendiri yang merekomendasikan. Rekam sendiri atau pakai TTS di CapCut (jangan minta Veo membuat suara). Teks siap baca:
-"Cucian mendadak? Quick Wash siap — baju kerja besok pagi beres malam ini. Samsung WA80H. Klik keranjang kuning"
+"Cucian mendadak? Quick Wash siap — baju kerja besok pagi beres malam ini. Samsung WA80H. Klik keranjang kuning."
 
 - **✏️ Display Text:**
 Hook (0–3 detik, teks besar tebal, tengah-atas, warna kontras): "CUCIAN MENDADAK? BERES"
@@ -675,7 +675,7 @@ Vertical 9:16, realistic handheld smartphone footage. Hands toss a small load of
 
 - **🎙️ Voice Over:**
 Gaya suara: wanita, santai, tempo sedikit cepat, ramah — seperti teman sendiri yang merekomendasikan. Rekam sendiri atau pakai TTS di CapCut (jangan minta Veo membuat suara). Teks siap baca:
-"Cucian mendadak? Quick Wash siap — baju kerja besok pagi beres malam ini. Samsung WA80H. Klik keranjang kuning Baju kerja besok pagi, beres malam ini."
+"Cucian mendadak? Quick Wash siap — baju kerja besok pagi beres malam ini. Samsung WA80H. Klik keranjang kuning. Baju kerja besok pagi, beres malam ini."
 
 - **✏️ Display Text:**
 Hook (0–3 detik, teks besar tebal, tengah-atas, warna kontras): "CUCIAN MENDADAK? BERES"
@@ -773,7 +773,7 @@ Vertical 9:16, realistic handheld smartphone footage. A hand holds a smartphone 
 
 - **🎙️ Voice Over:**
 Gaya suara: wanita, santai, tempo sedikit cepat, ramah — seperti teman sendiri yang merekomendasikan. Rekam sendiri atau pakai TTS di CapCut (jangan minta Veo membuat suara). Teks siap baca:
-"Bosan nonton di HP? Layar 32 inci beda jauh rasanya. Buat iPhone ada AirPlay, langsung cast. Keranjang kuning"
+"Bosan nonton di HP? Layar 32 inci beda jauh rasanya. Buat iPhone ada AirPlay, langsung cast. Keranjang kuning."
 
 - **✏️ Display Text:**
 Hook (0–3 detik, teks besar tebal, tengah-atas, warna kontras): "HP JADI LAYAR BESAR"
@@ -799,7 +799,7 @@ Vertical 9:16, realistic handheld smartphone footage. A hand holds a smartphone 
 
 - **🎙️ Voice Over:**
 Gaya suara: wanita, santai, tempo sedikit cepat, ramah — seperti teman sendiri yang merekomendasikan. Rekam sendiri atau pakai TTS di CapCut (jangan minta Veo membuat suara). Teks siap baca:
-"Bosan nonton di HP? Layar 32 inci beda jauh rasanya. Buat iPhone ada AirPlay, langsung cast. Keranjang kuning Buat iPhone ada AirPlay — satu ketuk, langsung nge-cast."
+"Bosan nonton di HP? Layar 32 inci beda jauh rasanya. Buat iPhone ada AirPlay, langsung cast. Keranjang kuning. Buat iPhone ada AirPlay — satu ketuk, langsung nge-cast."
 
 - **✏️ Display Text:**
 Hook (0–3 detik, teks besar tebal, tengah-atas, warna kontras): "HP JADI LAYAR BESAR"
@@ -959,7 +959,7 @@ Vertical 9:16, realistic handheld smartphone footage. Hands tie a red ribbon aro
 
 - **🎙️ Voice Over:**
 Gaya suara: wanita, santai, tempo sedikit cepat, ramah — seperti teman sendiri yang merekomendasikan. Rekam sendiri atau pakai TTS di CapCut (jangan minta Veo membuat suara). Teks siap baca:
-"Kado akhir tahun yang kepakai tiap hari — TV smart Samsung 32 inci. Stok & voucher 12.12 di keranjang kuning"
+"Kado akhir tahun yang kepakai tiap hari — TV smart Samsung 32 inci. Stok & voucher 12.12 di keranjang kuning."
 
 - **✏️ Display Text:**
 Hook (0–3 detik, teks besar tebal, tengah-atas, warna kontras): "KADO YANG DIPAKAI TIAP HARI"
@@ -985,7 +985,7 @@ Vertical 9:16, realistic handheld smartphone footage. Hands tie a red ribbon aro
 
 - **🎙️ Voice Over:**
 Gaya suara: wanita, santai, tempo sedikit cepat, ramah — seperti teman sendiri yang merekomendasikan. Rekam sendiri atau pakai TTS di CapCut (jangan minta Veo membuat suara). Teks siap baca:
-"Kado akhir tahun yang kepakai tiap hari — TV smart Samsung 32 inci. Stok & voucher 12.12 di keranjang kuning Stok aman, voucher 12.12 tinggal klaim di keranjang."
+"Kado akhir tahun yang kepakai tiap hari — TV smart Samsung 32 inci. Stok & voucher 12.12 di keranjang kuning. Stok aman, voucher 12.12 tinggal klaim di keranjang."
 
 - **✏️ Display Text:**
 Hook (0–3 detik, teks besar tebal, tengah-atas, warna kontras): "KADO YANG DIPAKAI TIAP HARI"
@@ -1021,7 +1021,7 @@ Vertical 9:16, realistic handheld smartphone footage. The empty washing machine 
 
 - **🎙️ Voice Over:**
 Gaya suara: wanita, santai, tempo sedikit cepat, ramah — seperti teman sendiri yang merekomendasikan. Rekam sendiri atau pakai TTS di CapCut (jangan minta Veo membuat suara). Teks siap baca:
-"Eco Tub Clean jaga tabung tetap bersih & wangi — cucian gak bau apek lagi. Samsung WA80H. Klik keranjang kuning"
+"Eco Tub Clean jaga tabung tetap bersih & wangi — cucian gak bau apek lagi. Samsung WA80H. Klik keranjang kuning."
 
 - **✏️ Display Text:**
 Hook (0–3 detik, teks besar tebal, tengah-atas, warna kontras): "CUCIAN GAK BAU APEK"
@@ -1047,7 +1047,7 @@ Vertical 9:16, realistic handheld smartphone footage. The empty washing machine 
 
 - **🎙️ Voice Over:**
 Gaya suara: wanita, santai, tempo sedikit cepat, ramah — seperti teman sendiri yang merekomendasikan. Rekam sendiri atau pakai TTS di CapCut (jangan minta Veo membuat suara). Teks siap baca:
-"Eco Tub Clean jaga tabung tetap bersih & wangi — cucian gak bau apek lagi. Samsung WA80H. Klik keranjang kuning Eco Tub Clean jaga tabung tetap bersih dan wangi."
+"Eco Tub Clean jaga tabung tetap bersih & wangi — cucian gak bau apek lagi. Samsung WA80H. Klik keranjang kuning. Eco Tub Clean jaga tabung tetap bersih dan wangi."
 
 - **✏️ Display Text:**
 Hook (0–3 detik, teks besar tebal, tengah-atas, warna kontras): "CUCIAN GAK BAU APEK"
@@ -1207,7 +1207,7 @@ Vertical 9:16, realistic handheld smartphone footage. Close-up of clothes tumbli
 
 - **🎙️ Voice Over:**
 Gaya suara: wanita, santai, tempo sedikit cepat, ramah — seperti teman sendiri yang merekomendasikan. Rekam sendiri atau pakai TTS di CapCut (jangan minta Veo membuat suara). Teks siap baca:
-"Jendela tempered glass kelihatan cucian muter, tetap awet. Panel dual cluster gampang dipencet. Samsung WA80H — kuning"
+"Jendela tempered glass kelihatan cucian muter, tetap awet. Panel dual cluster gampang dipencet. Samsung WA80H — kuning."
 
 - **✏️ Display Text:**
 Hook (0–3 detik, teks besar tebal, tengah-atas, warna kontras): "KACA KUAT, PANEL MUDAH"
@@ -1233,7 +1233,7 @@ Vertical 9:16, realistic handheld smartphone footage. Close-up of clothes tumbli
 
 - **🎙️ Voice Over:**
 Gaya suara: wanita, santai, tempo sedikit cepat, ramah — seperti teman sendiri yang merekomendasikan. Rekam sendiri atau pakai TTS di CapCut (jangan minta Veo membuat suara). Teks siap baca:
-"Jendela tempered glass kelihatan cucian muter, tetap awet. Panel dual cluster gampang dipencet. Samsung WA80H — kuning Kaca tempered glass — lihat cucian muter sambil tetap awet."
+"Jendela tempered glass kelihatan cucian muter, tetap awet. Panel dual cluster gampang dipencet. Samsung WA80H — kuning. Kaca tempered glass — lihat cucian muter sambil tetap awet."
 
 - **✏️ Display Text:**
 Hook (0–3 detik, teks besar tebal, tengah-atas, warna kontras): "KACA KUAT, PANEL MUDAH"
@@ -1455,7 +1455,7 @@ Vertical 9:16, realistic handheld smartphone footage. A child's small hands (onl
 
 - **🎙️ Voice Over:**
 Gaya suara: wanita, santai, tempo sedikit cepat, ramah — seperti teman sendiri yang merekomendasikan. Rekam sendiri atau pakai TTS di CapCut (jangan minta Veo membuat suara). Teks siap baca:
-"Kamar anak butuh kasur aman — tanpa sudut besi, empuk di mana-mana. Ukuran 180x140 cm. Cek keranjang kuning"
+"Kamar anak butuh kasur aman — tanpa sudut besi, empuk di mana-mana. Ukuran 180x140 cm. Cek keranjang kuning."
 
 - **✏️ Display Text:**
 Hook (0–3 detik, teks besar tebal, tengah-atas, warna kontras): "AMAN UNTUK KAMAR ANAK"
@@ -1481,7 +1481,7 @@ Vertical 9:16, realistic handheld smartphone footage. A child's small hands pres
 
 - **🎙️ Voice Over:**
 Gaya suara: wanita, santai, tempo sedikit cepat, ramah — seperti teman sendiri yang merekomendasikan. Rekam sendiri atau pakai TTS di CapCut (jangan minta Veo membuat suara). Teks siap baca:
-"Kamar anak butuh kasur aman — tanpa sudut besi, empuk di mana-mana. Ukuran 180x140 cm. Cek keranjang kuning Tanpa sudut besi — empuk di mana-mana."
+"Kamar anak butuh kasur aman — tanpa sudut besi, empuk di mana-mana. Ukuran 180x140 cm. Cek keranjang kuning. Tanpa sudut besi — empuk di mana-mana."
 
 - **✏️ Display Text:**
 Hook (0–3 detik, teks besar tebal, tengah-atas, warna kontras): "AMAN UNTUK KAMAR ANAK"
@@ -1517,7 +1517,7 @@ Vertical 9:16, realistic handheld smartphone footage. Extreme close-up sliding a
 
 - **🎙️ Voice Over:**
 Gaya suara: wanita, santai, tempo sedikit cepat, ramah — seperti teman sendiri yang merekomendasikan. Rekam sendiri atau pakai TTS di CapCut (jangan minta Veo membuat suara). Teks siap baca:
-"Bezel-less — dari depan, layar doang yang kelihatan. TV 32 Samsung cocok di meja maupun dinding. Promo 12.12, kuning"
+"Bezel-less — dari depan, layar doang yang kelihatan. TV 32 Samsung cocok di meja maupun dinding. Promo 12.12, kuning."
 
 - **✏️ Display Text:**
 Hook (0–3 detik, teks besar tebal, tengah-atas, warna kontras): "DARI DEPAN, CUMA LAYAR"
@@ -1543,7 +1543,7 @@ Vertical 9:16, realistic handheld smartphone footage. Extreme close-up slides al
 
 - **🎙️ Voice Over:**
 Gaya suara: wanita, santai, tempo sedikit cepat, ramah — seperti teman sendiri yang merekomendasikan. Rekam sendiri atau pakai TTS di CapCut (jangan minta Veo membuat suara). Teks siap baca:
-"Bezel-less — dari depan, layar doang yang kelihatan. TV 32 Samsung cocok di meja maupun dinding. Promo 12.12, kuning Tipis, elegan — cocok di meja maupun dinding."
+"Bezel-less — dari depan, layar doang yang kelihatan. TV 32 Samsung cocok di meja maupun dinding. Promo 12.12, kuning. Tipis, elegan — cocok di meja maupun dinding."
 
 - **✏️ Display Text:**
 Hook (0–3 detik, teks besar tebal, tengah-atas, warna kontras): "DARI DEPAN, CUMA LAYAR"
@@ -1641,7 +1641,7 @@ Vertical 9:16, realistic handheld smartphone footage. Hands tear open the plasti
 
 - **🎙️ Voice Over:**
 Gaya suara: wanita, santai, tempo sedikit cepat, ramah — seperti teman sendiri yang merekomendasikan. Rekam sendiri atau pakai TTS di CapCut (jangan minta Veo membuat suara). Teks siap baca:
-"Buka bungkus, langsung tidur — gak perlu rangka, gak perlu nunggu. Kasur busa tebal 10 cm. Klik keranjang kuning"
+"Buka bungkus, langsung tidur — gak perlu rangka, gak perlu nunggu. Kasur busa tebal 10 cm. Klik keranjang kuning."
 
 - **✏️ Display Text:**
 Hook (0–3 detik, teks besar tebal, tengah-atas, warna kontras): "BUKA, LANGSUNG TIDUR"
@@ -1667,7 +1667,7 @@ Vertical 9:16, realistic handheld smartphone footage. Hands tear open the plasti
 
 - **🎙️ Voice Over:**
 Gaya suara: wanita, santai, tempo sedikit cepat, ramah — seperti teman sendiri yang merekomendasikan. Rekam sendiri atau pakai TTS di CapCut (jangan minta Veo membuat suara). Teks siap baca:
-"Buka bungkus, langsung tidur — gak perlu rangka, gak perlu nunggu. Kasur busa tebal 10 cm. Klik keranjang kuning Gak perlu rangka, gak perlu nunggu — langsung tidur."
+"Buka bungkus, langsung tidur — gak perlu rangka, gak perlu nunggu. Kasur busa tebal 10 cm. Klik keranjang kuning. Gak perlu rangka, gak perlu nunggu — langsung tidur."
 
 - **✏️ Display Text:**
 Hook (0–3 detik, teks besar tebal, tengah-atas, warna kontras): "BUKA, LANGSUNG TIDUR"
@@ -1703,7 +1703,7 @@ Vertical 9:16, realistic handheld smartphone footage. Quick setup sequence: hand
 
 - **🎙️ Voice Over:**
 Gaya suara: wanita, santai, tempo sedikit cepat, ramah — seperti teman sendiri yang merekomendasikan. Rekam sendiri atau pakai TTS di CapCut (jangan minta Veo membuat suara). Teks siap baca:
-"Colok, sambung Wi-Fi, langsung nonton — setup-nya cuma 2 menit. TV smart Samsung 32 inci. Promo 12.12 di kuning"
+"Colok, sambung Wi-Fi, langsung nonton — setup-nya cuma 2 menit. TV smart Samsung 32 inci. Promo 12.12 di kuning."
 
 - **✏️ Display Text:**
 Hook (0–3 detik, teks besar tebal, tengah-atas, warna kontras): "SETTING CUMA 2 MENIT"
@@ -1729,7 +1729,7 @@ Vertical 9:16, realistic handheld smartphone footage. Quick setup sequence: hand
 
 - **🎙️ Voice Over:**
 Gaya suara: wanita, santai, tempo sedikit cepat, ramah — seperti teman sendiri yang merekomendasikan. Rekam sendiri atau pakai TTS di CapCut (jangan minta Veo membuat suara). Teks siap baca:
-"Colok, sambung Wi-Fi, langsung nonton — setup-nya cuma 2 menit. TV smart Samsung 32 inci. Promo 12.12 di kuning Colok, sambung Wi-Fi, langsung nonton — dua menit cukup."
+"Colok, sambung Wi-Fi, langsung nonton — setup-nya cuma 2 menit. TV smart Samsung 32 inci. Promo 12.12 di kuning. Colok, sambung Wi-Fi, langsung nonton — dua menit cukup."
 
 - **✏️ Display Text:**
 Hook (0–3 detik, teks besar tebal, tengah-atas, warna kontras): "SETTING CUMA 2 MENIT"
@@ -1827,7 +1827,7 @@ Vertical 9:16, realistic handheld smartphone footage. The thick foam mattress is
 
 - **🎙️ Voice Over:**
 Gaya suara: wanita, santai, tempo sedikit cepat, ramah — seperti teman sendiri yang merekomendasikan. Rekam sendiri atau pakai TTS di CapCut (jangan minta Veo membuat suara). Teks siap baca:
-"Terakhir sebelum 12.12 — kasur busa tebal 10 cm, muat 3 orang, langsung pakai. Harga promo tinggal di keranjang kuning"
+"Terakhir sebelum 12.12 — kasur busa tebal 10 cm, muat 3 orang, langsung pakai. Harga promo tinggal di keranjang kuning."
 
 - **✏️ Display Text:**
 Hook (0–3 detik, teks besar tebal, tengah-atas, warna kontras): "PENUTUP SEBELUM 12.12"
@@ -1853,7 +1853,7 @@ Vertical 9:16, realistic handheld smartphone footage. The thick foam mattress is
 
 - **🎙️ Voice Over:**
 Gaya suara: wanita, santai, tempo sedikit cepat, ramah — seperti teman sendiri yang merekomendasikan. Rekam sendiri atau pakai TTS di CapCut (jangan minta Veo membuat suara). Teks siap baca:
-"Terakhir sebelum 12.12 — kasur busa tebal 10 cm, muat 3 orang, langsung pakai. Harga promo tinggal di keranjang kuning Harga promo tinggal di keranjang kuning — jangan kelewatan."
+"Terakhir sebelum 12.12 — kasur busa tebal 10 cm, muat 3 orang, langsung pakai. Harga promo tinggal di keranjang kuning. Harga promo tinggal di keranjang kuning — jangan kelewatan."
 
 - **✏️ Display Text:**
 Hook (0–3 detik, teks besar tebal, tengah-atas, warna kontras): "PENUTUP SEBELUM 12.12"
