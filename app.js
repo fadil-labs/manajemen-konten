@@ -80,18 +80,24 @@
 
   /* ---------- STUDIO ---------- */
   const PROMPT_LABELS = {
-    konsep: '🧠 Konsep Konten AI',
-    durasi: '⏱️ Petunjuk Durasi',
-    visual: '🎬 Petunjuk Visual (paste ke Google Flow)',
-    voiceover: '🎙️ Petunjuk Voice Over',
-    displayText: '✏️ Petunjuk Display Text',
+    fokus: '🎯 Fokus',
+    visual: '🎬 Petunjuk Visual',
+    voiceover: '🎙️ Voice Over (per segmen)',
+    talent: '🧑 Talent',
+    produk: '📦 Produk & Spesifikasi',
+    displayText: '✏️ Display Text',
     negative: '🚫 Negative Prompt',
   };
 
+  // Urutan tempel ke Flow persis contoh terbukti: fokus → visual → VO → talent → produk
+  const FLOW_ORDER = ['fokus', 'visual', 'voiceover', 'talent', 'produk'];
+
   function fullPrompt(p) {
-    return Object.entries(PROMPT_LABELS)
-      .map(([k, label]) => `${label}:\n${p[k]}`)
-      .join('\n\n———\n\n');
+    return FLOW_ORDER.map((k) => p[k]).join('\n\n');
+  }
+
+  function fullPromptWithNegative(p) {
+    return fullPrompt(p) + '\n\n' + p.negative;
   }
 
   function promptDetails(item, key, title) {
@@ -108,7 +114,7 @@
       <details class="prompt-box">
         <summary>${title}</summary>
         <div class="pfields">${fields}</div>
-        <button class="btn copy" data-copy="${key}full" data-id="${item.id}">📋 Salin semua bagian sekaligus</button>
+        <button class="btn copy" data-copy="${key}full" data-id="${item.id}">📋 Salin semua (siap tempel ke Flow)</button>
       </details>`;
   }
 
@@ -134,8 +140,8 @@
         <div class="btn-row">
           <button class="btn copy" data-copy="caption" data-id="${item.id}">📋 Salin Caption</button>
         </div>
-        ${promptDetails(item, 'prompt10', '🤖 Prompt 10 Detik — lengkap (6 bagian)')}
-        ${promptDetails(item, 'prompt15', '🤖 Prompt 15 Detik — lengkap (6 bagian)')}
+        ${promptDetails(item, 'prompt10', '🤖 Prompt 10 Detik — format terbukti Flow')}
+        ${promptDetails(item, 'prompt15', '🤖 Prompt 15 Detik — format terbukti Flow')}
       </div>`;
   }
 
@@ -283,8 +289,8 @@
       if (!item) return;
       const kind = btn.dataset.copy;
       if (kind === 'caption') copyText(fullCaption(item), 'Caption #' + item.id + ' tersalin!');
-      if (kind === 'p10' || kind === 'prompt10full') copyText(fullPrompt(item.prompt10), 'Prompt 10 detik #' + item.id + ' (6 bagian) tersalin!');
-      if (kind === 'p15' || kind === 'prompt15full') copyText(fullPrompt(item.prompt15), 'Prompt 15 detik #' + item.id + ' (6 bagian) tersalin!');
+      if (kind === 'p10' || kind === 'prompt10full') copyText(fullPromptWithNegative(item.prompt10), 'Prompt 10 detik #' + item.id + ' (format Flow + negative) tersalin!');
+      if (kind === 'p15' || kind === 'prompt15full') copyText(fullPromptWithNegative(item.prompt15), 'Prompt 15 detik #' + item.id + ' (format Flow + negative) tersalin!');
       if (kind === 'field') {
         const p = item[btn.dataset.key];
         copyText(p[btn.dataset.field], PROMPT_LABELS[btn.dataset.field].replace(/^\S+\s/, '') + ' #' + item.id + ' tersalin!');

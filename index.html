@@ -108,34 +108,39 @@
         <ol>
           <li><b>Studio</b> → pilih konten berikutnya → <b>Salin Caption</b> dan <b>Salin Prompt 10s/15s</b>.</li>
           <li><b>Google Flow</b> → paste prompt → generate. (Akun via Simphony AI — silakan pakai akun yang sedang aktif.)</li>
-          <li>Video jadi → edit cepat di CapCut: <b>tempel teks VO</b> (rekam suara sendiri atau TTS), <b>tambahkan display text</b> (hook 0–3 detik + CTA terakhir), musik trending pelan, <b>overlay foto produk asli</b> 2–3 detik, potong ke 10/15 detik.</li>
+          <li>Video jadi → edit cepat di CapCut: <b>cek VO</b> dari Flow (kalau kurang pas, ganti dengan rekaman/TTS sendiri — teksnya sama), <b>tambahkan display text</b> (hook 0–2 detik + CTA 3 detik terakhir), musik trending pelan, <b>overlay foto produk asli</b> 2–3 detik, potong ke 10/15 detik.</li>
           <li>Upload ke TikTok → paste caption yang sudah disalin → tag produk di keranjang kuning → posting di jam jadwal.</li>
           <li>Kembali ke <b>Studio</b> → ubah status jadi <b>Sudah posting</b> → isi views &amp; komisi di <b>Tracker</b> (isi saat video sudah jalan 24 jam).</li>
         </ol>
+
+        <h3>🧩 Format prompt terbukti (Google Flow)</h3>
+        <p>Setiap prompt di Studio ditulis ulang mengikuti format yang <b>sudah terbukti menghasilkan video super realistis</b> di Google Flow. Urutannya selalu sama:</p>
+        <ol>
+          <li><b>🎯 Fokus</b> — satu baris judul tema konten.</li>
+          <li><b>🎬 Petunjuk Visual</b> — instruksi aksi per segmen waktu (mis. <i>• Petunjuk Visual Hook (0–2 detik): …</i>). Prompt 15 detik punya beat visual tambahan untuk 2–12 detik.</li>
+          <li><b>🎙️ Voice Over per segmen</b> — baris ber-timestamp: <i>0–2 (Hook) → 2–7 (Body) → 7–10 (CTA)</i> untuk 10 detik; <i>0–2 → 2–12 → 12–15</i> untuk 15 detik. Flow membacakan langsung.</li>
+          <li><b>🧑 Talent</b> — referensi foto talent + deskripsi penampilan (mamih close up.png).</li>
+          <li><b>📦 Produk &amp; Spesifikasi</b> — nama produk + daftar spesifikasi lengkap supaya bentuk &amp; fitur produk akurat.</li>
+        </ol>
+        <p><b>Cara pakai:</b> tombol <b>📋 Salin semua (siap tempel ke Flow)</b> menyalin urutan di atas + negative prompt di akhir — sekali tempel, langsung generate. Display text tidak disertakan (ditambahkan di CapCut, lihat bawah).</p>
+        <ul>
+          <li> <b>Tips akurasi produk:</b> upload juga <b>foto produk asli</b> (atau foto dari halaman seller) sebagai gambar referensi di Flow supaya bentuk produk sesuai aslinya.</li>
+          <li> <b>Negative prompt:</b> Google Flow tidak punya kolom khusus — sudah otomatis ditempel di akhir saat Anda pakai "Salin semua". Kalau panel Simphony AI Anda punya kolom "negative", isi kolom itu dengan field 🚫 Negative Prompt.</li>
+          <li> <b>Super realistis:</b> negative prompt anti-CGI (cartoon, 3D render, watermark, distorted hands, dll.) menyertai tiap konten — jangan dihapus.</li>
+        </ul>
 
         <h3>⏱️ Resep durasi 10 &amp; 15 detik di Google Flow</h3>
         <p>Klip Flow/Veo umumnya 4, 6, atau 8 detik per generate. Untuk mencapai durasi target:</p>
         <ul>
           <li><b>10 detik:</b> generate clip 8 detik (pola utama di prompt) → gunakan <b>Extend</b> sampai ~10 detik, <b>atau</b> sambung clip kedua (6+4) di Scenebuilder.</li>
-          <li><b>15 detik:</b> generate clip 8 detik → <b>Extend</b> dua kali / sambung clip kedua (8+6) di Scenebuilder. Prompt 15 detik sudah ditulis berurutan 3 beat — kalau harus split, potong setelah beat kedua.</li>
+          <li><b>15 detik:</b> generate clip 8 detik → <b>Extend</b> dua kali / sambung clip kedua (8+6) di Scenebuilder. Baris VO 15 detik sudah ditulis berurutan 3 beat — kalau harus split, potong setelah beat kedua.</li>
           <li>Generate test dulu dengan durasi pendek sebelum pakai credit penuh. Ubah satu hal saja tiap iterasi.</li>
         </ul>
 
-        <h3>✍️ Formula prompt (dari panduan resmi Google)</h3>
-        <p><b>Subject → Action → Setting → Camera → Light → Sound</b> — satu aksi utama, satu gerakan kamera, sebutkan suaranya. Semua prompt di Studio sudah memakai rumus ini, tinggal pakai.</p>
+        <h3>🎙️ Voice Over &amp; Display Text</h3>
         <ul>
-          <li> Tulis dalam <b>Bahasa Inggris</b> (Veo paling patuh) — teks Indonesia cukup lewat caption TikTok.</li>
-          <li> Semua prompt memakai <b>vertical 9:16, tangan saja tanpa wajah</b> — gaya "smartphone footage" agar terasa nyata.</li>
-          <li> <b>Tips akurasi produk:</b> generate dulu still/foto produk asli (atau foto dari halaman seller) lalu pakai sebagai <b>first frame / ingredients</b> di Flow supaya bentuk produk sesuai aslinya.</li>
-          <li> Prompt diakhiri <b>"No music, no text"</b> — musik &amp; teks ditambahkan di CapCut supaya bebas tren.</li>
-          <li> <b>Negative prompt:</b> Google Flow tidak punya kolom khusus — tempel negative prompt <b>di akhir prompt visual</b> saat generate. Kalau panel Simphony AI Anda punya kolom "negative", isi kolom itu saja.</li>
-          <li> <b>Super realistis:</b> setiap prompt visual sudah disertai penambah realism (handheld micro-shake, sensor noise, warna true-to-life, tanpa color grading sinematik) + negative prompt anti-CGI — jangan dihapus.</li>
-        </ul>
-
-        <h3>🎙️ Voice Over &amp; Display Text (dikerjakan di CapCut)</h3>
-        <ul>
-          <li><b>Voice Over:</b> teks siap baca per durasi (10s ≈ 22 kata, 15s ≈ 35 kata). Rekam suara sendiri dengan gaya santai ATAU pakai TTS wanita — jangan minta Veo membuat suara supaya kualitas &amp; kendali penuh di tangan Anda.</li>
-          <li><b>Display Text:</b> hook besar di 0–3 detik (posisi tengah-atas, kontras tinggi) + CTA 2 detik terakhir dengan panah ke keranjang. Jangan minta Veo menampilkan teks — hasilnya sering salah eja.</li>
+          <li><b>Voice Over:</b> sudah berupa baris ber-timestamp di dalam prompt — Flow membacakannya langsung saat generate. Kalau suara hasil Flow kurang pas, teks yang sama bisa Anda rekam sendiri atau pakai TTS wanita santai di CapCut (ganti audio-nya, jangan generate ulang).</li>
+          <li><b>Display Text:</b> hook besar di 0–2 detik (posisi tengah-atas, kontras tinggi) + CTA 3 detik terakhir dengan panah ke keranjang — tulis sebagai overlay di CapCut, jangan minta Veo menampilkan teks (sering salah eja).</li>
         </ul>
 
         <h3>📏 Aturan main baru (komitmen)</h3>

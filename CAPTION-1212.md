@@ -2,9 +2,9 @@
 
 Untuk @nofiati.ayu · generate 6–11 Des (5/hari) · 12 Des = LIVE
 
-> Setiap konten punya 6 bagian prompt: **Konsep · Durasi · Visual · Voice Over · Display Text · Negative Prompt**.
+> Format prompt terbukti di Google Flow: **Fokus → Petunjuk Visual → Voice Over per segmen → talent → produk + spesifikasi lengkap**.
 
-> Alur: salin **Visual** → paste ke Google Flow (+ negative di akhir/kolom negative) → VO & display text ditambahkan di CapCut.
+> Display text & negative prompt menyertai tiap konten (negative ditempel di akhir saat generate).
 
 ---
 
@@ -17,23 +17,204 @@ Kamar 3x3 tetap bisa punya bioskop. TV 32 inci Samsung ini tipis, bezel-less, ti
 ```
 
 ### Prompt 10 detik
-- **🧠 Konsep:** Demo suasana kamar — angle: "Kamar sempit tetap ada bioskop". Gaya: footage smartphone realistis (bukan avatar), tangan saja tanpa wajah, setting rumah Indonesia natural. Tujuan: menampilkan bukti produk berfungsi lalu mengarahkan ke keranjang kuning. Elemen AI hanya untuk mempercepat produksi — bentuk produk harus cocok dengan foto asli (pakai foto produk sebagai first frame di Flow).
+- **🎯 Fokus:** Fokus Kamar Sempit Tetap Ada Bioskop
 
-- **⏱️ Durasi:** 10 detik · Beat: 0–3s hook visual + teks display muncul → 3–8s demo utama → 8–10s CTA singkat.
-Cara di Google Flow: generate clip 8 detik lalu Extend ±2 detik (atau sambung clip 6+4 di Scenebuilder). Aturan: satu gerakan kamera, satu aksi utama, mulai dan berakhir dengan clean.
+- **🎬 Petunjuk Visual:**
+• Petunjuk Visual Hook (0–2 detik): Rekam tangan menyalakan TV dan menekan tombol YouTube di remot Samsung; layar langsung terbuka tanpa loading.
 
-- **🎬 Visual (paste ke Flow):**
+- **🎙️ Voice Over (per segmen):**
+• 0–2 detik (Hook): "Kamar cuma 3x3 tapi pengen nonton kayak bioskop?"
+• 2–7 detik (Body): "Samsung HE501 32 inci! Bezel-less, tipis, HD jernih — tinggal taruh di meja kamar!"
+• 7–10 detik (CTA): "Stok terbatas, langsung checkout di keranjang kuning bawah!"
+
+- **🧑 Talent:**
+talent = mamih close up.png seoran konten kreator hijabers yang ceria, energik dan meyakinkan mengenakan outfit kantoran
+
+- **📦 Produk & Spesifikasi:**
 ```
-Vertical 9:16, realistic handheld smartphone footage. A sleek 32-inch bezel-less smart TV sits on a wooden desk in a small tidy Indonesian bedroom, screen glowing with a vivid colorful nature scene. A hand enters frame holding a remote and presses once; the scene on screen shifts smoothly. Camera: slow push-in from medium shot toward the screen. Warm evening lamp light, cozy mood. Soft room ambience, faint TV audio, one remote click. No music, no text, no visible faces. Super realistic: vertical 9:16 shot on a modern smartphone with natural handheld micro-shake, authentic material textures, realistic indoor home lighting with subtle sensor noise, natural motion blur, slightly imperfect casual framing like a real customer video, true-to-life colors, no cinematic color grading, no letterbox.
+produk: Samsung 32" HD TV HE501 Smart TV UA32HE501HKXXD
+Display
+-Screen Size: 32"
+-Resolution: 1366 x 768
+-Refresh Rate: 50 Hz
+-DLG: N/A
+-Anti Reflection: N/A
+Video
+-Picture Engine: Hyper Real
+-HDR (High Dynamic Range): HDR
+-HDR 10+: Support
+-Auto HDR Remastering: N/A
+-Contrast: Mega Contrast
+-Viewing Angle: N/A
+-Micro Dimming: Micro Dimming Pro
+-Contrast Enhancer: Contrast Enhancer
+-Motion Technology: N/A
+-Smart Calibration: N/A
+-AI Picture: N/A
+-Picture Upscale: N/A
+-AI Motion Enhancer: N/A
+-Supersize Picture Enhancer: N/A
+-HDR Brightness Optimizer: N/A
+-Color Booster: N/A
+-Filmmaker Mode: N/A
+-EyeComfort Mode: N/A
+Audio
+-Dolby Atmos: N/A
+-Object Tracking Sound: OTS Lite
+-Dolby Decoder: MS12 2ch
+-Q-Symphony: Yes
+-Audio Pre-selection Descriptor: N/A
+-Sound Output (RMS): 20 W
+-Speaker Type: 2ch
+-Active Voice Amplifier: N/A
+-Adaptive Sound: Adaptive Sound
+-360 Audio: N/A
+-AI Sound Controller: N/A
+Smart Service
+-Operating System: Tizen Smart TV
+-Bixby: Yes (Voice Ready)
+-Far-Field Voice Interaction: N/A
+-Built-in Voice Assistant: N/A
+-Works with AI Speaker: N/A
+-Samsung TV Plus: N/A
+-Web Browser: Yes
+-SmartThings Hub / Matter Hub / IoT-Sensor Functionality / Quick Remote: N/A
+-Samsung Health: N/A
+-Universal Guide: N/A
+Smart Feature
+-Multi Device Experience: Mobile to TV, Sound Mirroring, Wireless TV On
+-Multi-View: N/A
+-Apple AirPlay: Yes
+-Daily+: N/A
+-Now brief: N/A
+-Storage Share: N/A
+-Live Translate: N/A
+-Vision AI Companion: N/A
+-Generative Wallpaper: N/A
+-Karaoke Mic: N/A
+-Google Cast: N/A
+Game Feature
+-Auto Game Mode (ALLM): N/A
+-Game Motion Plus: N/A
+-VRR: N/A
+-Dynamic Black EQ: N/A
+-Surround Sound: N/A
+-Super Ultra Wide Game View: N/A
+-Game Bar: N/A
+-MiniMap Zoom: N/A
+-Hue Sync: N/A
+-FreeSync: N/A
+-G-SYNC: N/A
+-HGiG: N/A
+-Gaming Hub: N/A
+-AI Auto Game Mode: N/A
+-AI Gaming Optimizer: N/A
+Tuner/Broadcasting
+-Digital Broadcasting: DVB-T2 (*VN: DVB-T2C)
+-Analog Tuner: Yes
+-2 Tuner: N/A
+-CI (Common Interface): N/A
+-Data Broadcasting: N/A
+-TV Key: N/A
+Connectivity
+-Wi-Fi: Yes (Wi-Fi 5)
+-Bluetooth: Yes (5.3)
+-HDMI: 2
+-HDMI Maximum Input Rate: N/A
+-HDMI Audio Return Channel: eARC
+-One Connect Box: N/A
+-Anynet+ (HDMI-CEC): Yes
+-USB: 1 x USB-A
+-POGO (SlimFit Cam Only): N/A
+-Ethernet (LAN): 1
+-Audio Out (Mini Jack): N/A
+-Digital Audio Out (Optical): N/A
+-RF In (Terrestrial / Cable input / Satellite input): 1 / 1(Common Use for Terrestrial) / 0
+-Ex-Link ( RS-232C ): N/A
+-CI Slot: N/A
+Design
+-Design: Slim Look
+-Bezel Type: 3 Bezel-less
+-Front Color: Black
+-Stand Type: Flat Feet
+-Stand Color: Black
+Additional Feature
+-Auto Rotation: N/A
+-Art Mode: N/A
+-Art Store: N/A
+-Motion Detection: N/A
+-Knox Vault: N/A
+-Embeded POP: No
+-EPG: Yes
+-Extended PVR: N/A
+-IP Control: Yes
+-OSD Language: Local Languages
+-V-Chip: N/A
+Accessibility
+-Voice Guide: Chinese(China), English(UK), Korean(Korea)
+-Audio Description: Yes
+-High Contrast: Yes
+-Zoom Menu and Text: Yes
+-SeeColors: Yes
+-Colors Inversion: N/A
+-Grayscale: Yes
+-Auto Picture Off: N/A
+-Magnification: N/A
+-Relumino: N/A
+-Audio Subtitles: N/A
+-Audio Phone Number: N/A
+-Closed Caption (Subtitle): Yes
+-Multi-output Audio: Yes
+-Sign Language Zoom: Yes
+-Caption Position: N/A
+-Separate Closed Caption: N/A
+-Slow Button Repeat: Yes
+-Accessibility Remote: Yes
+-Learn TV Remote: Yes
+-Learn Menu Screen: Yes
+-Accessibility Shortcuts Edit: Yes
+-Auto Menu Sort: Yes
+-Sensory-friendly Mode: N/A
+Power & Eco Solution
+-Power Supply: AC100-240 V~ 50/60 Hz
+-Power Consumption (Max): 60W W
+-Power Consumption (Stand-by): N/A
+-Power Consumption (Energy Saving Mode): N/A
+-Power Consumption (Typical): N/A
+-Yearly Power Consumption (EU standard): N/A
+-Eco Sensor: N/A
+-Auto Power Saving: N/A
+-Energy Efficiency Class: N/A
+-Auto Power Off: Yes
+Dimension
+-Package Size (WxHxD): 790.0 x 506.0 x 123.0 mm
+-Set Size with Stand (WxHxD): 719.4 x 450.0 x 160.3 mm
+-Set Size without Stand (WxHxD): 719.4 x 430.7 x 82.7 mm
+-Stand (Basic) (WxD): 160.3 x 14.7 mm
+-Stand (Minimum) (WxD): N/A
+-VESA Spec: 200.0 x 200.0 mm
+Weight
+-Package Weight: 5.0 kg
+-Set Weight with Stand: 3.6 kg
+-Set Weight without Stand: 3.5 kg
+Accessory
+-Slim Fit Wall-mount Support: N/A
+-Studio Stand Support: N/A
+-Full Motion Slim Wall Mount Support (Y22): N/A
+-SlimFit Cam Support: N/A
+-Zigbee / Thread Module: N/A
+-User Manual: Yes
+-ANT-Cable: N/A
+-Power Cable: Yes
+-HDMI Cable: N/A
+-Slim Gender Cable: N/A
+Software Support
+-Security Update Period (At least 5 years): N/A
 ```
 
-- **🎙️ Voice Over:**
-Gaya suara: wanita, santai, tempo sedikit cepat, ramah — seperti teman sendiri yang merekomendasikan. Rekam sendiri atau pakai TTS di CapCut (jangan minta Veo membuat suara). Teks siap baca:
-"Kamar 3x3 tetap bisa punya bioskop. TV 32 inci Samsung ini tipis, bezel-less, tinggal taruh di meja. Cek keranjang kuning."
-
-- **✏️ Display Text:**
-Hook (0–3 detik, teks besar tebal, tengah-atas, warna kontras): "KAMAR 3×3 JADI BIOSKOP"
-CTA (2 detik terakhir, panah ke bawah): "CEK HARGA 12.12 — KERANJANG KUNING ↓"
+- **✏️ Display Text (untuk CapCut):**
+Hook (0–2 detik, teks besar tebal, tengah-atas, warna kontras): "KAMAR 3×3 JADI BIOSKOP"
+CTA (3 detik terakhir, panah ke bawah): "CEK HARGA 12.12 — KERANJANG KUNING ↓"
 Catatan: tulis sebagai overlay di CapCut — jangan minta Veo menampilkan teks.
 
 - **🚫 Negative Prompt:**
@@ -43,23 +224,205 @@ cartoon, anime, 3D CGI render, plastic mannequin look, oversaturated colors, art
 
 
 ### Prompt 15 detik
-- **🧠 Konsep:** Demo suasana kamar — angle: "Kamar sempit tetap ada bioskop". Gaya: footage smartphone realistis (bukan avatar), tangan saja tanpa wajah, setting rumah Indonesia natural. Tujuan: menampilkan bukti produk berfungsi lalu mengarahkan ke keranjang kuning. Elemen AI hanya untuk mempercepat produksi — bentuk produk harus cocok dengan foto asli (pakai foto produk sebagai first frame di Flow).
+- **🎯 Fokus:** Fokus Kamar Sempit Tetap Ada Bioskop
 
-- **⏱️ Durasi:** 15 detik · Beat: 0–3s hook visual + teks display → 3–9s demo utama → 9–13s detail/bukti tambahan → 13–15s CTA.
-Cara di Google Flow: generate clip 8 detik lalu Extend dua kali (atau sambung clip 8+6 di Scenebuilder). Kalau generate terpisah, potong dan sambung setelah beat kedua — jeda antar clip dibuat natural.
+- **🎬 Petunjuk Visual:**
+• Petunjuk Visual Hook (0–2 detik): Rekam tangan menyalakan TV dan menekan tombol YouTube di remot Samsung; layar langsung terbuka tanpa loading.
+• Petunjuk Visual Body (2–12 detik): Rekam tangan menggeser remote ke tengah layar sambil kamera push-in ke layar yang menampilkan video HD yang jernih.
 
-- **🎬 Visual (paste ke Flow):**
+- **🎙️ Voice Over (per segmen):**
+• 0–2 detik (Hook): "Kamar cuma 3x3 tapi pengen nonton kayak bioskop?"
+• 2–12 detik (Body): "Samsung HE501 32 inci! Bezel-less, tipis, HD 1366x768 jernih dari sudut mana pun — tinggal taruh di meja, langsung nonton!"
+• 12–15 detik (CTA): "Stok terbatas, langsung checkout di keranjang kuning bawah!"
+
+- **🧑 Talent:**
+talent = mamih close up.png seoran konten kreator hijabers yang ceria, energik dan meyakinkan mengenakan outfit kantoran
+
+- **📦 Produk & Spesifikasi:**
 ```
-Vertical 9:16, realistic handheld smartphone footage. A sleek 32-inch bezel-less smart TV sits on a wooden desk in a small tidy Indonesian bedroom, screen glowing with a vivid colorful nature scene. A hand enters frame holding a remote and presses once; the scene on screen shifts smoothly. Camera: slow push-in from medium shot toward the screen, then gently tilts down to show the slim stand and thin frame. Warm evening lamp light, cozy mood. Soft room ambience, faint nature documentary audio from the TV, one remote click, quiet fabric rustle. No music, no text, no visible faces. Super realistic: vertical 9:16 shot on a modern smartphone with natural handheld micro-shake, authentic material textures, realistic indoor home lighting with subtle sensor noise, natural motion blur, slightly imperfect casual framing like a real customer video, true-to-life colors, no cinematic color grading, no letterbox.
+produk: Samsung 32" HD TV HE501 Smart TV UA32HE501HKXXD
+Display
+-Screen Size: 32"
+-Resolution: 1366 x 768
+-Refresh Rate: 50 Hz
+-DLG: N/A
+-Anti Reflection: N/A
+Video
+-Picture Engine: Hyper Real
+-HDR (High Dynamic Range): HDR
+-HDR 10+: Support
+-Auto HDR Remastering: N/A
+-Contrast: Mega Contrast
+-Viewing Angle: N/A
+-Micro Dimming: Micro Dimming Pro
+-Contrast Enhancer: Contrast Enhancer
+-Motion Technology: N/A
+-Smart Calibration: N/A
+-AI Picture: N/A
+-Picture Upscale: N/A
+-AI Motion Enhancer: N/A
+-Supersize Picture Enhancer: N/A
+-HDR Brightness Optimizer: N/A
+-Color Booster: N/A
+-Filmmaker Mode: N/A
+-EyeComfort Mode: N/A
+Audio
+-Dolby Atmos: N/A
+-Object Tracking Sound: OTS Lite
+-Dolby Decoder: MS12 2ch
+-Q-Symphony: Yes
+-Audio Pre-selection Descriptor: N/A
+-Sound Output (RMS): 20 W
+-Speaker Type: 2ch
+-Active Voice Amplifier: N/A
+-Adaptive Sound: Adaptive Sound
+-360 Audio: N/A
+-AI Sound Controller: N/A
+Smart Service
+-Operating System: Tizen Smart TV
+-Bixby: Yes (Voice Ready)
+-Far-Field Voice Interaction: N/A
+-Built-in Voice Assistant: N/A
+-Works with AI Speaker: N/A
+-Samsung TV Plus: N/A
+-Web Browser: Yes
+-SmartThings Hub / Matter Hub / IoT-Sensor Functionality / Quick Remote: N/A
+-Samsung Health: N/A
+-Universal Guide: N/A
+Smart Feature
+-Multi Device Experience: Mobile to TV, Sound Mirroring, Wireless TV On
+-Multi-View: N/A
+-Apple AirPlay: Yes
+-Daily+: N/A
+-Now brief: N/A
+-Storage Share: N/A
+-Live Translate: N/A
+-Vision AI Companion: N/A
+-Generative Wallpaper: N/A
+-Karaoke Mic: N/A
+-Google Cast: N/A
+Game Feature
+-Auto Game Mode (ALLM): N/A
+-Game Motion Plus: N/A
+-VRR: N/A
+-Dynamic Black EQ: N/A
+-Surround Sound: N/A
+-Super Ultra Wide Game View: N/A
+-Game Bar: N/A
+-MiniMap Zoom: N/A
+-Hue Sync: N/A
+-FreeSync: N/A
+-G-SYNC: N/A
+-HGiG: N/A
+-Gaming Hub: N/A
+-AI Auto Game Mode: N/A
+-AI Gaming Optimizer: N/A
+Tuner/Broadcasting
+-Digital Broadcasting: DVB-T2 (*VN: DVB-T2C)
+-Analog Tuner: Yes
+-2 Tuner: N/A
+-CI (Common Interface): N/A
+-Data Broadcasting: N/A
+-TV Key: N/A
+Connectivity
+-Wi-Fi: Yes (Wi-Fi 5)
+-Bluetooth: Yes (5.3)
+-HDMI: 2
+-HDMI Maximum Input Rate: N/A
+-HDMI Audio Return Channel: eARC
+-One Connect Box: N/A
+-Anynet+ (HDMI-CEC): Yes
+-USB: 1 x USB-A
+-POGO (SlimFit Cam Only): N/A
+-Ethernet (LAN): 1
+-Audio Out (Mini Jack): N/A
+-Digital Audio Out (Optical): N/A
+-RF In (Terrestrial / Cable input / Satellite input): 1 / 1(Common Use for Terrestrial) / 0
+-Ex-Link ( RS-232C ): N/A
+-CI Slot: N/A
+Design
+-Design: Slim Look
+-Bezel Type: 3 Bezel-less
+-Front Color: Black
+-Stand Type: Flat Feet
+-Stand Color: Black
+Additional Feature
+-Auto Rotation: N/A
+-Art Mode: N/A
+-Art Store: N/A
+-Motion Detection: N/A
+-Knox Vault: N/A
+-Embeded POP: No
+-EPG: Yes
+-Extended PVR: N/A
+-IP Control: Yes
+-OSD Language: Local Languages
+-V-Chip: N/A
+Accessibility
+-Voice Guide: Chinese(China), English(UK), Korean(Korea)
+-Audio Description: Yes
+-High Contrast: Yes
+-Zoom Menu and Text: Yes
+-SeeColors: Yes
+-Colors Inversion: N/A
+-Grayscale: Yes
+-Auto Picture Off: N/A
+-Magnification: N/A
+-Relumino: N/A
+-Audio Subtitles: N/A
+-Audio Phone Number: N/A
+-Closed Caption (Subtitle): Yes
+-Multi-output Audio: Yes
+-Sign Language Zoom: Yes
+-Caption Position: N/A
+-Separate Closed Caption: N/A
+-Slow Button Repeat: Yes
+-Accessibility Remote: Yes
+-Learn TV Remote: Yes
+-Learn Menu Screen: Yes
+-Accessibility Shortcuts Edit: Yes
+-Auto Menu Sort: Yes
+-Sensory-friendly Mode: N/A
+Power & Eco Solution
+-Power Supply: AC100-240 V~ 50/60 Hz
+-Power Consumption (Max): 60W W
+-Power Consumption (Stand-by): N/A
+-Power Consumption (Energy Saving Mode): N/A
+-Power Consumption (Typical): N/A
+-Yearly Power Consumption (EU standard): N/A
+-Eco Sensor: N/A
+-Auto Power Saving: N/A
+-Energy Efficiency Class: N/A
+-Auto Power Off: Yes
+Dimension
+-Package Size (WxHxD): 790.0 x 506.0 x 123.0 mm
+-Set Size with Stand (WxHxD): 719.4 x 450.0 x 160.3 mm
+-Set Size without Stand (WxHxD): 719.4 x 430.7 x 82.7 mm
+-Stand (Basic) (WxD): 160.3 x 14.7 mm
+-Stand (Minimum) (WxD): N/A
+-VESA Spec: 200.0 x 200.0 mm
+Weight
+-Package Weight: 5.0 kg
+-Set Weight with Stand: 3.6 kg
+-Set Weight without Stand: 3.5 kg
+Accessory
+-Slim Fit Wall-mount Support: N/A
+-Studio Stand Support: N/A
+-Full Motion Slim Wall Mount Support (Y22): N/A
+-SlimFit Cam Support: N/A
+-Zigbee / Thread Module: N/A
+-User Manual: Yes
+-ANT-Cable: N/A
+-Power Cable: Yes
+-HDMI Cable: N/A
+-Slim Gender Cable: N/A
+Software Support
+-Security Update Period (At least 5 years): N/A
 ```
 
-- **🎙️ Voice Over:**
-Gaya suara: wanita, santai, tempo sedikit cepat, ramah — seperti teman sendiri yang merekomendasikan. Rekam sendiri atau pakai TTS di CapCut (jangan minta Veo membuat suara). Teks siap baca:
-"Kamar 3x3 tetap bisa punya bioskop. TV 32 inci Samsung ini tipis, bezel-less, tinggal taruh di meja. Cek keranjang kuning. Resolusi HD 1366 kali 768, jernih dari sudut mana pun kamu duduk."
-
-- **✏️ Display Text:**
-Hook (0–3 detik, teks besar tebal, tengah-atas, warna kontras): "KAMAR 3×3 JADI BIOSKOP"
-CTA (2 detik terakhir, panah ke bawah): "CEK HARGA 12.12 — KERANJANG KUNING ↓"
+- **✏️ Display Text (untuk CapCut):**
+Hook (0–2 detik, teks besar tebal, tengah-atas, warna kontras): "KAMAR 3×3 JADI BIOSKOP"
+CTA (3 detik terakhir, panah ke bawah): "CEK HARGA 12.12 — KERANJANG KUNING ↓"
 Catatan: tulis sebagai overlay di CapCut — jangan minta Veo menampilkan teks.
 
 - **🚫 Negative Prompt:**
@@ -79,23 +442,40 @@ Selimut tebal, seprai, sarung bantal — muat semua satu kali cuci, langsung wan
 ```
 
 ### Prompt 10 detik
-- **🧠 Konsep:** Demo kapasitas — angle: "8kg sekali cuci, selimut tebal muat". Gaya: footage smartphone realistis (bukan avatar), tangan saja tanpa wajah, setting rumah Indonesia natural. Tujuan: menampilkan bukti produk berfungsi lalu mengarahkan ke keranjang kuning. Elemen AI hanya untuk mempercepat produksi — bentuk produk harus cocok dengan foto asli (pakai foto produk sebagai first frame di Flow).
+- **🎯 Fokus:** Fokus Sekali Cuci Beres Semua
 
-- **⏱️ Durasi:** 10 detik · Beat: 0–3s hook visual + teks display muncul → 3–8s demo utama → 8–10s CTA singkat.
-Cara di Google Flow: generate clip 8 detik lalu Extend ±2 detik (atau sambung clip 6+4 di Scenebuilder). Aturan: satu gerakan kamera, satu aksi utama, mulai dan berakhir dengan clean.
+- **🎬 Petunjuk Visual:**
+• Petunjuk Visual Hook (0–2 detik): Rekam tangan memasukkan selimut tebal ke mesin cuci top load; tutup ditutup sekali jalan.
 
-- **🎬 Visual (paste ke Flow):**
+- **🎙️ Voice Over (per segmen):**
+• 0–2 detik (Hook): "Selimut tebal masih bolak-balik cuci dua kali?"
+• 2–7 detik (Body): "Samsung WA80H 8 kilo — selimut, seprai, sarung bantal, muat semua sekali jalan!"
+• 7–10 detik (CTA): "Promo 12.12 tinggal hari ini — checkout di keranjang kuning sekarang!"
+
+- **🧑 Talent:**
+talent = mamih close up.png seoran konten kreator hijabers yang ceria, energik dan meyakinkan mengenakan outfit kantoran
+
+- **📦 Produk & Spesifikasi:**
 ```
-Vertical 9:16, realistic handheld smartphone footage. A white top-load washing machine with a tempered glass lid in a bright Indonesian laundry corner. Two hands fold open a thick blanket and lower it into the roomy 8kg drum; the lid closes gently. Camera: static medium shot with a slight push-in. Morning daylight from a side window, clean fresh mood. Room ambience, soft thud of fabric, gentle lid close. No music, no text, no visible faces. Super realistic: vertical 9:16 shot on a modern smartphone with natural handheld micro-shake, authentic material textures, realistic indoor home lighting with subtle sensor noise, natural motion blur, slightly imperfect casual framing like a real customer video, true-to-life colors, no cinematic color grading, no letterbox.
+produk: Samsung Mesin Cuci WA80H 8kg
+Kapasitas & Fitur
+-Tipe: Top Load
+-Kapasitas: 8 kg
+-Kecepatan Putar: 700 rpm
+-Filter: Magic Filter
+-Perawatan Tabung: Eco Tub Clean
+-Cuci Cepat: Quick Wash
+-Cycle: 6 mode (Blanket, Jeans, Delicates, ...)
+-Kaca: Tempered Glass
+-Panel: Dual Cluster
+Dimensi
+-Ukuran (WxHxD): 540 x 850 x 560 mm
+-Berat: 31 kg
 ```
 
-- **🎙️ Voice Over:**
-Gaya suara: wanita, santai, tempo sedikit cepat, ramah — seperti teman sendiri yang merekomendasikan. Rekam sendiri atau pakai TTS di CapCut (jangan minta Veo membuat suara). Teks siap baca:
-"Selimut tebal, seprai, sarung bantal — muat semua satu kali cuci, langsung wangi. Samsung WA80H 8kg. Keranjang kuning."
-
-- **✏️ Display Text:**
-Hook (0–3 detik, teks besar tebal, tengah-atas, warna kontras): "SELIMUT TEBAL? MUAT."
-CTA (2 detik terakhir, panah ke bawah): "PROMO 12.12 — KLIK KERANJANG ↓"
+- **✏️ Display Text (untuk CapCut):**
+Hook (0–2 detik, teks besar tebal, tengah-atas, warna kontras): "SELIMUT TEBAL? MUAT."
+CTA (3 detik terakhir, panah ke bawah): "PROMO 12.12 — KLIK KERANJANG ↓"
 Catatan: tulis sebagai overlay di CapCut — jangan minta Veo menampilkan teks.
 
 - **🚫 Negative Prompt:**
@@ -105,23 +485,41 @@ cartoon, anime, 3D CGI render, plastic mannequin look, oversaturated colors, art
 
 
 ### Prompt 15 detik
-- **🧠 Konsep:** Demo kapasitas — angle: "8kg sekali cuci, selimut tebal muat". Gaya: footage smartphone realistis (bukan avatar), tangan saja tanpa wajah, setting rumah Indonesia natural. Tujuan: menampilkan bukti produk berfungsi lalu mengarahkan ke keranjang kuning. Elemen AI hanya untuk mempercepat produksi — bentuk produk harus cocok dengan foto asli (pakai foto produk sebagai first frame di Flow).
+- **🎯 Fokus:** Fokus Sekali Cuci Beres Semua
 
-- **⏱️ Durasi:** 15 detik · Beat: 0–3s hook visual + teks display → 3–9s demo utama → 9–13s detail/bukti tambahan → 13–15s CTA.
-Cara di Google Flow: generate clip 8 detik lalu Extend dua kali (atau sambung clip 8+6 di Scenebuilder). Kalau generate terpisah, potong dan sambung setelah beat kedua — jeda antar clip dibuat natural.
+- **🎬 Petunjuk Visual:**
+• Petunjuk Visual Hook (0–2 detik): Rekam tangan memasukkan selimut tebal ke mesin cuci top load; tutup ditutup sekali jalan.
+• Petunjuk Visual Body (2–12 detik): Rekam tabung mulai berputar, tangan menekan tombol Start; cucian berputar jelas di balik kaca.
 
-- **🎬 Visual (paste ke Flow):**
+- **🎙️ Voice Over (per segmen):**
+• 0–2 detik (Hook): "Selimut tebal masih bolak-balik cuci dua kali?"
+• 2–12 detik (Body): "Samsung WA80H 8 kilo — selimut tebal, seprai, sarung bantal muat semua sekali jalan. Top load, isi dari atas, punggung tetap aman!"
+• 12–15 detik (CTA): "Promo 12.12 tinggal hari ini — checkout di keranjang kuning sekarang!"
+
+- **🧑 Talent:**
+talent = mamih close up.png seoran konten kreator hijabers yang ceria, energik dan meyakinkan mengenakan outfit kantoran
+
+- **📦 Produk & Spesifikasi:**
 ```
-Vertical 9:16, realistic handheld smartphone footage. A white top-load washing machine with a tempered glass lid in a bright Indonesian laundry corner. Two hands fold open a thick blanket and lower it into the roomy 8kg drum, then a hand sprinkles detergent powder into the dispenser. The lid closes gently. Camera: static medium shot, slight push-in as the blanket goes in, then a short pan to the detergent dispenser. Morning daylight from a side window, clean fresh mood. Room ambience, soft thud of fabric, granular pour of detergent, gentle lid close. No music, no text, no visible faces. Super realistic: vertical 9:16 shot on a modern smartphone with natural handheld micro-shake, authentic material textures, realistic indoor home lighting with subtle sensor noise, natural motion blur, slightly imperfect casual framing like a real customer video, true-to-life colors, no cinematic color grading, no letterbox.
+produk: Samsung Mesin Cuci WA80H 8kg
+Kapasitas & Fitur
+-Tipe: Top Load
+-Kapasitas: 8 kg
+-Kecepatan Putar: 700 rpm
+-Filter: Magic Filter
+-Perawatan Tabung: Eco Tub Clean
+-Cuci Cepat: Quick Wash
+-Cycle: 6 mode (Blanket, Jeans, Delicates, ...)
+-Kaca: Tempered Glass
+-Panel: Dual Cluster
+Dimensi
+-Ukuran (WxHxD): 540 x 850 x 560 mm
+-Berat: 31 kg
 ```
 
-- **🎙️ Voice Over:**
-Gaya suara: wanita, santai, tempo sedikit cepat, ramah — seperti teman sendiri yang merekomendasikan. Rekam sendiri atau pakai TTS di CapCut (jangan minta Veo membuat suara). Teks siap baca:
-"Selimut tebal, seprai, sarung bantal — muat semua satu kali cuci, langsung wangi. Samsung WA80H 8kg. Keranjang kuning. Top load — isi dari atas, punggung tetap nyaman."
-
-- **✏️ Display Text:**
-Hook (0–3 detik, teks besar tebal, tengah-atas, warna kontras): "SELIMUT TEBAL? MUAT."
-CTA (2 detik terakhir, panah ke bawah): "PROMO 12.12 — KLIK KERANJANG ↓"
+- **✏️ Display Text (untuk CapCut):**
+Hook (0–2 detik, teks besar tebal, tengah-atas, warna kontras): "SELIMUT TEBAL? MUAT."
+CTA (3 detik terakhir, panah ke bawah): "PROMO 12.12 — KLIK KERANJANG ↓"
 Catatan: tulis sebagai overlay di CapCut — jangan minta Veo menampilkan teks.
 
 - **🚫 Negative Prompt:**
@@ -141,23 +539,34 @@ Kasur busa muat 3 orang — ukuran 180x140x10 cm, tebal, empuk, langsung pakai. 
 ```
 
 ### Prompt 10 detik
-- **🧠 Konsep:** Press test bukti (busa) — angle: "PEMENANG: muat 3 orang". Gaya: footage smartphone realistis (bukan avatar), tangan saja tanpa wajah, setting rumah Indonesia natural. Tujuan: menampilkan bukti produk berfungsi lalu mengarahkan ke keranjang kuning. Elemen AI hanya untuk mempercepat produksi — bentuk produk harus cocok dengan foto asli (pakai foto produk sebagai first frame di Flow).
+- **🎯 Fokus:** Fokus Muat 3 Orang Tetap Lega
 
-- **⏱️ Durasi:** 10 detik · Beat: 0–3s hook visual + teks display muncul → 3–8s demo utama → 8–10s CTA singkat.
-Cara di Google Flow: generate clip 8 detik lalu Extend ±2 detik (atau sambung clip 6+4 di Scenebuilder). Aturan: satu gerakan kamera, satu aksi utama, mulai dan berakhir dengan clean.
+- **🎬 Petunjuk Visual:**
+• Petunjuk Visual Hook (0–2 detik): Rekam tangan meratakan kasur busa 180x140 di lantai kamar; permukaan tebal terlihat jelas.
 
-- **🎬 Visual (paste ke Flow):**
+- **🎙️ Voice Over (per segmen):**
+• 0–2 detik (Hook): "Tidur bertiga masih sempit?"
+• 2–7 detik (Body): "Kasur busa 180x140x10 cm — tebal 10 senti, muat 3 orang, langsung pakai!"
+• 7–10 detik (CTA): "Harga spesial 12.12 — tambah ke keranjang kuning sekarang!"
+
+- **🧑 Talent:**
+talent = mamih close up.png seoran konten kreator hijabers yang ceria, energik dan meyakinkan mengenakan outfit kantoran
+
+- **📦 Produk & Spesifikasi:**
 ```
-Vertical 9:16, realistic handheld smartphone footage. A thick 10 cm foam mattress with a clean light-grey cover on the floor of a cozy Indonesian bedroom. Two hands press down into the foam and release; the foam springs back slowly. Camera: low angle close-up on the pressing hands, slight handheld movement. Soft afternoon window light, calm mood. Quiet room ambience, faint fabric squeak of the foam. No music, no text, no visible faces. Super realistic: vertical 9:16 shot on a modern smartphone with natural handheld micro-shake, authentic material textures, realistic indoor home lighting with subtle sensor noise, natural motion blur, slightly imperfect casual framing like a real customer video, true-to-life colors, no cinematic color grading, no letterbox.
+produk: Kasur Busa 180x140x10cm
+Spesifikasi
+-Ukuran: 180 x 140 x 10 cm
+-Tebal Busa: 10 cm
+-Kapasitas: muat 3 orang
+-Rangka: Tanpa rangka (langsung pakai)
+-Material: Busa padat, tanpa pegas
+-Pemakaian: Langsung pakai, tanpa perakitan
 ```
 
-- **🎙️ Voice Over:**
-Gaya suara: wanita, santai, tempo sedikit cepat, ramah — seperti teman sendiri yang merekomendasikan. Rekam sendiri atau pakai TTS di CapCut (jangan minta Veo membuat suara). Teks siap baca:
-"Kasur busa muat 3 orang — ukuran 180x140x10 cm, tebal, empuk, langsung pakai. Cek keranjang kuning."
-
-- **✏️ Display Text:**
-Hook (0–3 detik, teks besar tebal, tengah-atas, warna kontras): "MUAT 3 ORANG!"
-CTA (2 detik terakhir, panah ke bawah): "TAMBAH KE KERANJANG — CEK SEKARANG ↓"
+- **✏️ Display Text (untuk CapCut):**
+Hook (0–2 detik, teks besar tebal, tengah-atas, warna kontras): "MUAT 3 ORANG!"
+CTA (3 detik terakhir, panah ke bawah): "TAMBAH KE KERANJANG — CEK SEKARANG ↓"
 Catatan: tulis sebagai overlay di CapCut — jangan minta Veo menampilkan teks.
 
 - **🚫 Negative Prompt:**
@@ -167,23 +576,35 @@ cartoon, anime, 3D CGI render, plastic mannequin look, oversaturated colors, art
 
 
 ### Prompt 15 detik
-- **🧠 Konsep:** Press test bukti (busa) — angle: "PEMENANG: muat 3 orang". Gaya: footage smartphone realistis (bukan avatar), tangan saja tanpa wajah, setting rumah Indonesia natural. Tujuan: menampilkan bukti produk berfungsi lalu mengarahkan ke keranjang kuning. Elemen AI hanya untuk mempercepat produksi — bentuk produk harus cocok dengan foto asli (pakai foto produk sebagai first frame di Flow).
+- **🎯 Fokus:** Fokus Muat 3 Orang Tetap Lega
 
-- **⏱️ Durasi:** 15 detik · Beat: 0–3s hook visual + teks display → 3–9s demo utama → 9–13s detail/bukti tambahan → 13–15s CTA.
-Cara di Google Flow: generate clip 8 detik lalu Extend dua kali (atau sambung clip 8+6 di Scenebuilder). Kalau generate terpisah, potong dan sambung setelah beat kedua — jeda antar clip dibuat natural.
+- **🎬 Petunjuk Visual:**
+• Petunjuk Visual Hook (0–2 detik): Rekam tangan meratakan kasur busa 180x140 di lantai kamar; permukaan tebal terlihat jelas.
+• Petunjuk Visual Body (2–12 detik): Rekam tangan menekan permukaan kasur; busa langsung kembali ke bentuk semula.
 
-- **🎬 Visual (paste ke Flow):**
+- **🎙️ Voice Over (per segmen):**
+• 0–2 detik (Hook): "Tidur bertiga masih sempit?"
+• 2–12 detik (Body): "Kasur busa 180x140x10 cm — tebal 10 senti, empuk tapi padat, muat 3 orang. Tanpa rangka, langsung pakai!"
+• 12–15 detik (CTA): "Harga spesial 12.12 — tambah ke keranjang kuning sekarang!"
+
+- **🧑 Talent:**
+talent = mamih close up.png seoran konten kreator hijabers yang ceria, energik dan meyakinkan mengenakan outfit kantoran
+
+- **📦 Produk & Spesifikasi:**
 ```
-Vertical 9:16, realistic handheld smartphone footage. A thick 10 cm foam mattress with a clean light-grey cover on the floor of a cozy Indonesian bedroom. Two hands press down into the foam and release; the foam springs back slowly. Camera: low angle close-up on the pressing hands, then pulls back to a wide shot showing the full 180x140 cm mattress fitting three people lying side by side comfortably. Soft afternoon window light, calm mood. Quiet room ambience, faint fabric squeak of the foam, a soft pat on the mattress. No music, no text, no visible faces. Super realistic: vertical 9:16 shot on a modern smartphone with natural handheld micro-shake, authentic material textures, realistic indoor home lighting with subtle sensor noise, natural motion blur, slightly imperfect casual framing like a real customer video, true-to-life colors, no cinematic color grading, no letterbox.
+produk: Kasur Busa 180x140x10cm
+Spesifikasi
+-Ukuran: 180 x 140 x 10 cm
+-Tebal Busa: 10 cm
+-Kapasitas: muat 3 orang
+-Rangka: Tanpa rangka (langsung pakai)
+-Material: Busa padat, tanpa pegas
+-Pemakaian: Langsung pakai, tanpa perakitan
 ```
 
-- **🎙️ Voice Over:**
-Gaya suara: wanita, santai, tempo sedikit cepat, ramah — seperti teman sendiri yang merekomendasikan. Rekam sendiri atau pakai TTS di CapCut (jangan minta Veo membuat suara). Teks siap baca:
-"Kasur busa muat 3 orang — ukuran 180x140x10 cm, tebal, empuk, langsung pakai. Cek keranjang kuning. Busa setebal 10 senti — empuk, tapi tetap padat."
-
-- **✏️ Display Text:**
-Hook (0–3 detik, teks besar tebal, tengah-atas, warna kontras): "MUAT 3 ORANG!"
-CTA (2 detik terakhir, panah ke bawah): "TAMBAH KE KERANJANG — CEK SEKARANG ↓"
+- **✏️ Display Text (untuk CapCut):**
+Hook (0–2 detik, teks besar tebal, tengah-atas, warna kontras): "MUAT 3 ORANG!"
+CTA (3 detik terakhir, panah ke bawah): "TAMBAH KE KERANJANG — CEK SEKARANG ↓"
 Catatan: tulis sebagai overlay di CapCut — jangan minta Veo menampilkan teks.
 
 - **🚫 Negative Prompt:**
@@ -203,23 +624,204 @@ Layar 32 inci HD + HDR — bola dari jarak jauh tetap jelas. Nonton bareng akhir
 ```
 
 ### Prompt 10 detik
-- **🧠 Konsep:** Demo nonton — angle: "Nonton bola HD + HDR". Gaya: footage smartphone realistis (bukan avatar), tangan saja tanpa wajah, setting rumah Indonesia natural. Tujuan: menampilkan bukti produk berfungsi lalu mengarahkan ke keranjang kuning. Elemen AI hanya untuk mempercepat produksi — bentuk produk harus cocok dengan foto asli (pakai foto produk sebagai first frame di Flow).
+- **🎯 Fokus:** Fokus Nonton Bola Akhir Pekan
 
-- **⏱️ Durasi:** 10 detik · Beat: 0–3s hook visual + teks display muncul → 3–8s demo utama → 8–10s CTA singkat.
-Cara di Google Flow: generate clip 8 detik lalu Extend ±2 detik (atau sambung clip 6+4 di Scenebuilder). Aturan: satu gerakan kamera, satu aksi utama, mulai dan berakhir dengan clean.
+- **🎬 Petunjuk Visual:**
+• Petunjuk Visual Hook (0–2 detik): Rekam tangan menekan tombol sumber di remot; layar langsung menampilkan siaran bola yang jernih.
 
-- **🎬 Visual (paste ke Flow):**
+- **🎙️ Voice Over (per segmen):**
+• 0–2 detik (Hook): "Nonton bola di HP bikin mata pegel?"
+• 2–7 detik (Body): "Layar 32 inci HD + HDR — aksi dari jarak jauh tetap jelas, nonton bareng makin seru!"
+• 7–10 detik (CTA): "Stok terbatas, langsung checkout di keranjang kuning bawah!"
+
+- **🧑 Talent:**
+talent = mamih close up.png seoran konten kreator hijabers yang ceria, energik dan meyakinkan mengenakan outfit kantoran
+
+- **📦 Produk & Spesifikasi:**
 ```
-Vertical 9:16, realistic handheld smartphone footage. A 32-inch smart TV on a low cabinet in a living room playing a bright football match, green pitch filling the screen. A hand points the remote and the volume bar briefly appears then fades. Camera: slow lateral dolly from left to right across the screen. Evening room lit by the TV glow plus a warm lamp, lively mood. Stadium crowd murmur from the TV speakers, remote click. No music, no text overlays, no visible faces. Super realistic: vertical 9:16 shot on a modern smartphone with natural handheld micro-shake, authentic material textures, realistic indoor home lighting with subtle sensor noise, natural motion blur, slightly imperfect casual framing like a real customer video, true-to-life colors, no cinematic color grading, no letterbox.
+produk: Samsung 32" HD TV HE501 Smart TV UA32HE501HKXXD
+Display
+-Screen Size: 32"
+-Resolution: 1366 x 768
+-Refresh Rate: 50 Hz
+-DLG: N/A
+-Anti Reflection: N/A
+Video
+-Picture Engine: Hyper Real
+-HDR (High Dynamic Range): HDR
+-HDR 10+: Support
+-Auto HDR Remastering: N/A
+-Contrast: Mega Contrast
+-Viewing Angle: N/A
+-Micro Dimming: Micro Dimming Pro
+-Contrast Enhancer: Contrast Enhancer
+-Motion Technology: N/A
+-Smart Calibration: N/A
+-AI Picture: N/A
+-Picture Upscale: N/A
+-AI Motion Enhancer: N/A
+-Supersize Picture Enhancer: N/A
+-HDR Brightness Optimizer: N/A
+-Color Booster: N/A
+-Filmmaker Mode: N/A
+-EyeComfort Mode: N/A
+Audio
+-Dolby Atmos: N/A
+-Object Tracking Sound: OTS Lite
+-Dolby Decoder: MS12 2ch
+-Q-Symphony: Yes
+-Audio Pre-selection Descriptor: N/A
+-Sound Output (RMS): 20 W
+-Speaker Type: 2ch
+-Active Voice Amplifier: N/A
+-Adaptive Sound: Adaptive Sound
+-360 Audio: N/A
+-AI Sound Controller: N/A
+Smart Service
+-Operating System: Tizen Smart TV
+-Bixby: Yes (Voice Ready)
+-Far-Field Voice Interaction: N/A
+-Built-in Voice Assistant: N/A
+-Works with AI Speaker: N/A
+-Samsung TV Plus: N/A
+-Web Browser: Yes
+-SmartThings Hub / Matter Hub / IoT-Sensor Functionality / Quick Remote: N/A
+-Samsung Health: N/A
+-Universal Guide: N/A
+Smart Feature
+-Multi Device Experience: Mobile to TV, Sound Mirroring, Wireless TV On
+-Multi-View: N/A
+-Apple AirPlay: Yes
+-Daily+: N/A
+-Now brief: N/A
+-Storage Share: N/A
+-Live Translate: N/A
+-Vision AI Companion: N/A
+-Generative Wallpaper: N/A
+-Karaoke Mic: N/A
+-Google Cast: N/A
+Game Feature
+-Auto Game Mode (ALLM): N/A
+-Game Motion Plus: N/A
+-VRR: N/A
+-Dynamic Black EQ: N/A
+-Surround Sound: N/A
+-Super Ultra Wide Game View: N/A
+-Game Bar: N/A
+-MiniMap Zoom: N/A
+-Hue Sync: N/A
+-FreeSync: N/A
+-G-SYNC: N/A
+-HGiG: N/A
+-Gaming Hub: N/A
+-AI Auto Game Mode: N/A
+-AI Gaming Optimizer: N/A
+Tuner/Broadcasting
+-Digital Broadcasting: DVB-T2 (*VN: DVB-T2C)
+-Analog Tuner: Yes
+-2 Tuner: N/A
+-CI (Common Interface): N/A
+-Data Broadcasting: N/A
+-TV Key: N/A
+Connectivity
+-Wi-Fi: Yes (Wi-Fi 5)
+-Bluetooth: Yes (5.3)
+-HDMI: 2
+-HDMI Maximum Input Rate: N/A
+-HDMI Audio Return Channel: eARC
+-One Connect Box: N/A
+-Anynet+ (HDMI-CEC): Yes
+-USB: 1 x USB-A
+-POGO (SlimFit Cam Only): N/A
+-Ethernet (LAN): 1
+-Audio Out (Mini Jack): N/A
+-Digital Audio Out (Optical): N/A
+-RF In (Terrestrial / Cable input / Satellite input): 1 / 1(Common Use for Terrestrial) / 0
+-Ex-Link ( RS-232C ): N/A
+-CI Slot: N/A
+Design
+-Design: Slim Look
+-Bezel Type: 3 Bezel-less
+-Front Color: Black
+-Stand Type: Flat Feet
+-Stand Color: Black
+Additional Feature
+-Auto Rotation: N/A
+-Art Mode: N/A
+-Art Store: N/A
+-Motion Detection: N/A
+-Knox Vault: N/A
+-Embeded POP: No
+-EPG: Yes
+-Extended PVR: N/A
+-IP Control: Yes
+-OSD Language: Local Languages
+-V-Chip: N/A
+Accessibility
+-Voice Guide: Chinese(China), English(UK), Korean(Korea)
+-Audio Description: Yes
+-High Contrast: Yes
+-Zoom Menu and Text: Yes
+-SeeColors: Yes
+-Colors Inversion: N/A
+-Grayscale: Yes
+-Auto Picture Off: N/A
+-Magnification: N/A
+-Relumino: N/A
+-Audio Subtitles: N/A
+-Audio Phone Number: N/A
+-Closed Caption (Subtitle): Yes
+-Multi-output Audio: Yes
+-Sign Language Zoom: Yes
+-Caption Position: N/A
+-Separate Closed Caption: N/A
+-Slow Button Repeat: Yes
+-Accessibility Remote: Yes
+-Learn TV Remote: Yes
+-Learn Menu Screen: Yes
+-Accessibility Shortcuts Edit: Yes
+-Auto Menu Sort: Yes
+-Sensory-friendly Mode: N/A
+Power & Eco Solution
+-Power Supply: AC100-240 V~ 50/60 Hz
+-Power Consumption (Max): 60W W
+-Power Consumption (Stand-by): N/A
+-Power Consumption (Energy Saving Mode): N/A
+-Power Consumption (Typical): N/A
+-Yearly Power Consumption (EU standard): N/A
+-Eco Sensor: N/A
+-Auto Power Saving: N/A
+-Energy Efficiency Class: N/A
+-Auto Power Off: Yes
+Dimension
+-Package Size (WxHxD): 790.0 x 506.0 x 123.0 mm
+-Set Size with Stand (WxHxD): 719.4 x 450.0 x 160.3 mm
+-Set Size without Stand (WxHxD): 719.4 x 430.7 x 82.7 mm
+-Stand (Basic) (WxD): 160.3 x 14.7 mm
+-Stand (Minimum) (WxD): N/A
+-VESA Spec: 200.0 x 200.0 mm
+Weight
+-Package Weight: 5.0 kg
+-Set Weight with Stand: 3.6 kg
+-Set Weight without Stand: 3.5 kg
+Accessory
+-Slim Fit Wall-mount Support: N/A
+-Studio Stand Support: N/A
+-Full Motion Slim Wall Mount Support (Y22): N/A
+-SlimFit Cam Support: N/A
+-Zigbee / Thread Module: N/A
+-User Manual: Yes
+-ANT-Cable: N/A
+-Power Cable: Yes
+-HDMI Cable: N/A
+-Slim Gender Cable: N/A
+Software Support
+-Security Update Period (At least 5 years): N/A
 ```
 
-- **🎙️ Voice Over:**
-Gaya suara: wanita, santai, tempo sedikit cepat, ramah — seperti teman sendiri yang merekomendasikan. Rekam sendiri atau pakai TTS di CapCut (jangan minta Veo membuat suara). Teks siap baca:
-"Layar 32 inci HD + HDR — bola dari jarak jauh tetap jelas. Nonton bareng akhir pekan makin seru. Klik keranjang kuning."
-
-- **✏️ Display Text:**
-Hook (0–3 detik, teks besar tebal, tengah-atas, warna kontras): "NO BOLA MAKIN SERU"
-CTA (2 detik terakhir, panah ke bawah): "CEK HARGA 12.12 — KERANJANG KUNING ↓"
+- **✏️ Display Text (untuk CapCut):**
+Hook (0–2 detik, teks besar tebal, tengah-atas, warna kontras): "NO BOLA MAKIN SERU"
+CTA (3 detik terakhir, panah ke bawah): "CEK HARGA 12.12 — KERANJANG KUNING ↓"
 Catatan: tulis sebagai overlay di CapCut — jangan minta Veo menampilkan teks.
 
 - **🚫 Negative Prompt:**
@@ -229,23 +831,205 @@ cartoon, anime, 3D CGI render, plastic mannequin look, oversaturated colors, art
 
 
 ### Prompt 15 detik
-- **🧠 Konsep:** Demo nonton — angle: "Nonton bola HD + HDR". Gaya: footage smartphone realistis (bukan avatar), tangan saja tanpa wajah, setting rumah Indonesia natural. Tujuan: menampilkan bukti produk berfungsi lalu mengarahkan ke keranjang kuning. Elemen AI hanya untuk mempercepat produksi — bentuk produk harus cocok dengan foto asli (pakai foto produk sebagai first frame di Flow).
+- **🎯 Fokus:** Fokus Nonton Bola Akhir Pekan
 
-- **⏱️ Durasi:** 15 detik · Beat: 0–3s hook visual + teks display → 3–9s demo utama → 9–13s detail/bukti tambahan → 13–15s CTA.
-Cara di Google Flow: generate clip 8 detik lalu Extend dua kali (atau sambung clip 8+6 di Scenebuilder). Kalau generate terpisah, potong dan sambung setelah beat kedua — jeda antar clip dibuat natural.
+- **🎬 Petunjuk Visual:**
+• Petunjuk Visual Hook (0–2 detik): Rekam tangan menekan tombol sumber di remot; layar langsung menampilkan siaran bola yang jernih.
+• Petunjuk Visual Body (2–12 detik): Kamera push-in ke layar saat aksi pemain; gambar tajam tanpa blur dari jarak jauh.
 
-- **🎬 Visual (paste ke Flow):**
+- **🎙️ Voice Over (per segmen):**
+• 0–2 detik (Hook): "Nonton bola di HP bikin mata pegel?"
+• 2–12 detik (Body): "Layar 32 inci HD + HDR dengan Hyper Real engine — aksi dari jarak jauh tetap tajam. Nonton bareng akhir pekan makin seru!"
+• 12–15 detik (CTA): "Stok terbatas, langsung checkout di keranjang kuning bawah!"
+
+- **🧑 Talent:**
+talent = mamih close up.png seoran konten kreator hijabers yang ceria, energik dan meyakinkan mengenakan outfit kantoran
+
+- **📦 Produk & Spesifikasi:**
 ```
-Vertical 9:16, realistic handheld smartphone footage. A 32-inch smart TV on a low cabinet in a living room playing a bright football match, green pitch filling the screen. A hand points the remote, the volume bar briefly appears then fades, and the camera slowly dollies right to reveal two people sitting on the sofa from behind, watching attentively. Evening room lit by TV glow plus a warm lamp, lively weekend mood. Stadium crowd murmur from the TV speakers, remote click, quiet chatter. No music, no text overlays, no visible faces. Super realistic: vertical 9:16 shot on a modern smartphone with natural handheld micro-shake, authentic material textures, realistic indoor home lighting with subtle sensor noise, natural motion blur, slightly imperfect casual framing like a real customer video, true-to-life colors, no cinematic color grading, no letterbox.
+produk: Samsung 32" HD TV HE501 Smart TV UA32HE501HKXXD
+Display
+-Screen Size: 32"
+-Resolution: 1366 x 768
+-Refresh Rate: 50 Hz
+-DLG: N/A
+-Anti Reflection: N/A
+Video
+-Picture Engine: Hyper Real
+-HDR (High Dynamic Range): HDR
+-HDR 10+: Support
+-Auto HDR Remastering: N/A
+-Contrast: Mega Contrast
+-Viewing Angle: N/A
+-Micro Dimming: Micro Dimming Pro
+-Contrast Enhancer: Contrast Enhancer
+-Motion Technology: N/A
+-Smart Calibration: N/A
+-AI Picture: N/A
+-Picture Upscale: N/A
+-AI Motion Enhancer: N/A
+-Supersize Picture Enhancer: N/A
+-HDR Brightness Optimizer: N/A
+-Color Booster: N/A
+-Filmmaker Mode: N/A
+-EyeComfort Mode: N/A
+Audio
+-Dolby Atmos: N/A
+-Object Tracking Sound: OTS Lite
+-Dolby Decoder: MS12 2ch
+-Q-Symphony: Yes
+-Audio Pre-selection Descriptor: N/A
+-Sound Output (RMS): 20 W
+-Speaker Type: 2ch
+-Active Voice Amplifier: N/A
+-Adaptive Sound: Adaptive Sound
+-360 Audio: N/A
+-AI Sound Controller: N/A
+Smart Service
+-Operating System: Tizen Smart TV
+-Bixby: Yes (Voice Ready)
+-Far-Field Voice Interaction: N/A
+-Built-in Voice Assistant: N/A
+-Works with AI Speaker: N/A
+-Samsung TV Plus: N/A
+-Web Browser: Yes
+-SmartThings Hub / Matter Hub / IoT-Sensor Functionality / Quick Remote: N/A
+-Samsung Health: N/A
+-Universal Guide: N/A
+Smart Feature
+-Multi Device Experience: Mobile to TV, Sound Mirroring, Wireless TV On
+-Multi-View: N/A
+-Apple AirPlay: Yes
+-Daily+: N/A
+-Now brief: N/A
+-Storage Share: N/A
+-Live Translate: N/A
+-Vision AI Companion: N/A
+-Generative Wallpaper: N/A
+-Karaoke Mic: N/A
+-Google Cast: N/A
+Game Feature
+-Auto Game Mode (ALLM): N/A
+-Game Motion Plus: N/A
+-VRR: N/A
+-Dynamic Black EQ: N/A
+-Surround Sound: N/A
+-Super Ultra Wide Game View: N/A
+-Game Bar: N/A
+-MiniMap Zoom: N/A
+-Hue Sync: N/A
+-FreeSync: N/A
+-G-SYNC: N/A
+-HGiG: N/A
+-Gaming Hub: N/A
+-AI Auto Game Mode: N/A
+-AI Gaming Optimizer: N/A
+Tuner/Broadcasting
+-Digital Broadcasting: DVB-T2 (*VN: DVB-T2C)
+-Analog Tuner: Yes
+-2 Tuner: N/A
+-CI (Common Interface): N/A
+-Data Broadcasting: N/A
+-TV Key: N/A
+Connectivity
+-Wi-Fi: Yes (Wi-Fi 5)
+-Bluetooth: Yes (5.3)
+-HDMI: 2
+-HDMI Maximum Input Rate: N/A
+-HDMI Audio Return Channel: eARC
+-One Connect Box: N/A
+-Anynet+ (HDMI-CEC): Yes
+-USB: 1 x USB-A
+-POGO (SlimFit Cam Only): N/A
+-Ethernet (LAN): 1
+-Audio Out (Mini Jack): N/A
+-Digital Audio Out (Optical): N/A
+-RF In (Terrestrial / Cable input / Satellite input): 1 / 1(Common Use for Terrestrial) / 0
+-Ex-Link ( RS-232C ): N/A
+-CI Slot: N/A
+Design
+-Design: Slim Look
+-Bezel Type: 3 Bezel-less
+-Front Color: Black
+-Stand Type: Flat Feet
+-Stand Color: Black
+Additional Feature
+-Auto Rotation: N/A
+-Art Mode: N/A
+-Art Store: N/A
+-Motion Detection: N/A
+-Knox Vault: N/A
+-Embeded POP: No
+-EPG: Yes
+-Extended PVR: N/A
+-IP Control: Yes
+-OSD Language: Local Languages
+-V-Chip: N/A
+Accessibility
+-Voice Guide: Chinese(China), English(UK), Korean(Korea)
+-Audio Description: Yes
+-High Contrast: Yes
+-Zoom Menu and Text: Yes
+-SeeColors: Yes
+-Colors Inversion: N/A
+-Grayscale: Yes
+-Auto Picture Off: N/A
+-Magnification: N/A
+-Relumino: N/A
+-Audio Subtitles: N/A
+-Audio Phone Number: N/A
+-Closed Caption (Subtitle): Yes
+-Multi-output Audio: Yes
+-Sign Language Zoom: Yes
+-Caption Position: N/A
+-Separate Closed Caption: N/A
+-Slow Button Repeat: Yes
+-Accessibility Remote: Yes
+-Learn TV Remote: Yes
+-Learn Menu Screen: Yes
+-Accessibility Shortcuts Edit: Yes
+-Auto Menu Sort: Yes
+-Sensory-friendly Mode: N/A
+Power & Eco Solution
+-Power Supply: AC100-240 V~ 50/60 Hz
+-Power Consumption (Max): 60W W
+-Power Consumption (Stand-by): N/A
+-Power Consumption (Energy Saving Mode): N/A
+-Power Consumption (Typical): N/A
+-Yearly Power Consumption (EU standard): N/A
+-Eco Sensor: N/A
+-Auto Power Saving: N/A
+-Energy Efficiency Class: N/A
+-Auto Power Off: Yes
+Dimension
+-Package Size (WxHxD): 790.0 x 506.0 x 123.0 mm
+-Set Size with Stand (WxHxD): 719.4 x 450.0 x 160.3 mm
+-Set Size without Stand (WxHxD): 719.4 x 430.7 x 82.7 mm
+-Stand (Basic) (WxD): 160.3 x 14.7 mm
+-Stand (Minimum) (WxD): N/A
+-VESA Spec: 200.0 x 200.0 mm
+Weight
+-Package Weight: 5.0 kg
+-Set Weight with Stand: 3.6 kg
+-Set Weight without Stand: 3.5 kg
+Accessory
+-Slim Fit Wall-mount Support: N/A
+-Studio Stand Support: N/A
+-Full Motion Slim Wall Mount Support (Y22): N/A
+-SlimFit Cam Support: N/A
+-Zigbee / Thread Module: N/A
+-User Manual: Yes
+-ANT-Cable: N/A
+-Power Cable: Yes
+-HDMI Cable: N/A
+-Slim Gender Cable: N/A
+Software Support
+-Security Update Period (At least 5 years): N/A
 ```
 
-- **🎙️ Voice Over:**
-Gaya suara: wanita, santai, tempo sedikit cepat, ramah — seperti teman sendiri yang merekomendasikan. Rekam sendiri atau pakai TTS di CapCut (jangan minta Veo membuat suara). Teks siap baca:
-"Layar 32 inci HD + HDR — bola dari jarak jauh tetap jelas. Nonton bareng akhir pekan makin seru. Klik keranjang kuning. Tinggal sambung Wi-Fi, langsung nonton tanpa alat tambahan."
-
-- **✏️ Display Text:**
-Hook (0–3 detik, teks besar tebal, tengah-atas, warna kontras): "NO BOLA MAKIN SERU"
-CTA (2 detik terakhir, panah ke bawah): "CEK HARGA 12.12 — KERANJANG KUNING ↓"
+- **✏️ Display Text (untuk CapCut):**
+Hook (0–2 detik, teks besar tebal, tengah-atas, warna kontras): "NO BOLA MAKIN SERU"
+CTA (3 detik terakhir, panah ke bawah): "CEK HARGA 12.12 — KERANJANG KUNING ↓"
 Catatan: tulis sebagai overlay di CapCut — jangan minta Veo menampilkan teks.
 
 - **🚫 Negative Prompt:**
@@ -265,23 +1049,40 @@ Gak perlu membungkuk — isi cucian dari atas, punggung tetap aman. Top load 8kg
 ```
 
 ### Prompt 10 detik
-- **🧠 Konsep:** Demo pemakaian top-load — angle: "Top load — isi dari atas, punggung aman". Gaya: footage smartphone realistis (bukan avatar), tangan saja tanpa wajah, setting rumah Indonesia natural. Tujuan: menampilkan bukti produk berfungsi lalu mengarahkan ke keranjang kuning. Elemen AI hanya untuk mempercepat produksi — bentuk produk harus cocok dengan foto asli (pakai foto produk sebagai first frame di Flow).
+- **🎯 Fokus:** Fokus Cuci Tanpa Membungkuk
 
-- **⏱️ Durasi:** 10 detik · Beat: 0–3s hook visual + teks display muncul → 3–8s demo utama → 8–10s CTA singkat.
-Cara di Google Flow: generate clip 8 detik lalu Extend ±2 detik (atau sambung clip 6+4 di Scenebuilder). Aturan: satu gerakan kamera, satu aksi utama, mulai dan berakhir dengan clean.
+- **🎬 Petunjuk Visual:**
+• Petunjuk Visual Hook (0–2 detik): Rekam tangan membuka tutup mesin cuci dari atas dan memasukkan cucian tanpa membungkuk.
 
-- **🎬 Visual (paste ke Flow):**
+- **🎙️ Voice Over (per segmen):**
+• 0–2 detik (Hook): "Cuci sambil membungkuk bikin punggung pegal?"
+• 2–7 detik (Body): "Top load 8 kilo Samsung — isi dari atas, punggung tetap aman!"
+• 7–10 detik (CTA): "Promo 12.12 tinggal hari ini — checkout di keranjang kuning sekarang!"
+
+- **🧑 Talent:**
+talent = mamih close up.png seoran konten kreator hijabers yang ceria, energik dan meyakinkan mengenakan outfit kantoran
+
+- **📦 Produk & Spesifikasi:**
 ```
-Vertical 9:16, realistic handheld smartphone footage. A woman's hands (only hands visible) drop a pile of colorful clothes into a white top-load washing machine from above, standing upright and comfortable. Camera: medium shot slightly above the machine looking down into the drum. Bright clean laundry room, fresh morning light. Soft rustle of clothes, gentle water start sound. No music, no text, no visible faces. Super realistic: vertical 9:16 shot on a modern smartphone with natural handheld micro-shake, authentic material textures, realistic indoor home lighting with subtle sensor noise, natural motion blur, slightly imperfect casual framing like a real customer video, true-to-life colors, no cinematic color grading, no letterbox.
+produk: Samsung Mesin Cuci WA80H 8kg
+Kapasitas & Fitur
+-Tipe: Top Load
+-Kapasitas: 8 kg
+-Kecepatan Putar: 700 rpm
+-Filter: Magic Filter
+-Perawatan Tabung: Eco Tub Clean
+-Cuci Cepat: Quick Wash
+-Cycle: 6 mode (Blanket, Jeans, Delicates, ...)
+-Kaca: Tempered Glass
+-Panel: Dual Cluster
+Dimensi
+-Ukuran (WxHxD): 540 x 850 x 560 mm
+-Berat: 31 kg
 ```
 
-- **🎙️ Voice Over:**
-Gaya suara: wanita, santai, tempo sedikit cepat, ramah — seperti teman sendiri yang merekomendasikan. Rekam sendiri atau pakai TTS di CapCut (jangan minta Veo membuat suara). Teks siap baca:
-"Gak perlu membungkuk — isi cucian dari atas, punggung tetap aman. Top load 8kg Samsung. Promo 12.12 di keranjang kuning."
-
-- **✏️ Display Text:**
-Hook (0–3 detik, teks besar tebal, tengah-atas, warna kontras): "GAK PERLU BUNGKUK"
-CTA (2 detik terakhir, panah ke bawah): "PROMO 12.12 — KLIK KERANJANG ↓"
+- **✏️ Display Text (untuk CapCut):**
+Hook (0–2 detik, teks besar tebal, tengah-atas, warna kontras): "GAK PERLU BUNGKUK"
+CTA (3 detik terakhir, panah ke bawah): "PROMO 12.12 — KLIK KERANJANG ↓"
 Catatan: tulis sebagai overlay di CapCut — jangan minta Veo menampilkan teks.
 
 - **🚫 Negative Prompt:**
@@ -291,23 +1092,41 @@ cartoon, anime, 3D CGI render, plastic mannequin look, oversaturated colors, art
 
 
 ### Prompt 15 detik
-- **🧠 Konsep:** Demo pemakaian top-load — angle: "Top load — isi dari atas, punggung aman". Gaya: footage smartphone realistis (bukan avatar), tangan saja tanpa wajah, setting rumah Indonesia natural. Tujuan: menampilkan bukti produk berfungsi lalu mengarahkan ke keranjang kuning. Elemen AI hanya untuk mempercepat produksi — bentuk produk harus cocok dengan foto asli (pakai foto produk sebagai first frame di Flow).
+- **🎯 Fokus:** Fokus Cuci Tanpa Membungkuk
 
-- **⏱️ Durasi:** 15 detik · Beat: 0–3s hook visual + teks display → 3–9s demo utama → 9–13s detail/bukti tambahan → 13–15s CTA.
-Cara di Google Flow: generate clip 8 detik lalu Extend dua kali (atau sambung clip 8+6 di Scenebuilder). Kalau generate terpisah, potong dan sambung setelah beat kedua — jeda antar clip dibuat natural.
+- **🎬 Petunjuk Visual:**
+• Petunjuk Visual Hook (0–2 detik): Rekam tangan membuka tutup mesin cuci dari atas dan memasukkan cucian tanpa membungkuk.
+• Petunjuk Visual Body (2–12 detik): Rekam tangan menutup lalu menekan Start; pakaian berputar di dalam tabung terlihat dari kaca.
 
-- **🎬 Visual (paste ke Flow):**
+- **🎙️ Voice Over (per segmen):**
+• 0–2 detik (Hook): "Cuci sambil membungkuk bikin punggung pegal?"
+• 2–12 detik (Body): "Top load 8 kilo Samsung — isi dari atas, punggung tetap aman tanpa membungkuk. Sekali jalan, cucian seminggu beres!"
+• 12–15 detik (CTA): "Promo 12.12 tinggal hari ini — checkout di keranjang kuning sekarang!"
+
+- **🧑 Talent:**
+talent = mamih close up.png seoran konten kreator hijabers yang ceria, energik dan meyakinkan mengenakan outfit kantoran
+
+- **📦 Produk & Spesifikasi:**
 ```
-Vertical 9:16, realistic handheld smartphone footage. A woman's hands (only hands visible) drop a pile of colorful clothes into a white top-load washing machine from above, standing upright and comfortable, then press the dual-cluster control panel to start the cycle; indicator lights blink on. Camera: medium shot slightly above the machine looking down into the drum, then a short tilt down to the control panel. Bright clean laundry room, fresh morning light. Soft rustle of clothes, electronic beep, gentle water fill sound. No music, no text, no visible faces. Super realistic: vertical 9:16 shot on a modern smartphone with natural handheld micro-shake, authentic material textures, realistic indoor home lighting with subtle sensor noise, natural motion blur, slightly imperfect casual framing like a real customer video, true-to-life colors, no cinematic color grading, no letterbox.
+produk: Samsung Mesin Cuci WA80H 8kg
+Kapasitas & Fitur
+-Tipe: Top Load
+-Kapasitas: 8 kg
+-Kecepatan Putar: 700 rpm
+-Filter: Magic Filter
+-Perawatan Tabung: Eco Tub Clean
+-Cuci Cepat: Quick Wash
+-Cycle: 6 mode (Blanket, Jeans, Delicates, ...)
+-Kaca: Tempered Glass
+-Panel: Dual Cluster
+Dimensi
+-Ukuran (WxHxD): 540 x 850 x 560 mm
+-Berat: 31 kg
 ```
 
-- **🎙️ Voice Over:**
-Gaya suara: wanita, santai, tempo sedikit cepat, ramah — seperti teman sendiri yang merekomendasikan. Rekam sendiri atau pakai TTS di CapCut (jangan minta Veo membuat suara). Teks siap baca:
-"Gak perlu membungkuk — isi cucian dari atas, punggung tetap aman. Top load 8kg Samsung. Promo 12.12 di keranjang kuning. Sekali jalan 8 kilo — cucian seminggu beres."
-
-- **✏️ Display Text:**
-Hook (0–3 detik, teks besar tebal, tengah-atas, warna kontras): "GAK PERLU BUNGKUK"
-CTA (2 detik terakhir, panah ke bawah): "PROMO 12.12 — KLIK KERANJANG ↓"
+- **✏️ Display Text (untuk CapCut):**
+Hook (0–2 detik, teks besar tebal, tengah-atas, warna kontras): "GAK PERLU BUNGKUK"
+CTA (3 detik terakhir, panah ke bawah): "PROMO 12.12 — KLIK KERANJANG ↓"
 Catatan: tulis sebagai overlay di CapCut — jangan minta Veo menampilkan teks.
 
 - **🚫 Negative Prompt:**
@@ -327,23 +1146,34 @@ Busa setebal 10 cm — tidur gak ngerasain lantai lagi. Empuk tapi tetap padat. 
 ```
 
 ### Prompt 10 detik
-- **🧠 Konsep:** Press test bukti (busa) — angle: "Tebal 10cm, gak ngerasain lantai". Gaya: footage smartphone realistis (bukan avatar), tangan saja tanpa wajah, setting rumah Indonesia natural. Tujuan: menampilkan bukti produk berfungsi lalu mengarahkan ke keranjang kuning. Elemen AI hanya untuk mempercepat produksi — bentuk produk harus cocok dengan foto asli (pakai foto produk sebagai first frame di Flow).
+- **🎯 Fokus:** Fokus Tidur Empuk Nyaris Tak Terasa
 
-- **⏱️ Durasi:** 10 detik · Beat: 0–3s hook visual + teks display muncul → 3–8s demo utama → 8–10s CTA singkat.
-Cara di Google Flow: generate clip 8 detik lalu Extend ±2 detik (atau sambung clip 6+4 di Scenebuilder). Aturan: satu gerakan kamera, satu aksi utama, mulai dan berakhir dengan clean.
+- **🎬 Petunjuk Visual:**
+• Petunjuk Visual Hook (0–2 detik): Rekam tangan menekan permukaan kasur busa 10 cm; busa padat tertekan lalu kembali.
 
-- **🎬 Visual (paste ke Flow):**
+- **🎙️ Voice Over (per segmen):**
+• 0–2 detik (Hook): "Tidur masih ngerasain lantai?"
+• 2–7 detik (Body): "Busa setebal 10 senti — empuk, tapi tetap padat, gak cepat kempes!"
+• 7–10 detik (CTA): "Harga spesial 12.12 — tambah ke keranjang kuning sekarang!"
+
+- **🧑 Talent:**
+talent = mamih close up.png seoran konten kreator hijabers yang ceria, energik dan meyakinkan mengenakan outfit kantoran
+
+- **📦 Produk & Spesifikasi:**
 ```
-Vertical 9:16, realistic handheld smartphone footage. Side profile close-up of a thick 10 cm foam mattress on the floor, a hand sliding along the edge to show its thickness against a ruler-like comparison with the floor. Camera: static extreme close-up, shallow depth of field. Soft neutral daylight, minimal clean aesthetic. Quiet room tone, light hand brush on fabric. No music, no text, no visible faces. Super realistic: vertical 9:16 shot on a modern smartphone with natural handheld micro-shake, authentic material textures, realistic indoor home lighting with subtle sensor noise, natural motion blur, slightly imperfect casual framing like a real customer video, true-to-life colors, no cinematic color grading, no letterbox.
+produk: Kasur Busa 180x140x10cm
+Spesifikasi
+-Ukuran: 180 x 140 x 10 cm
+-Tebal Busa: 10 cm
+-Kapasitas: muat 3 orang
+-Rangka: Tanpa rangka (langsung pakai)
+-Material: Busa padat, tanpa pegas
+-Pemakaian: Langsung pakai, tanpa perakitan
 ```
 
-- **🎙️ Voice Over:**
-Gaya suara: wanita, santai, tempo sedikit cepat, ramah — seperti teman sendiri yang merekomendasikan. Rekam sendiri atau pakai TTS di CapCut (jangan minta Veo membuat suara). Teks siap baca:
-"Busa setebal 10 cm — tidur gak ngerasain lantai lagi. Empuk tapi tetap padat. Kasur busa 180x140. Keranjang kuning."
-
-- **✏️ Display Text:**
-Hook (0–3 detik, teks besar tebal, tengah-atas, warna kontras): "TIDUR GAK KERASAN LANTAI"
-CTA (2 detik terakhir, panah ke bawah): "TAMBAH KE KERANJANG — CEK SEKARANG ↓"
+- **✏️ Display Text (untuk CapCut):**
+Hook (0–2 detik, teks besar tebal, tengah-atas, warna kontras): "TIDUR GAK KERASAN LANTAI"
+CTA (3 detik terakhir, panah ke bawah): "TAMBAH KE KERANJANG — CEK SEKARANG ↓"
 Catatan: tulis sebagai overlay di CapCut — jangan minta Veo menampilkan teks.
 
 - **🚫 Negative Prompt:**
@@ -353,23 +1183,35 @@ cartoon, anime, 3D CGI render, plastic mannequin look, oversaturated colors, art
 
 
 ### Prompt 15 detik
-- **🧠 Konsep:** Press test bukti (busa) — angle: "Tebal 10cm, gak ngerasain lantai". Gaya: footage smartphone realistis (bukan avatar), tangan saja tanpa wajah, setting rumah Indonesia natural. Tujuan: menampilkan bukti produk berfungsi lalu mengarahkan ke keranjang kuning. Elemen AI hanya untuk mempercepat produksi — bentuk produk harus cocok dengan foto asli (pakai foto produk sebagai first frame di Flow).
+- **🎯 Fokus:** Fokus Tidur Empuk Nyaris Tak Terasa
 
-- **⏱️ Durasi:** 15 detik · Beat: 0–3s hook visual + teks display → 3–9s demo utama → 9–13s detail/bukti tambahan → 13–15s CTA.
-Cara di Google Flow: generate clip 8 detik lalu Extend dua kali (atau sambung clip 8+6 di Scenebuilder). Kalau generate terpisah, potong dan sambung setelah beat kedua — jeda antar clip dibuat natural.
+- **🎬 Petunjuk Visual:**
+• Petunjuk Visual Hook (0–2 detik): Rekam tangan menekan permukaan kasur busa 10 cm; busa padat tertekan lalu kembali.
+• Petunjuk Visual Body (2–12 detik): Rekam tangan menepuk-nepuk permukaan kasur; terlihat tebal dan empuk dari samping.
 
-- **🎬 Visual (paste ke Flow):**
+- **🎙️ Voice Over (per segmen):**
+• 0–2 detik (Hook): "Tidur masih ngerasain lantai?"
+• 2–12 detik (Body): "Busa setebal 10 senti — tidur gak ngerasain lantai lagi. Empuk tapi padat, ukuran 180x140 lega buat siapa pun!"
+• 12–15 detik (CTA): "Harga spesial 12.12 — tambah ke keranjang kuning sekarang!"
+
+- **🧑 Talent:**
+talent = mamih close up.png seoran konten kreator hijabers yang ceria, energik dan meyakinkan mengenakan outfit kantoran
+
+- **📦 Produk & Spesifikasi:**
 ```
-Vertical 9:16, realistic handheld smartphone footage. Side profile close-up of a thick 10 cm foam mattress on the floor, a hand sliding along the edge to show its thickness, then the camera pulls back as someone lies down fully on the mattress, the foam supporting the body without touching the floor. Camera: static extreme close-up then smooth pull-back to wide shot. Soft neutral daylight, minimal clean aesthetic. Quiet room tone, light hand brush on fabric, a contented sigh. No music, no text, no visible faces. Super realistic: vertical 9:16 shot on a modern smartphone with natural handheld micro-shake, authentic material textures, realistic indoor home lighting with subtle sensor noise, natural motion blur, slightly imperfect casual framing like a real customer video, true-to-life colors, no cinematic color grading, no letterbox.
+produk: Kasur Busa 180x140x10cm
+Spesifikasi
+-Ukuran: 180 x 140 x 10 cm
+-Tebal Busa: 10 cm
+-Kapasitas: muat 3 orang
+-Rangka: Tanpa rangka (langsung pakai)
+-Material: Busa padat, tanpa pegas
+-Pemakaian: Langsung pakai, tanpa perakitan
 ```
 
-- **🎙️ Voice Over:**
-Gaya suara: wanita, santai, tempo sedikit cepat, ramah — seperti teman sendiri yang merekomendasikan. Rekam sendiri atau pakai TTS di CapCut (jangan minta Veo membuat suara). Teks siap baca:
-"Busa setebal 10 cm — tidur gak ngerasain lantai lagi. Empuk tapi tetap padat. Kasur busa 180x140. Keranjang kuning. Badan melayang, bukan tenggelam ke lantai."
-
-- **✏️ Display Text:**
-Hook (0–3 detik, teks besar tebal, tengah-atas, warna kontras): "TIDUR GAK KERASAN LANTAI"
-CTA (2 detik terakhir, panah ke bawah): "TAMBAH KE KERANJANG — CEK SEKARANG ↓"
+- **✏️ Display Text (untuk CapCut):**
+Hook (0–2 detik, teks besar tebal, tengah-atas, warna kontras): "TIDUR GAK KERASAN LANTAI"
+CTA (3 detik terakhir, panah ke bawah): "TAMBAH KE KERANJANG — CEK SEKARANG ↓"
 Catatan: tulis sebagai overlay di CapCut — jangan minta Veo menampilkan teks.
 
 - **🚫 Negative Prompt:**
@@ -389,23 +1231,204 @@ YouTube, Netflix, browser — semua jalan langsung dari TV. Tizen + Wi-Fi tingga
 ```
 
 ### Prompt 10 detik
-- **🧠 Konsep:** Demo interface smart TV — angle: "Smart TV — YouTube/Netflix langsung". Gaya: footage smartphone realistis (bukan avatar), tangan saja tanpa wajah, setting rumah Indonesia natural. Tujuan: menampilkan bukti produk berfungsi lalu mengarahkan ke keranjang kuning. Elemen AI hanya untuk mempercepat produksi — bentuk produk harus cocok dengan foto asli (pakai foto produk sebagai first frame di Flow).
+- **🎯 Fokus:** Fokus Streaming Langsung Tanpa Alat Tambahan
 
-- **⏱️ Durasi:** 10 detik · Beat: 0–3s hook visual + teks display muncul → 3–8s demo utama → 8–10s CTA singkat.
-Cara di Google Flow: generate clip 8 detik lalu Extend ±2 detik (atau sambung clip 6+4 di Scenebuilder). Aturan: satu gerakan kamera, satu aksi utama, mulai dan berakhir dengan clean.
+- **🎬 Petunjuk Visual:**
+• Petunjuk Visual Hook (0–2 detik): Rekam tangan menekan tombol YouTube di remot; aplikasi langsung terbuka di layar TV.
 
-- **🎬 Visual (paste ke Flow):**
+- **🎙️ Voice Over (per segmen):**
+• 0–2 detik (Hook): "TV lama butuh alat tambahan buat nonton YouTube?"
+• 2–7 detik (Body): "Tizen + Wi-Fi tinggal colok — YouTube, Netflix, browser, semua jalan langsung!"
+• 7–10 detik (CTA): "Stok terbatas, langsung checkout di keranjang kuning bawah!"
+
+- **🧑 Talent:**
+talent = mamih close up.png seoran konten kreator hijabers yang ceria, energik dan meyakinkan mengenakan outfit kantoran
+
+- **📦 Produk & Spesifikasi:**
 ```
-Vertical 9:16, realistic handheld smartphone footage. Close-up of a hand scrolling through streaming app tiles on a 32-inch smart TV interface, selecting one; the app opens with a smooth animation. Camera: slow push-in on the screen from a slight angle. Dim room with screen glow, relaxed evening mood. Soft UI selection sounds, quiet room ambience. No music, no readable text, no visible faces. Super realistic: vertical 9:16 shot on a modern smartphone with natural handheld micro-shake, authentic material textures, realistic indoor home lighting with subtle sensor noise, natural motion blur, slightly imperfect casual framing like a real customer video, true-to-life colors, no cinematic color grading, no letterbox.
+produk: Samsung 32" HD TV HE501 Smart TV UA32HE501HKXXD
+Display
+-Screen Size: 32"
+-Resolution: 1366 x 768
+-Refresh Rate: 50 Hz
+-DLG: N/A
+-Anti Reflection: N/A
+Video
+-Picture Engine: Hyper Real
+-HDR (High Dynamic Range): HDR
+-HDR 10+: Support
+-Auto HDR Remastering: N/A
+-Contrast: Mega Contrast
+-Viewing Angle: N/A
+-Micro Dimming: Micro Dimming Pro
+-Contrast Enhancer: Contrast Enhancer
+-Motion Technology: N/A
+-Smart Calibration: N/A
+-AI Picture: N/A
+-Picture Upscale: N/A
+-AI Motion Enhancer: N/A
+-Supersize Picture Enhancer: N/A
+-HDR Brightness Optimizer: N/A
+-Color Booster: N/A
+-Filmmaker Mode: N/A
+-EyeComfort Mode: N/A
+Audio
+-Dolby Atmos: N/A
+-Object Tracking Sound: OTS Lite
+-Dolby Decoder: MS12 2ch
+-Q-Symphony: Yes
+-Audio Pre-selection Descriptor: N/A
+-Sound Output (RMS): 20 W
+-Speaker Type: 2ch
+-Active Voice Amplifier: N/A
+-Adaptive Sound: Adaptive Sound
+-360 Audio: N/A
+-AI Sound Controller: N/A
+Smart Service
+-Operating System: Tizen Smart TV
+-Bixby: Yes (Voice Ready)
+-Far-Field Voice Interaction: N/A
+-Built-in Voice Assistant: N/A
+-Works with AI Speaker: N/A
+-Samsung TV Plus: N/A
+-Web Browser: Yes
+-SmartThings Hub / Matter Hub / IoT-Sensor Functionality / Quick Remote: N/A
+-Samsung Health: N/A
+-Universal Guide: N/A
+Smart Feature
+-Multi Device Experience: Mobile to TV, Sound Mirroring, Wireless TV On
+-Multi-View: N/A
+-Apple AirPlay: Yes
+-Daily+: N/A
+-Now brief: N/A
+-Storage Share: N/A
+-Live Translate: N/A
+-Vision AI Companion: N/A
+-Generative Wallpaper: N/A
+-Karaoke Mic: N/A
+-Google Cast: N/A
+Game Feature
+-Auto Game Mode (ALLM): N/A
+-Game Motion Plus: N/A
+-VRR: N/A
+-Dynamic Black EQ: N/A
+-Surround Sound: N/A
+-Super Ultra Wide Game View: N/A
+-Game Bar: N/A
+-MiniMap Zoom: N/A
+-Hue Sync: N/A
+-FreeSync: N/A
+-G-SYNC: N/A
+-HGiG: N/A
+-Gaming Hub: N/A
+-AI Auto Game Mode: N/A
+-AI Gaming Optimizer: N/A
+Tuner/Broadcasting
+-Digital Broadcasting: DVB-T2 (*VN: DVB-T2C)
+-Analog Tuner: Yes
+-2 Tuner: N/A
+-CI (Common Interface): N/A
+-Data Broadcasting: N/A
+-TV Key: N/A
+Connectivity
+-Wi-Fi: Yes (Wi-Fi 5)
+-Bluetooth: Yes (5.3)
+-HDMI: 2
+-HDMI Maximum Input Rate: N/A
+-HDMI Audio Return Channel: eARC
+-One Connect Box: N/A
+-Anynet+ (HDMI-CEC): Yes
+-USB: 1 x USB-A
+-POGO (SlimFit Cam Only): N/A
+-Ethernet (LAN): 1
+-Audio Out (Mini Jack): N/A
+-Digital Audio Out (Optical): N/A
+-RF In (Terrestrial / Cable input / Satellite input): 1 / 1(Common Use for Terrestrial) / 0
+-Ex-Link ( RS-232C ): N/A
+-CI Slot: N/A
+Design
+-Design: Slim Look
+-Bezel Type: 3 Bezel-less
+-Front Color: Black
+-Stand Type: Flat Feet
+-Stand Color: Black
+Additional Feature
+-Auto Rotation: N/A
+-Art Mode: N/A
+-Art Store: N/A
+-Motion Detection: N/A
+-Knox Vault: N/A
+-Embeded POP: No
+-EPG: Yes
+-Extended PVR: N/A
+-IP Control: Yes
+-OSD Language: Local Languages
+-V-Chip: N/A
+Accessibility
+-Voice Guide: Chinese(China), English(UK), Korean(Korea)
+-Audio Description: Yes
+-High Contrast: Yes
+-Zoom Menu and Text: Yes
+-SeeColors: Yes
+-Colors Inversion: N/A
+-Grayscale: Yes
+-Auto Picture Off: N/A
+-Magnification: N/A
+-Relumino: N/A
+-Audio Subtitles: N/A
+-Audio Phone Number: N/A
+-Closed Caption (Subtitle): Yes
+-Multi-output Audio: Yes
+-Sign Language Zoom: Yes
+-Caption Position: N/A
+-Separate Closed Caption: N/A
+-Slow Button Repeat: Yes
+-Accessibility Remote: Yes
+-Learn TV Remote: Yes
+-Learn Menu Screen: Yes
+-Accessibility Shortcuts Edit: Yes
+-Auto Menu Sort: Yes
+-Sensory-friendly Mode: N/A
+Power & Eco Solution
+-Power Supply: AC100-240 V~ 50/60 Hz
+-Power Consumption (Max): 60W W
+-Power Consumption (Stand-by): N/A
+-Power Consumption (Energy Saving Mode): N/A
+-Power Consumption (Typical): N/A
+-Yearly Power Consumption (EU standard): N/A
+-Eco Sensor: N/A
+-Auto Power Saving: N/A
+-Energy Efficiency Class: N/A
+-Auto Power Off: Yes
+Dimension
+-Package Size (WxHxD): 790.0 x 506.0 x 123.0 mm
+-Set Size with Stand (WxHxD): 719.4 x 450.0 x 160.3 mm
+-Set Size without Stand (WxHxD): 719.4 x 430.7 x 82.7 mm
+-Stand (Basic) (WxD): 160.3 x 14.7 mm
+-Stand (Minimum) (WxD): N/A
+-VESA Spec: 200.0 x 200.0 mm
+Weight
+-Package Weight: 5.0 kg
+-Set Weight with Stand: 3.6 kg
+-Set Weight without Stand: 3.5 kg
+Accessory
+-Slim Fit Wall-mount Support: N/A
+-Studio Stand Support: N/A
+-Full Motion Slim Wall Mount Support (Y22): N/A
+-SlimFit Cam Support: N/A
+-Zigbee / Thread Module: N/A
+-User Manual: Yes
+-ANT-Cable: N/A
+-Power Cable: Yes
+-HDMI Cable: N/A
+-Slim Gender Cable: N/A
+Software Support
+-Security Update Period (At least 5 years): N/A
 ```
 
-- **🎙️ Voice Over:**
-Gaya suara: wanita, santai, tempo sedikit cepat, ramah — seperti teman sendiri yang merekomendasikan. Rekam sendiri atau pakai TTS di CapCut (jangan minta Veo membuat suara). Teks siap baca:
-"YouTube, Netflix, browser — semua jalan langsung dari TV. Tizen + Wi-Fi tinggal sambung, gak perlu alat tambahan. Cek kuning."
-
-- **✏️ Display Text:**
-Hook (0–3 detik, teks besar tebal, tengah-atas, warna kontras): "YOUTUBE & NETFLIX DI TV"
-CTA (2 detik terakhir, panah ke bawah): "CEK HARGA 12.12 — KERANJANG KUNING ↓"
+- **✏️ Display Text (untuk CapCut):**
+Hook (0–2 detik, teks besar tebal, tengah-atas, warna kontras): "YOUTUBE & NETFLIX DI TV"
+CTA (3 detik terakhir, panah ke bawah): "CEK HARGA 12.12 — KERANJANG KUNING ↓"
 Catatan: tulis sebagai overlay di CapCut — jangan minta Veo menampilkan teks.
 
 - **🚫 Negative Prompt:**
@@ -415,23 +1438,205 @@ cartoon, anime, 3D CGI render, plastic mannequin look, oversaturated colors, art
 
 
 ### Prompt 15 detik
-- **🧠 Konsep:** Demo interface smart TV — angle: "Smart TV — YouTube/Netflix langsung". Gaya: footage smartphone realistis (bukan avatar), tangan saja tanpa wajah, setting rumah Indonesia natural. Tujuan: menampilkan bukti produk berfungsi lalu mengarahkan ke keranjang kuning. Elemen AI hanya untuk mempercepat produksi — bentuk produk harus cocok dengan foto asli (pakai foto produk sebagai first frame di Flow).
+- **🎯 Fokus:** Fokus Streaming Langsung Tanpa Alat Tambahan
 
-- **⏱️ Durasi:** 15 detik · Beat: 0–3s hook visual + teks display → 3–9s demo utama → 9–13s detail/bukti tambahan → 13–15s CTA.
-Cara di Google Flow: generate clip 8 detik lalu Extend dua kali (atau sambung clip 8+6 di Scenebuilder). Kalau generate terpisah, potong dan sambung setelah beat kedua — jeda antar clip dibuat natural.
+- **🎬 Petunjuk Visual:**
+• Petunjuk Visual Hook (0–2 detik): Rekam tangan menekan tombol YouTube di remot; aplikasi langsung terbuka di layar TV.
+• Petunjuk Visual Body (2–12 detik): Rekam tangan memilih video di daftar; video langsung berjalan tanpa buffering.
 
-- **🎬 Visual (paste ke Flow):**
+- **🎙️ Voice Over (per segmen):**
+• 0–2 detik (Hook): "TV lama butuh alat tambahan buat nonton YouTube?"
+• 2–12 detik (Body): "Tizen + Wi-Fi tinggal colok — YouTube, Netflix, browser, semua jalan langsung dari TV. Gak perlu receiver atau alat tambahan!"
+• 12–15 detik (CTA): "Stok terbatas, langsung checkout di keranjang kuning bawah!"
+
+- **🧑 Talent:**
+talent = mamih close up.png seoran konten kreator hijabers yang ceria, energik dan meyakinkan mengenakan outfit kantoran
+
+- **📦 Produk & Spesifikasi:**
 ```
-Vertical 9:16, realistic handheld smartphone footage. Close-up of a hand scrolling through streaming app tiles on a 32-inch smart TV interface, selecting one; the app opens with a smooth animation, then the camera pulls back to show the TV centered above a tidy console with a small Wi-Fi router blinking beside it. Camera: slow push-in on the screen, then smooth pull-back to medium wide shot. Dim room with screen glow, relaxed evening mood. Soft UI selection sounds, quiet room ambience, faint router blink click. No music, no readable text, no visible faces. Super realistic: vertical 9:16 shot on a modern smartphone with natural handheld micro-shake, authentic material textures, realistic indoor home lighting with subtle sensor noise, natural motion blur, slightly imperfect casual framing like a real customer video, true-to-life colors, no cinematic color grading, no letterbox.
+produk: Samsung 32" HD TV HE501 Smart TV UA32HE501HKXXD
+Display
+-Screen Size: 32"
+-Resolution: 1366 x 768
+-Refresh Rate: 50 Hz
+-DLG: N/A
+-Anti Reflection: N/A
+Video
+-Picture Engine: Hyper Real
+-HDR (High Dynamic Range): HDR
+-HDR 10+: Support
+-Auto HDR Remastering: N/A
+-Contrast: Mega Contrast
+-Viewing Angle: N/A
+-Micro Dimming: Micro Dimming Pro
+-Contrast Enhancer: Contrast Enhancer
+-Motion Technology: N/A
+-Smart Calibration: N/A
+-AI Picture: N/A
+-Picture Upscale: N/A
+-AI Motion Enhancer: N/A
+-Supersize Picture Enhancer: N/A
+-HDR Brightness Optimizer: N/A
+-Color Booster: N/A
+-Filmmaker Mode: N/A
+-EyeComfort Mode: N/A
+Audio
+-Dolby Atmos: N/A
+-Object Tracking Sound: OTS Lite
+-Dolby Decoder: MS12 2ch
+-Q-Symphony: Yes
+-Audio Pre-selection Descriptor: N/A
+-Sound Output (RMS): 20 W
+-Speaker Type: 2ch
+-Active Voice Amplifier: N/A
+-Adaptive Sound: Adaptive Sound
+-360 Audio: N/A
+-AI Sound Controller: N/A
+Smart Service
+-Operating System: Tizen Smart TV
+-Bixby: Yes (Voice Ready)
+-Far-Field Voice Interaction: N/A
+-Built-in Voice Assistant: N/A
+-Works with AI Speaker: N/A
+-Samsung TV Plus: N/A
+-Web Browser: Yes
+-SmartThings Hub / Matter Hub / IoT-Sensor Functionality / Quick Remote: N/A
+-Samsung Health: N/A
+-Universal Guide: N/A
+Smart Feature
+-Multi Device Experience: Mobile to TV, Sound Mirroring, Wireless TV On
+-Multi-View: N/A
+-Apple AirPlay: Yes
+-Daily+: N/A
+-Now brief: N/A
+-Storage Share: N/A
+-Live Translate: N/A
+-Vision AI Companion: N/A
+-Generative Wallpaper: N/A
+-Karaoke Mic: N/A
+-Google Cast: N/A
+Game Feature
+-Auto Game Mode (ALLM): N/A
+-Game Motion Plus: N/A
+-VRR: N/A
+-Dynamic Black EQ: N/A
+-Surround Sound: N/A
+-Super Ultra Wide Game View: N/A
+-Game Bar: N/A
+-MiniMap Zoom: N/A
+-Hue Sync: N/A
+-FreeSync: N/A
+-G-SYNC: N/A
+-HGiG: N/A
+-Gaming Hub: N/A
+-AI Auto Game Mode: N/A
+-AI Gaming Optimizer: N/A
+Tuner/Broadcasting
+-Digital Broadcasting: DVB-T2 (*VN: DVB-T2C)
+-Analog Tuner: Yes
+-2 Tuner: N/A
+-CI (Common Interface): N/A
+-Data Broadcasting: N/A
+-TV Key: N/A
+Connectivity
+-Wi-Fi: Yes (Wi-Fi 5)
+-Bluetooth: Yes (5.3)
+-HDMI: 2
+-HDMI Maximum Input Rate: N/A
+-HDMI Audio Return Channel: eARC
+-One Connect Box: N/A
+-Anynet+ (HDMI-CEC): Yes
+-USB: 1 x USB-A
+-POGO (SlimFit Cam Only): N/A
+-Ethernet (LAN): 1
+-Audio Out (Mini Jack): N/A
+-Digital Audio Out (Optical): N/A
+-RF In (Terrestrial / Cable input / Satellite input): 1 / 1(Common Use for Terrestrial) / 0
+-Ex-Link ( RS-232C ): N/A
+-CI Slot: N/A
+Design
+-Design: Slim Look
+-Bezel Type: 3 Bezel-less
+-Front Color: Black
+-Stand Type: Flat Feet
+-Stand Color: Black
+Additional Feature
+-Auto Rotation: N/A
+-Art Mode: N/A
+-Art Store: N/A
+-Motion Detection: N/A
+-Knox Vault: N/A
+-Embeded POP: No
+-EPG: Yes
+-Extended PVR: N/A
+-IP Control: Yes
+-OSD Language: Local Languages
+-V-Chip: N/A
+Accessibility
+-Voice Guide: Chinese(China), English(UK), Korean(Korea)
+-Audio Description: Yes
+-High Contrast: Yes
+-Zoom Menu and Text: Yes
+-SeeColors: Yes
+-Colors Inversion: N/A
+-Grayscale: Yes
+-Auto Picture Off: N/A
+-Magnification: N/A
+-Relumino: N/A
+-Audio Subtitles: N/A
+-Audio Phone Number: N/A
+-Closed Caption (Subtitle): Yes
+-Multi-output Audio: Yes
+-Sign Language Zoom: Yes
+-Caption Position: N/A
+-Separate Closed Caption: N/A
+-Slow Button Repeat: Yes
+-Accessibility Remote: Yes
+-Learn TV Remote: Yes
+-Learn Menu Screen: Yes
+-Accessibility Shortcuts Edit: Yes
+-Auto Menu Sort: Yes
+-Sensory-friendly Mode: N/A
+Power & Eco Solution
+-Power Supply: AC100-240 V~ 50/60 Hz
+-Power Consumption (Max): 60W W
+-Power Consumption (Stand-by): N/A
+-Power Consumption (Energy Saving Mode): N/A
+-Power Consumption (Typical): N/A
+-Yearly Power Consumption (EU standard): N/A
+-Eco Sensor: N/A
+-Auto Power Saving: N/A
+-Energy Efficiency Class: N/A
+-Auto Power Off: Yes
+Dimension
+-Package Size (WxHxD): 790.0 x 506.0 x 123.0 mm
+-Set Size with Stand (WxHxD): 719.4 x 450.0 x 160.3 mm
+-Set Size without Stand (WxHxD): 719.4 x 430.7 x 82.7 mm
+-Stand (Basic) (WxD): 160.3 x 14.7 mm
+-Stand (Minimum) (WxD): N/A
+-VESA Spec: 200.0 x 200.0 mm
+Weight
+-Package Weight: 5.0 kg
+-Set Weight with Stand: 3.6 kg
+-Set Weight without Stand: 3.5 kg
+Accessory
+-Slim Fit Wall-mount Support: N/A
+-Studio Stand Support: N/A
+-Full Motion Slim Wall Mount Support (Y22): N/A
+-SlimFit Cam Support: N/A
+-Zigbee / Thread Module: N/A
+-User Manual: Yes
+-ANT-Cable: N/A
+-Power Cable: Yes
+-HDMI Cable: N/A
+-Slim Gender Cable: N/A
+Software Support
+-Security Update Period (At least 5 years): N/A
 ```
 
-- **🎙️ Voice Over:**
-Gaya suara: wanita, santai, tempo sedikit cepat, ramah — seperti teman sendiri yang merekomendasikan. Rekam sendiri atau pakai TTS di CapCut (jangan minta Veo membuat suara). Teks siap baca:
-"YouTube, Netflix, browser — semua jalan langsung dari TV. Tizen + Wi-Fi tinggal sambung, gak perlu alat tambahan. Cek kuning. Tizen, Wi-Fi tinggal colok — gak perlu receiver tambahan."
-
-- **✏️ Display Text:**
-Hook (0–3 detik, teks besar tebal, tengah-atas, warna kontras): "YOUTUBE & NETFLIX DI TV"
-CTA (2 detik terakhir, panah ke bawah): "CEK HARGA 12.12 — KERANJANG KUNING ↓"
+- **✏️ Display Text (untuk CapCut):**
+Hook (0–2 detik, teks besar tebal, tengah-atas, warna kontras): "YOUTUBE & NETFLIX DI TV"
+CTA (3 detik terakhir, panah ke bawah): "CEK HARGA 12.12 — KERANJANG KUNING ↓"
 Catatan: tulis sebagai overlay di CapCut — jangan minta Veo menampilkan teks.
 
 - **🚫 Negative Prompt:**
@@ -451,23 +1656,40 @@ Kotoran sisa cucian ketangkap di Magic Filter — gak nempel ke baju lagi. Prakt
 ```
 
 ### Prompt 10 detik
-- **🧠 Konsep:** Before-after (filter) — angle: "Magic Filter tangkap kotoran". Gaya: footage smartphone realistis (bukan avatar), tangan saja tanpa wajah, setting rumah Indonesia natural. Tujuan: menampilkan bukti produk berfungsi lalu mengarahkan ke keranjang kuning. Elemen AI hanya untuk mempercepat produksi — bentuk produk harus cocok dengan foto asli (pakai foto produk sebagai first frame di Flow).
+- **🎯 Fokus:** Fokus Kotoran Gak Nempel ke Baju
 
-- **⏱️ Durasi:** 10 detik · Beat: 0–3s hook visual + teks display muncul → 3–8s demo utama → 8–10s CTA singkat.
-Cara di Google Flow: generate clip 8 detik lalu Extend ±2 detik (atau sambung clip 6+4 di Scenebuilder). Aturan: satu gerakan kamera, satu aksi utama, mulai dan berakhir dengan clean.
+- **🎬 Petunjuk Visual:**
+• Petunjuk Visual Hook (0–2 detik): Rekam tangan menarik Magic Filter keluar dari mesin cuci; kotoran terperangkap di jaringannya.
 
-- **🎬 Visual (paste ke Flow):**
+- **🎙️ Voice Over (per segmen):**
+• 0–2 detik (Hook): "Kotoran sisa cucian masih nempel ke baju?"
+• 2–7 detik (Body): "Magic Filter ketangkap semua kotoran — baju bersih, gak perlu bilas ulang!"
+• 7–10 detik (CTA): "Promo 12.12 tinggal hari ini — checkout di keranjang kuning sekarang!"
+
+- **🧑 Talent:**
+talent = mamih close up.png seoran konten kreator hijabers yang ceria, energik dan meyakinkan mengenakan outfit kantoran
+
+- **📦 Produk & Spesifikasi:**
 ```
-Vertical 9:16, realistic handheld smartphone footage. Hands pull out the Magic Filter from inside the washing machine drum, showing lint and debris caught in the mesh, then rinse it under a tap. Camera: close-up on the filter, follow the hands to the sink. Bright bathroom light, satisfying clean mood. Water running sound, plastic filter click. No music, no text, no visible faces. Super realistic: vertical 9:16 shot on a modern smartphone with natural handheld micro-shake, authentic material textures, realistic indoor home lighting with subtle sensor noise, natural motion blur, slightly imperfect casual framing like a real customer video, true-to-life colors, no cinematic color grading, no letterbox.
+produk: Samsung Mesin Cuci WA80H 8kg
+Kapasitas & Fitur
+-Tipe: Top Load
+-Kapasitas: 8 kg
+-Kecepatan Putar: 700 rpm
+-Filter: Magic Filter
+-Perawatan Tabung: Eco Tub Clean
+-Cuci Cepat: Quick Wash
+-Cycle: 6 mode (Blanket, Jeans, Delicates, ...)
+-Kaca: Tempered Glass
+-Panel: Dual Cluster
+Dimensi
+-Ukuran (WxHxD): 540 x 850 x 560 mm
+-Berat: 31 kg
 ```
 
-- **🎙️ Voice Over:**
-Gaya suara: wanita, santai, tempo sedikit cepat, ramah — seperti teman sendiri yang merekomendasikan. Rekam sendiri atau pakai TTS di CapCut (jangan minta Veo membuat suara). Teks siap baca:
-"Kotoran sisa cucian ketangkap di Magic Filter — gak nempel ke baju lagi. Praktis banget. Samsung WA80H, keranjang kuning."
-
-- **✏️ Display Text:**
-Hook (0–3 detik, teks besar tebal, tengah-atas, warna kontras): "KOTORAN GAK NEMPEL"
-CTA (2 detik terakhir, panah ke bawah): "PROMO 12.12 — KLIK KERANJANG ↓"
+- **✏️ Display Text (untuk CapCut):**
+Hook (0–2 detik, teks besar tebal, tengah-atas, warna kontras): "KOTORAN GAK NEMPEL"
+CTA (3 detik terakhir, panah ke bawah): "PROMO 12.12 — KLIK KERANJANG ↓"
 Catatan: tulis sebagai overlay di CapCut — jangan minta Veo menampilkan teks.
 
 - **🚫 Negative Prompt:**
@@ -477,23 +1699,41 @@ cartoon, anime, 3D CGI render, plastic mannequin look, oversaturated colors, art
 
 
 ### Prompt 15 detik
-- **🧠 Konsep:** Before-after (filter) — angle: "Magic Filter tangkap kotoran". Gaya: footage smartphone realistis (bukan avatar), tangan saja tanpa wajah, setting rumah Indonesia natural. Tujuan: menampilkan bukti produk berfungsi lalu mengarahkan ke keranjang kuning. Elemen AI hanya untuk mempercepat produksi — bentuk produk harus cocok dengan foto asli (pakai foto produk sebagai first frame di Flow).
+- **🎯 Fokus:** Fokus Kotoran Gak Nempel ke Baju
 
-- **⏱️ Durasi:** 15 detik · Beat: 0–3s hook visual + teks display → 3–9s demo utama → 9–13s detail/bukti tambahan → 13–15s CTA.
-Cara di Google Flow: generate clip 8 detik lalu Extend dua kali (atau sambung clip 8+6 di Scenebuilder). Kalau generate terpisah, potong dan sambung setelah beat kedua — jeda antar clip dibuat natural.
+- **🎬 Petunjuk Visual:**
+• Petunjuk Visual Hook (0–2 detik): Rekam tangan menarik Magic Filter keluar dari mesin cuci; kotoran terperangkap di jaringannya.
+• Petunjuk Visual Body (2–12 detik): Rekam tangan membilas Magic Filter di air mengalir; kotoran hilang seketika.
 
-- **🎬 Visual (paste ke Flow):**
+- **🎙️ Voice Over (per segmen):**
+• 0–2 detik (Hook): "Kotoran sisa cucian masih nempel ke baju?"
+• 2–12 detik (Body): "Magic Filter ketangkap semua kotoran sisa cucian — baju bersih tanpa bilas ulang. Praktis banget tiap hari!"
+• 12–15 detik (CTA): "Promo 12.12 tinggal hari ini — checkout di keranjang kuning sekarang!"
+
+- **🧑 Talent:**
+talent = mamih close up.png seoran konten kreator hijabers yang ceria, energik dan meyakinkan mengenakan outfit kantoran
+
+- **📦 Produk & Spesifikasi:**
 ```
-Vertical 9:16, realistic handheld smartphone footage. Hands pull out the Magic Filter from inside the washing machine drum, showing lint and debris caught in the mesh, hold it up to the light for a beat, then rinse it under a tap until the mesh is clean again. Camera: close-up on the filter, follow the hands to the sink, then a quick cut-back to the filter sliding home in the drum. Bright bathroom light, satisfying clean mood. Water running sound, plastic filter click, snap of the filter locking in. No music, no text, no visible faces. Super realistic: vertical 9:16 shot on a modern smartphone with natural handheld micro-shake, authentic material textures, realistic indoor home lighting with subtle sensor noise, natural motion blur, slightly imperfect casual framing like a real customer video, true-to-life colors, no cinematic color grading, no letterbox.
+produk: Samsung Mesin Cuci WA80H 8kg
+Kapasitas & Fitur
+-Tipe: Top Load
+-Kapasitas: 8 kg
+-Kecepatan Putar: 700 rpm
+-Filter: Magic Filter
+-Perawatan Tabung: Eco Tub Clean
+-Cuci Cepat: Quick Wash
+-Cycle: 6 mode (Blanket, Jeans, Delicates, ...)
+-Kaca: Tempered Glass
+-Panel: Dual Cluster
+Dimensi
+-Ukuran (WxHxD): 540 x 850 x 560 mm
+-Berat: 31 kg
 ```
 
-- **🎙️ Voice Over:**
-Gaya suara: wanita, santai, tempo sedikit cepat, ramah — seperti teman sendiri yang merekomendasikan. Rekam sendiri atau pakai TTS di CapCut (jangan minta Veo membuat suara). Teks siap baca:
-"Kotoran sisa cucian ketangkap di Magic Filter — gak nempel ke baju lagi. Praktis banget. Samsung WA80H, keranjang kuning. Filternya gampang dicuci — tinggal bilas, selesai."
-
-- **✏️ Display Text:**
-Hook (0–3 detik, teks besar tebal, tengah-atas, warna kontras): "KOTORAN GAK NEMPEL"
-CTA (2 detik terakhir, panah ke bawah): "PROMO 12.12 — KLIK KERANJANG ↓"
+- **✏️ Display Text (untuk CapCut):**
+Hook (0–2 detik, teks besar tebal, tengah-atas, warna kontras): "KOTORAN GAK NEMPEL"
+CTA (3 detik terakhir, panah ke bawah): "PROMO 12.12 — KLIK KERANJANG ↓"
 Catatan: tulis sebagai overlay di CapCut — jangan minta Veo menampilkan teks.
 
 - **🚫 Negative Prompt:**
@@ -513,23 +1753,34 @@ Kamar kos butuh kasur praktis: 180x140 cm, tanpa rangka, langsung pakai. Buka bu
 ```
 
 ### Prompt 10 detik
-- **🧠 Konsep:** Unboxing & setup — angle: "Anak kos — tanpa rangka, langsung pakai". Gaya: footage smartphone realistis (bukan avatar), tangan saja tanpa wajah, setting rumah Indonesia natural. Tujuan: menampilkan bukti produk berfungsi lalu mengarahkan ke keranjang kuning. Elemen AI hanya untuk mempercepat produksi — bentuk produk harus cocok dengan foto asli (pakai foto produk sebagai first frame di Flow).
+- **🎯 Fokus:** Fokus Kasur Praktis Buat Anak Kos
 
-- **⏱️ Durasi:** 10 detik · Beat: 0–3s hook visual + teks display muncul → 3–8s demo utama → 8–10s CTA singkat.
-Cara di Google Flow: generate clip 8 detik lalu Extend ±2 detik (atau sambung clip 6+4 di Scenebuilder). Aturan: satu gerakan kamera, satu aksi utama, mulai dan berakhir dengan clean.
+- **🎬 Petunjuk Visual:**
+• Petunjuk Visual Hook (0–2 detik): Rekam tangan membuka bungkus kasur dan menggelarnya langsung di lantai kamar kos.
 
-- **🎬 Visual (paste ke Flow):**
+- **🎙️ Voice Over (per segmen):**
+• 0–2 detik (Hook): "Anak kos kamar sempit butuh kasur praktis?"
+• 2–7 detik (Body): "180x140 cm, tanpa rangka — buka bungkus, langsung tidur!"
+• 7–10 detik (CTA): "Harga spesial 12.12 — tambah ke keranjang kuning sekarang!"
+
+- **🧑 Talent:**
+talent = mamih close up.png seoran konten kreator hijabers yang ceria, energik dan meyakinkan mengenakan outfit kantoran
+
+- **📦 Produk & Spesifikasi:**
 ```
-Vertical 9:16, realistic handheld smartphone footage. In a small student boarding room, hands unbox a rolled foam mattress and unroll it onto the floor; it flattens out neatly ready to use. Camera: wide shot from the doorway, slight push-in as it unrolls. Warm desk lamp light, simple cozy mood. Plastic wrap crinkle, soft thud of foam unrolling. No music, no text, no visible faces. Super realistic: vertical 9:16 shot on a modern smartphone with natural handheld micro-shake, authentic material textures, realistic indoor home lighting with subtle sensor noise, natural motion blur, slightly imperfect casual framing like a real customer video, true-to-life colors, no cinematic color grading, no letterbox.
+produk: Kasur Busa 180x140x10cm
+Spesifikasi
+-Ukuran: 180 x 140 x 10 cm
+-Tebal Busa: 10 cm
+-Kapasitas: muat 3 orang
+-Rangka: Tanpa rangka (langsung pakai)
+-Material: Busa padat, tanpa pegas
+-Pemakaian: Langsung pakai, tanpa perakitan
 ```
 
-- **🎙️ Voice Over:**
-Gaya suara: wanita, santai, tempo sedikit cepat, ramah — seperti teman sendiri yang merekomendasikan. Rekam sendiri atau pakai TTS di CapCut (jangan minta Veo membuat suara). Teks siap baca:
-"Kamar kos butuh kasur praktis: 180x140 cm, tanpa rangka, langsung pakai. Buka bungkus, langsung tidur. Keranjang kuning."
-
-- **✏️ Display Text:**
-Hook (0–3 detik, teks besar tebal, tengah-atas, warna kontras): "ANAK KOS WAJIB PUNYA"
-CTA (2 detik terakhir, panah ke bawah): "TAMBAH KE KERANJANG — CEK SEKARANG ↓"
+- **✏️ Display Text (untuk CapCut):**
+Hook (0–2 detik, teks besar tebal, tengah-atas, warna kontras): "ANAK KOS WAJIB PUNYA"
+CTA (3 detik terakhir, panah ke bawah): "TAMBAH KE KERANJANG — CEK SEKARANG ↓"
 Catatan: tulis sebagai overlay di CapCut — jangan minta Veo menampilkan teks.
 
 - **🚫 Negative Prompt:**
@@ -539,23 +1790,35 @@ cartoon, anime, 3D CGI render, plastic mannequin look, oversaturated colors, art
 
 
 ### Prompt 15 detik
-- **🧠 Konsep:** Unboxing & setup — angle: "Anak kos — tanpa rangka, langsung pakai". Gaya: footage smartphone realistis (bukan avatar), tangan saja tanpa wajah, setting rumah Indonesia natural. Tujuan: menampilkan bukti produk berfungsi lalu mengarahkan ke keranjang kuning. Elemen AI hanya untuk mempercepat produksi — bentuk produk harus cocok dengan foto asli (pakai foto produk sebagai first frame di Flow).
+- **🎯 Fokus:** Fokus Kasur Praktis Buat Anak Kos
 
-- **⏱️ Durasi:** 15 detik · Beat: 0–3s hook visual + teks display → 3–9s demo utama → 9–13s detail/bukti tambahan → 13–15s CTA.
-Cara di Google Flow: generate clip 8 detik lalu Extend dua kali (atau sambung clip 8+6 di Scenebuilder). Kalau generate terpisah, potong dan sambung setelah beat kedua — jeda antar clip dibuat natural.
+- **🎬 Petunjuk Visual:**
+• Petunjuk Visual Hook (0–2 detik): Rekam tangan membuka bungkus kasur dan menggelarnya langsung di lantai kamar kos.
+• Petunjuk Visual Body (2–12 detik): Rekam tangan membaringkan bantal di kasur yang sudah tergelar; langsung siap dipakai.
 
-- **🎬 Visual (paste ke Flow):**
+- **🎙️ Voice Over (per segmen):**
+• 0–2 detik (Hook): "Anak kos kamar sempit butuh kasur praktis?"
+• 2–12 detik (Body): "180x140 cm, tanpa rangka, langsung pakai — buka bungkus, langsung tidur. Gak perlu rakit, gak perlu nunggu!"
+• 12–15 detik (CTA): "Harga spesial 12.12 — tambah ke keranjang kuning sekarang!"
+
+- **🧑 Talent:**
+talent = mamih close up.png seoran konten kreator hijabers yang ceria, energik dan meyakinkan mengenakan outfit kantoran
+
+- **📦 Produk & Spesifikasi:**
 ```
-Vertical 9:16, realistic handheld smartphone footage. In a small student boarding room, hands unbox a rolled foam mattress and unroll it onto the floor; it flattens out neatly, then a pillow is tossed onto it and a hand smooths the cover. Camera: wide shot from the doorway, slight push-in as it unrolls, then a gentle pan across the made bed. Warm desk lamp light, simple cozy mood. Plastic wrap crinkle, soft thud of foam unrolling, pillow pat. No music, no text, no visible faces. Super realistic: vertical 9:16 shot on a modern smartphone with natural handheld micro-shake, authentic material textures, realistic indoor home lighting with subtle sensor noise, natural motion blur, slightly imperfect casual framing like a real customer video, true-to-life colors, no cinematic color grading, no letterbox.
+produk: Kasur Busa 180x140x10cm
+Spesifikasi
+-Ukuran: 180 x 140 x 10 cm
+-Tebal Busa: 10 cm
+-Kapasitas: muat 3 orang
+-Rangka: Tanpa rangka (langsung pakai)
+-Material: Busa padat, tanpa pegas
+-Pemakaian: Langsung pakai, tanpa perakitan
 ```
 
-- **🎙️ Voice Over:**
-Gaya suara: wanita, santai, tempo sedikit cepat, ramah — seperti teman sendiri yang merekomendasikan. Rekam sendiri atau pakai TTS di CapCut (jangan minta Veo membuat suara). Teks siap baca:
-"Kamar kos butuh kasur praktis: 180x140 cm, tanpa rangka, langsung pakai. Buka bungkus, langsung tidur. Keranjang kuning. Tanpa rangka — buka bungkus, langsung pakai."
-
-- **✏️ Display Text:**
-Hook (0–3 detik, teks besar tebal, tengah-atas, warna kontras): "ANAK KOS WAJIB PUNYA"
-CTA (2 detik terakhir, panah ke bawah): "TAMBAH KE KERANJANG — CEK SEKARANG ↓"
+- **✏️ Display Text (untuk CapCut):**
+Hook (0–2 detik, teks besar tebal, tengah-atas, warna kontras): "ANAK KOS WAJIB PUNYA"
+CTA (3 detik terakhir, panah ke bawah): "TAMBAH KE KERANJANG — CEK SEKARANG ↓"
 Catatan: tulis sebagai overlay di CapCut — jangan minta Veo menampilkan teks.
 
 - **🚫 Negative Prompt:**
@@ -575,23 +1838,204 @@ TV LED 32 inci daya maksimal cuma 60W — nonton seharian tetap santai di dompet
 ```
 
 ### Prompt 10 detik
-- **🧠 Konsep:** Demo fakta (daya) — angle: "Daya maks 60W — nonton seharian santai". Gaya: footage smartphone realistis (bukan avatar), tangan saja tanpa wajah, setting rumah Indonesia natural. Tujuan: menampilkan bukti produk berfungsi lalu mengarahkan ke keranjang kuning. Elemen AI hanya untuk mempercepat produksi — bentuk produk harus cocok dengan foto asli (pakai foto produk sebagai first frame di Flow).
+- **🎯 Fokus:** Fokus Irit Listrik & Streaming Ngebut
 
-- **⏱️ Durasi:** 10 detik · Beat: 0–3s hook visual + teks display muncul → 3–8s demo utama → 8–10s CTA singkat.
-Cara di Google Flow: generate clip 8 detik lalu Extend ±2 detik (atau sambung clip 6+4 di Scenebuilder). Aturan: satu gerakan kamera, satu aksi utama, mulai dan berakhir dengan clean.
+- **🎬 Petunjuk Visual:**
+• Petunjuk Visual Hook (0–2 detik): Rekam tangan menekan tombol YouTube/Netflix di remot Samsung, lalu layar langsung terbuka tanpa loading.
 
-- **🎬 Visual (paste ke Flow):**
+- **🎙️ Voice Over (per segmen):**
+• 0–2 detik (Hook): "TV lama bikin mata sakit dan boros listrik? Upgrade ke sini aja!"
+• 2–7 detik (Body): "Samsung HE501 32 inci! Layar tajam Micro Dimming Pro, Wi-Fi 5 ngebut, dan dayanya irit cuma 60 Watt!"
+• 7–10 detik (CTA): "Stok terbatas, langsung checkout di keranjang kuning bawah!"
+
+- **🧑 Talent:**
+talent = mamih close up.png seoran konten kreator hijabers yang ceria, energik dan meyakinkan mengenakan outfit kantoran
+
+- **📦 Produk & Spesifikasi:**
 ```
-Vertical 9:16, realistic handheld smartphone footage. A hand plugs a slim TV power cord into a wall socket, then the 32-inch TV on the desk flickers to life with a vivid image. Camera: close-up on the socket, tilt up to the turning-on screen. Cozy afternoon light through curtains, easy everyday mood. Plug click, soft TV startup chime, room ambience. No music, no text, no visible faces. Super realistic: vertical 9:16 shot on a modern smartphone with natural handheld micro-shake, authentic material textures, realistic indoor home lighting with subtle sensor noise, natural motion blur, slightly imperfect casual framing like a real customer video, true-to-life colors, no cinematic color grading, no letterbox.
+produk: Samsung 32" HD TV HE501 Smart TV UA32HE501HKXXD
+Display
+-Screen Size: 32"
+-Resolution: 1366 x 768
+-Refresh Rate: 50 Hz
+-DLG: N/A
+-Anti Reflection: N/A
+Video
+-Picture Engine: Hyper Real
+-HDR (High Dynamic Range): HDR
+-HDR 10+: Support
+-Auto HDR Remastering: N/A
+-Contrast: Mega Contrast
+-Viewing Angle: N/A
+-Micro Dimming: Micro Dimming Pro
+-Contrast Enhancer: Contrast Enhancer
+-Motion Technology: N/A
+-Smart Calibration: N/A
+-AI Picture: N/A
+-Picture Upscale: N/A
+-AI Motion Enhancer: N/A
+-Supersize Picture Enhancer: N/A
+-HDR Brightness Optimizer: N/A
+-Color Booster: N/A
+-Filmmaker Mode: N/A
+-EyeComfort Mode: N/A
+Audio
+-Dolby Atmos: N/A
+-Object Tracking Sound: OTS Lite
+-Dolby Decoder: MS12 2ch
+-Q-Symphony: Yes
+-Audio Pre-selection Descriptor: N/A
+-Sound Output (RMS): 20 W
+-Speaker Type: 2ch
+-Active Voice Amplifier: N/A
+-Adaptive Sound: Adaptive Sound
+-360 Audio: N/A
+-AI Sound Controller: N/A
+Smart Service
+-Operating System: Tizen Smart TV
+-Bixby: Yes (Voice Ready)
+-Far-Field Voice Interaction: N/A
+-Built-in Voice Assistant: N/A
+-Works with AI Speaker: N/A
+-Samsung TV Plus: N/A
+-Web Browser: Yes
+-SmartThings Hub / Matter Hub / IoT-Sensor Functionality / Quick Remote: N/A
+-Samsung Health: N/A
+-Universal Guide: N/A
+Smart Feature
+-Multi Device Experience: Mobile to TV, Sound Mirroring, Wireless TV On
+-Multi-View: N/A
+-Apple AirPlay: Yes
+-Daily+: N/A
+-Now brief: N/A
+-Storage Share: N/A
+-Live Translate: N/A
+-Vision AI Companion: N/A
+-Generative Wallpaper: N/A
+-Karaoke Mic: N/A
+-Google Cast: N/A
+Game Feature
+-Auto Game Mode (ALLM): N/A
+-Game Motion Plus: N/A
+-VRR: N/A
+-Dynamic Black EQ: N/A
+-Surround Sound: N/A
+-Super Ultra Wide Game View: N/A
+-Game Bar: N/A
+-MiniMap Zoom: N/A
+-Hue Sync: N/A
+-FreeSync: N/A
+-G-SYNC: N/A
+-HGiG: N/A
+-Gaming Hub: N/A
+-AI Auto Game Mode: N/A
+-AI Gaming Optimizer: N/A
+Tuner/Broadcasting
+-Digital Broadcasting: DVB-T2 (*VN: DVB-T2C)
+-Analog Tuner: Yes
+-2 Tuner: N/A
+-CI (Common Interface): N/A
+-Data Broadcasting: N/A
+-TV Key: N/A
+Connectivity
+-Wi-Fi: Yes (Wi-Fi 5)
+-Bluetooth: Yes (5.3)
+-HDMI: 2
+-HDMI Maximum Input Rate: N/A
+-HDMI Audio Return Channel: eARC
+-One Connect Box: N/A
+-Anynet+ (HDMI-CEC): Yes
+-USB: 1 x USB-A
+-POGO (SlimFit Cam Only): N/A
+-Ethernet (LAN): 1
+-Audio Out (Mini Jack): N/A
+-Digital Audio Out (Optical): N/A
+-RF In (Terrestrial / Cable input / Satellite input): 1 / 1(Common Use for Terrestrial) / 0
+-Ex-Link ( RS-232C ): N/A
+-CI Slot: N/A
+Design
+-Design: Slim Look
+-Bezel Type: 3 Bezel-less
+-Front Color: Black
+-Stand Type: Flat Feet
+-Stand Color: Black
+Additional Feature
+-Auto Rotation: N/A
+-Art Mode: N/A
+-Art Store: N/A
+-Motion Detection: N/A
+-Knox Vault: N/A
+-Embeded POP: No
+-EPG: Yes
+-Extended PVR: N/A
+-IP Control: Yes
+-OSD Language: Local Languages
+-V-Chip: N/A
+Accessibility
+-Voice Guide: Chinese(China), English(UK), Korean(Korea)
+-Audio Description: Yes
+-High Contrast: Yes
+-Zoom Menu and Text: Yes
+-SeeColors: Yes
+-Colors Inversion: N/A
+-Grayscale: Yes
+-Auto Picture Off: N/A
+-Magnification: N/A
+-Relumino: N/A
+-Audio Subtitles: N/A
+-Audio Phone Number: N/A
+-Closed Caption (Subtitle): Yes
+-Multi-output Audio: Yes
+-Sign Language Zoom: Yes
+-Caption Position: N/A
+-Separate Closed Caption: N/A
+-Slow Button Repeat: Yes
+-Accessibility Remote: Yes
+-Learn TV Remote: Yes
+-Learn Menu Screen: Yes
+-Accessibility Shortcuts Edit: Yes
+-Auto Menu Sort: Yes
+-Sensory-friendly Mode: N/A
+Power & Eco Solution
+-Power Supply: AC100-240 V~ 50/60 Hz
+-Power Consumption (Max): 60W W
+-Power Consumption (Stand-by): N/A
+-Power Consumption (Energy Saving Mode): N/A
+-Power Consumption (Typical): N/A
+-Yearly Power Consumption (EU standard): N/A
+-Eco Sensor: N/A
+-Auto Power Saving: N/A
+-Energy Efficiency Class: N/A
+-Auto Power Off: Yes
+Dimension
+-Package Size (WxHxD): 790.0 x 506.0 x 123.0 mm
+-Set Size with Stand (WxHxD): 719.4 x 450.0 x 160.3 mm
+-Set Size without Stand (WxHxD): 719.4 x 430.7 x 82.7 mm
+-Stand (Basic) (WxD): 160.3 x 14.7 mm
+-Stand (Minimum) (WxD): N/A
+-VESA Spec: 200.0 x 200.0 mm
+Weight
+-Package Weight: 5.0 kg
+-Set Weight with Stand: 3.6 kg
+-Set Weight without Stand: 3.5 kg
+Accessory
+-Slim Fit Wall-mount Support: N/A
+-Studio Stand Support: N/A
+-Full Motion Slim Wall Mount Support (Y22): N/A
+-SlimFit Cam Support: N/A
+-Zigbee / Thread Module: N/A
+-User Manual: Yes
+-ANT-Cable: N/A
+-Power Cable: Yes
+-HDMI Cable: N/A
+-Slim Gender Cable: N/A
+Software Support
+-Security Update Period (At least 5 years): N/A
 ```
 
-- **🎙️ Voice Over:**
-Gaya suara: wanita, santai, tempo sedikit cepat, ramah — seperti teman sendiri yang merekomendasikan. Rekam sendiri atau pakai TTS di CapCut (jangan minta Veo membuat suara). Teks siap baca:
-"TV LED 32 inci daya maksimal cuma 60W — nonton seharian tetap santai di dompet. Promo 12.12 ada di keranjang kuning."
-
-- **✏️ Display Text:**
-Hook (0–3 detik, teks besar tebal, tengah-atas, warna kontras): "NONTON SEHARIAN, LISTRIK AMAN"
-CTA (2 detik terakhir, panah ke bawah): "CEK HARGA 12.12 — KERANJANG KUNING ↓"
+- **✏️ Display Text (untuk CapCut):**
+Hook (0–2 detik, teks besar tebal, tengah-atas, warna kontras): "NONTON SEHARIAN, LISTRIK AMAN"
+CTA (3 detik terakhir, panah ke bawah): "CEK HARGA 12.12 — KERANJANG KUNING ↓"
 Catatan: tulis sebagai overlay di CapCut — jangan minta Veo menampilkan teks.
 
 - **🚫 Negative Prompt:**
@@ -601,23 +2045,205 @@ cartoon, anime, 3D CGI render, plastic mannequin look, oversaturated colors, art
 
 
 ### Prompt 15 detik
-- **🧠 Konsep:** Demo fakta (daya) — angle: "Daya maks 60W — nonton seharian santai". Gaya: footage smartphone realistis (bukan avatar), tangan saja tanpa wajah, setting rumah Indonesia natural. Tujuan: menampilkan bukti produk berfungsi lalu mengarahkan ke keranjang kuning. Elemen AI hanya untuk mempercepat produksi — bentuk produk harus cocok dengan foto asli (pakai foto produk sebagai first frame di Flow).
+- **🎯 Fokus:** Fokus Irit Listrik & Streaming Ngebut
 
-- **⏱️ Durasi:** 15 detik · Beat: 0–3s hook visual + teks display → 3–9s demo utama → 9–13s detail/bukti tambahan → 13–15s CTA.
-Cara di Google Flow: generate clip 8 detik lalu Extend dua kali (atau sambung clip 8+6 di Scenebuilder). Kalau generate terpisah, potong dan sambung setelah beat kedua — jeda antar clip dibuat natural.
+- **🎬 Petunjuk Visual:**
+• Petunjuk Visual Hook (0–2 detik): Rekam tangan menekan tombol YouTube/Netflix di remot Samsung, lalu layar langsung terbuka tanpa loading.
+• Petunjuk Visual Body (2–12 detik): Rekam kamera tilt ke bodi TV menampilkan label daya 60W, lalu layar menyala terang.
 
-- **🎬 Visual (paste ke Flow):**
+- **🎙️ Voice Over (per segmen):**
+• 0–2 detik (Hook): "TV lama bikin mata sakit dan boros listrik? Upgrade ke sini aja!"
+• 2–12 detik (Body): "Samsung HE501 32 inci! Layar tajam Micro Dimming Pro, Wi-Fi 5 ngebut, dan dayanya irit cuma 60 Watt. Nonton seharian pun listrik tetap aman!"
+• 12–15 detik (CTA): "Stok terbatas, langsung checkout di keranjang kuning bawah!"
+
+- **🧑 Talent:**
+talent = mamih close up.png seoran konten kreator hijabers yang ceria, energik dan meyakinkan mengenakan outfit kantoran
+
+- **📦 Produk & Spesifikasi:**
 ```
-Vertical 9:16, realistic handheld smartphone footage. A hand plugs a slim TV power cord into a wall socket, then the 32-inch TV on the desk flickers to life with a vivid image; the camera drifts sideways to a small power meter on the wall showing a low steady reading. Camera: close-up on the socket, tilt up to the turning-on screen, gentle lateral drift to the meter. Cozy afternoon light through curtains, easy everyday mood. Plug click, soft TV startup chime, room ambience. No music, no readable text, no visible faces. Super realistic: vertical 9:16 shot on a modern smartphone with natural handheld micro-shake, authentic material textures, realistic indoor home lighting with subtle sensor noise, natural motion blur, slightly imperfect casual framing like a real customer video, true-to-life colors, no cinematic color grading, no letterbox.
+produk: Samsung 32" HD TV HE501 Smart TV UA32HE501HKXXD
+Display
+-Screen Size: 32"
+-Resolution: 1366 x 768
+-Refresh Rate: 50 Hz
+-DLG: N/A
+-Anti Reflection: N/A
+Video
+-Picture Engine: Hyper Real
+-HDR (High Dynamic Range): HDR
+-HDR 10+: Support
+-Auto HDR Remastering: N/A
+-Contrast: Mega Contrast
+-Viewing Angle: N/A
+-Micro Dimming: Micro Dimming Pro
+-Contrast Enhancer: Contrast Enhancer
+-Motion Technology: N/A
+-Smart Calibration: N/A
+-AI Picture: N/A
+-Picture Upscale: N/A
+-AI Motion Enhancer: N/A
+-Supersize Picture Enhancer: N/A
+-HDR Brightness Optimizer: N/A
+-Color Booster: N/A
+-Filmmaker Mode: N/A
+-EyeComfort Mode: N/A
+Audio
+-Dolby Atmos: N/A
+-Object Tracking Sound: OTS Lite
+-Dolby Decoder: MS12 2ch
+-Q-Symphony: Yes
+-Audio Pre-selection Descriptor: N/A
+-Sound Output (RMS): 20 W
+-Speaker Type: 2ch
+-Active Voice Amplifier: N/A
+-Adaptive Sound: Adaptive Sound
+-360 Audio: N/A
+-AI Sound Controller: N/A
+Smart Service
+-Operating System: Tizen Smart TV
+-Bixby: Yes (Voice Ready)
+-Far-Field Voice Interaction: N/A
+-Built-in Voice Assistant: N/A
+-Works with AI Speaker: N/A
+-Samsung TV Plus: N/A
+-Web Browser: Yes
+-SmartThings Hub / Matter Hub / IoT-Sensor Functionality / Quick Remote: N/A
+-Samsung Health: N/A
+-Universal Guide: N/A
+Smart Feature
+-Multi Device Experience: Mobile to TV, Sound Mirroring, Wireless TV On
+-Multi-View: N/A
+-Apple AirPlay: Yes
+-Daily+: N/A
+-Now brief: N/A
+-Storage Share: N/A
+-Live Translate: N/A
+-Vision AI Companion: N/A
+-Generative Wallpaper: N/A
+-Karaoke Mic: N/A
+-Google Cast: N/A
+Game Feature
+-Auto Game Mode (ALLM): N/A
+-Game Motion Plus: N/A
+-VRR: N/A
+-Dynamic Black EQ: N/A
+-Surround Sound: N/A
+-Super Ultra Wide Game View: N/A
+-Game Bar: N/A
+-MiniMap Zoom: N/A
+-Hue Sync: N/A
+-FreeSync: N/A
+-G-SYNC: N/A
+-HGiG: N/A
+-Gaming Hub: N/A
+-AI Auto Game Mode: N/A
+-AI Gaming Optimizer: N/A
+Tuner/Broadcasting
+-Digital Broadcasting: DVB-T2 (*VN: DVB-T2C)
+-Analog Tuner: Yes
+-2 Tuner: N/A
+-CI (Common Interface): N/A
+-Data Broadcasting: N/A
+-TV Key: N/A
+Connectivity
+-Wi-Fi: Yes (Wi-Fi 5)
+-Bluetooth: Yes (5.3)
+-HDMI: 2
+-HDMI Maximum Input Rate: N/A
+-HDMI Audio Return Channel: eARC
+-One Connect Box: N/A
+-Anynet+ (HDMI-CEC): Yes
+-USB: 1 x USB-A
+-POGO (SlimFit Cam Only): N/A
+-Ethernet (LAN): 1
+-Audio Out (Mini Jack): N/A
+-Digital Audio Out (Optical): N/A
+-RF In (Terrestrial / Cable input / Satellite input): 1 / 1(Common Use for Terrestrial) / 0
+-Ex-Link ( RS-232C ): N/A
+-CI Slot: N/A
+Design
+-Design: Slim Look
+-Bezel Type: 3 Bezel-less
+-Front Color: Black
+-Stand Type: Flat Feet
+-Stand Color: Black
+Additional Feature
+-Auto Rotation: N/A
+-Art Mode: N/A
+-Art Store: N/A
+-Motion Detection: N/A
+-Knox Vault: N/A
+-Embeded POP: No
+-EPG: Yes
+-Extended PVR: N/A
+-IP Control: Yes
+-OSD Language: Local Languages
+-V-Chip: N/A
+Accessibility
+-Voice Guide: Chinese(China), English(UK), Korean(Korea)
+-Audio Description: Yes
+-High Contrast: Yes
+-Zoom Menu and Text: Yes
+-SeeColors: Yes
+-Colors Inversion: N/A
+-Grayscale: Yes
+-Auto Picture Off: N/A
+-Magnification: N/A
+-Relumino: N/A
+-Audio Subtitles: N/A
+-Audio Phone Number: N/A
+-Closed Caption (Subtitle): Yes
+-Multi-output Audio: Yes
+-Sign Language Zoom: Yes
+-Caption Position: N/A
+-Separate Closed Caption: N/A
+-Slow Button Repeat: Yes
+-Accessibility Remote: Yes
+-Learn TV Remote: Yes
+-Learn Menu Screen: Yes
+-Accessibility Shortcuts Edit: Yes
+-Auto Menu Sort: Yes
+-Sensory-friendly Mode: N/A
+Power & Eco Solution
+-Power Supply: AC100-240 V~ 50/60 Hz
+-Power Consumption (Max): 60W W
+-Power Consumption (Stand-by): N/A
+-Power Consumption (Energy Saving Mode): N/A
+-Power Consumption (Typical): N/A
+-Yearly Power Consumption (EU standard): N/A
+-Eco Sensor: N/A
+-Auto Power Saving: N/A
+-Energy Efficiency Class: N/A
+-Auto Power Off: Yes
+Dimension
+-Package Size (WxHxD): 790.0 x 506.0 x 123.0 mm
+-Set Size with Stand (WxHxD): 719.4 x 450.0 x 160.3 mm
+-Set Size without Stand (WxHxD): 719.4 x 430.7 x 82.7 mm
+-Stand (Basic) (WxD): 160.3 x 14.7 mm
+-Stand (Minimum) (WxD): N/A
+-VESA Spec: 200.0 x 200.0 mm
+Weight
+-Package Weight: 5.0 kg
+-Set Weight with Stand: 3.6 kg
+-Set Weight without Stand: 3.5 kg
+Accessory
+-Slim Fit Wall-mount Support: N/A
+-Studio Stand Support: N/A
+-Full Motion Slim Wall Mount Support (Y22): N/A
+-SlimFit Cam Support: N/A
+-Zigbee / Thread Module: N/A
+-User Manual: Yes
+-ANT-Cable: N/A
+-Power Cable: Yes
+-HDMI Cable: N/A
+-Slim Gender Cable: N/A
+Software Support
+-Security Update Period (At least 5 years): N/A
 ```
 
-- **🎙️ Voice Over:**
-Gaya suara: wanita, santai, tempo sedikit cepat, ramah — seperti teman sendiri yang merekomendasikan. Rekam sendiri atau pakai TTS di CapCut (jangan minta Veo membuat suara). Teks siap baca:
-"TV LED 32 inci daya maksimal cuma 60W — nonton seharian tetap santai di dompet. Promo 12.12 ada di keranjang kuning. Daya maksimalnya cuma 60 watt — hemat buat nonton seharian."
-
-- **✏️ Display Text:**
-Hook (0–3 detik, teks besar tebal, tengah-atas, warna kontras): "NONTON SEHARIAN, LISTRIK AMAN"
-CTA (2 detik terakhir, panah ke bawah): "CEK HARGA 12.12 — KERANJANG KUNING ↓"
+- **✏️ Display Text (untuk CapCut):**
+Hook (0–2 detik, teks besar tebal, tengah-atas, warna kontras): "NONTON SEHARIAN, LISTRIK AMAN"
+CTA (3 detik terakhir, panah ke bawah): "CEK HARGA 12.12 — KERANJANG KUNING ↓"
 Catatan: tulis sebagai overlay di CapCut — jangan minta Veo menampilkan teks.
 
 - **🚫 Negative Prompt:**
@@ -637,23 +2263,40 @@ Cucian mendadak? Quick Wash siap — baju kerja besok pagi beres malam ini. Sams
 ```
 
 ### Prompt 10 detik
-- **🧠 Konsep:** Demo kecepatan (quick wash) — angle: "Quick Wash — baju besok beres malam ini". Gaya: footage smartphone realistis (bukan avatar), tangan saja tanpa wajah, setting rumah Indonesia natural. Tujuan: menampilkan bukti produk berfungsi lalu mengarahkan ke keranjang kuning. Elemen AI hanya untuk mempercepat produksi — bentuk produk harus cocok dengan foto asli (pakai foto produk sebagai first frame di Flow).
+- **🎯 Fokus:** Fokus Cucian Mendadak Beres Malam Ini
 
-- **⏱️ Durasi:** 10 detik · Beat: 0–3s hook visual + teks display muncul → 3–8s demo utama → 8–10s CTA singkat.
-Cara di Google Flow: generate clip 8 detik lalu Extend ±2 detik (atau sambung clip 6+4 di Scenebuilder). Aturan: satu gerakan kamera, satu aksi utama, mulai dan berakhir dengan clean.
+- **🎬 Petunjuk Visual:**
+• Petunjuk Visual Hook (0–2 detik): Rekam tangan menekan tombol Quick Wash di panel mesin cuci; indikator menyala.
 
-- **🎬 Visual (paste ke Flow):**
+- **🎙️ Voice Over (per segmen):**
+• 0–2 detik (Hook): "Cucian mendadak besok pagi?"
+• 2–7 detik (Body): "Quick Wash siap — baju kerja besok pagi beres malam ini!"
+• 7–10 detik (CTA): "Promo 12.12 tinggal hari ini — checkout di keranjang kuning sekarang!"
+
+- **🧑 Talent:**
+talent = mamih close up.png seoran konten kreator hijabers yang ceria, energik dan meyakinkan mengenakan outfit kantoran
+
+- **📦 Produk & Spesifikasi:**
 ```
-Vertical 9:16, realistic handheld smartphone footage. Hands toss a small load of shirts into the top-load washing machine and press the Quick Wash button; the machine starts with a beep. Camera: medium shot, quick push-in to the button press. Evening kitchen-laundry area, warm light, urgent but calm mood. Electronic beep, water rushing in, machine hum starting. No music, no text, no visible faces. Super realistic: vertical 9:16 shot on a modern smartphone with natural handheld micro-shake, authentic material textures, realistic indoor home lighting with subtle sensor noise, natural motion blur, slightly imperfect casual framing like a real customer video, true-to-life colors, no cinematic color grading, no letterbox.
+produk: Samsung Mesin Cuci WA80H 8kg
+Kapasitas & Fitur
+-Tipe: Top Load
+-Kapasitas: 8 kg
+-Kecepatan Putar: 700 rpm
+-Filter: Magic Filter
+-Perawatan Tabung: Eco Tub Clean
+-Cuci Cepat: Quick Wash
+-Cycle: 6 mode (Blanket, Jeans, Delicates, ...)
+-Kaca: Tempered Glass
+-Panel: Dual Cluster
+Dimensi
+-Ukuran (WxHxD): 540 x 850 x 560 mm
+-Berat: 31 kg
 ```
 
-- **🎙️ Voice Over:**
-Gaya suara: wanita, santai, tempo sedikit cepat, ramah — seperti teman sendiri yang merekomendasikan. Rekam sendiri atau pakai TTS di CapCut (jangan minta Veo membuat suara). Teks siap baca:
-"Cucian mendadak? Quick Wash siap — baju kerja besok pagi beres malam ini. Samsung WA80H. Klik keranjang kuning."
-
-- **✏️ Display Text:**
-Hook (0–3 detik, teks besar tebal, tengah-atas, warna kontras): "CUCIAN MENDADAK? BERES"
-CTA (2 detik terakhir, panah ke bawah): "PROMO 12.12 — KLIK KERANJANG ↓"
+- **✏️ Display Text (untuk CapCut):**
+Hook (0–2 detik, teks besar tebal, tengah-atas, warna kontras): "CUCIAN MENDADAK? BERES"
+CTA (3 detik terakhir, panah ke bawah): "PROMO 12.12 — KLIK KERANJANG ↓"
 Catatan: tulis sebagai overlay di CapCut — jangan minta Veo menampilkan teks.
 
 - **🚫 Negative Prompt:**
@@ -663,23 +2306,41 @@ cartoon, anime, 3D CGI render, plastic mannequin look, oversaturated colors, art
 
 
 ### Prompt 15 detik
-- **🧠 Konsep:** Demo kecepatan (quick wash) — angle: "Quick Wash — baju besok beres malam ini". Gaya: footage smartphone realistis (bukan avatar), tangan saja tanpa wajah, setting rumah Indonesia natural. Tujuan: menampilkan bukti produk berfungsi lalu mengarahkan ke keranjang kuning. Elemen AI hanya untuk mempercepat produksi — bentuk produk harus cocok dengan foto asli (pakai foto produk sebagai first frame di Flow).
+- **🎯 Fokus:** Fokus Cucian Mendadak Beres Malam Ini
 
-- **⏱️ Durasi:** 15 detik · Beat: 0–3s hook visual + teks display → 3–9s demo utama → 9–13s detail/bukti tambahan → 13–15s CTA.
-Cara di Google Flow: generate clip 8 detik lalu Extend dua kali (atau sambung clip 8+6 di Scenebuilder). Kalau generate terpisah, potong dan sambung setelah beat kedua — jeda antar clip dibuat natural.
+- **🎬 Petunjuk Visual:**
+• Petunjuk Visual Hook (0–2 detik): Rekam tangan menekan tombol Quick Wash di panel mesin cuci; indikator menyala.
+• Petunjuk Visual Body (2–12 detik): Rekam tabung berputar cepat; kamera tilt ke panel timer yang berkurang.
 
-- **🎬 Visual (paste ke Flow):**
+- **🎙️ Voice Over (per segmen):**
+• 0–2 detik (Hook): "Cucian mendadak besok pagi?"
+• 2–12 detik (Body): "Quick Wash siap — baju kerja besok pagi beres malam ini. Kapasitas 8 kilo, sekali jalan langsung wangi!"
+• 12–15 detik (CTA): "Promo 12.12 tinggal hari ini — checkout di keranjang kuning sekarang!"
+
+- **🧑 Talent:**
+talent = mamih close up.png seoran konten kreator hijabers yang ceria, energik dan meyakinkan mengenakan outfit kantoran
+
+- **📦 Produk & Spesifikasi:**
 ```
-Vertical 9:16, realistic handheld smartphone footage. Hands toss a small load of shirts into the top-load washing machine and press the Quick Wash button; the machine starts with a beep, then a quick cut shows a clock on the wall and fresh dry shirts hanging nearby. Camera: medium shot, quick push-in to the button press, then a short tilt to the wall clock. Evening kitchen-laundry area, warm light, urgent but calm mood. Electronic beep, water rushing in, machine hum, faint clock tick. No music, no readable text, no visible faces. Super realistic: vertical 9:16 shot on a modern smartphone with natural handheld micro-shake, authentic material textures, realistic indoor home lighting with subtle sensor noise, natural motion blur, slightly imperfect casual framing like a real customer video, true-to-life colors, no cinematic color grading, no letterbox.
+produk: Samsung Mesin Cuci WA80H 8kg
+Kapasitas & Fitur
+-Tipe: Top Load
+-Kapasitas: 8 kg
+-Kecepatan Putar: 700 rpm
+-Filter: Magic Filter
+-Perawatan Tabung: Eco Tub Clean
+-Cuci Cepat: Quick Wash
+-Cycle: 6 mode (Blanket, Jeans, Delicates, ...)
+-Kaca: Tempered Glass
+-Panel: Dual Cluster
+Dimensi
+-Ukuran (WxHxD): 540 x 850 x 560 mm
+-Berat: 31 kg
 ```
 
-- **🎙️ Voice Over:**
-Gaya suara: wanita, santai, tempo sedikit cepat, ramah — seperti teman sendiri yang merekomendasikan. Rekam sendiri atau pakai TTS di CapCut (jangan minta Veo membuat suara). Teks siap baca:
-"Cucian mendadak? Quick Wash siap — baju kerja besok pagi beres malam ini. Samsung WA80H. Klik keranjang kuning. Baju kerja besok pagi, beres malam ini."
-
-- **✏️ Display Text:**
-Hook (0–3 detik, teks besar tebal, tengah-atas, warna kontras): "CUCIAN MENDADAK? BERES"
-CTA (2 detik terakhir, panah ke bawah): "PROMO 12.12 — KLIK KERANJANG ↓"
+- **✏️ Display Text (untuk CapCut):**
+Hook (0–2 detik, teks besar tebal, tengah-atas, warna kontras): "CUCIAN MENDADAK? BERES"
+CTA (3 detik terakhir, panah ke bawah): "PROMO 12.12 — KLIK KERANJANG ↓"
 Catatan: tulis sebagai overlay di CapCut — jangan minta Veo menampilkan teks.
 
 - **🚫 Negative Prompt:**
@@ -699,23 +2360,34 @@ Tidur berdua atau bertiga tetap muat — kasur busa 180x140 cm. Promo 12.12 di k
 ```
 
 ### Prompt 10 detik
-- **🧠 Konsep:** Showcase ukuran — angle: "Ukuran besar muat berdua/tiga". Gaya: footage smartphone realistis (bukan avatar), tangan saja tanpa wajah, setting rumah Indonesia natural. Tujuan: menampilkan bukti produk berfungsi lalu mengarahkan ke keranjang kuning. Elemen AI hanya untuk mempercepat produksi — bentuk produk harus cocok dengan foto asli (pakai foto produk sebagai first frame di Flow).
+- **🎯 Fokus:** Fokus Lega Buat Berdua Atau Bertiga
 
-- **⏱️ Durasi:** 10 detik · Beat: 0–3s hook visual + teks display muncul → 3–8s demo utama → 8–10s CTA singkat.
-Cara di Google Flow: generate clip 8 detik lalu Extend ±2 detik (atau sambung clip 6+4 di Scenebuilder). Aturan: satu gerakan kamera, satu aksi utama, mulai dan berakhir dengan clean.
+- **🎬 Petunjuk Visual:**
+• Petunjuk Visual Hook (0–2 detik): Rekam tangan merentangkan tangan di atas kasur 180x140; permukaan lega terlihat jelas.
 
-- **🎬 Visual (paste ke Flow):**
+- **🎙️ Voice Over (per segmen):**
+• 0–2 detik (Hook): "Tidur berdua masih berebut tempat?"
+• 2–7 detik (Body): "Kasur busa 180x140 cm — berdua atau bertiga tetap muat lega!"
+• 7–10 detik (CTA): "Harga spesial 12.12 — tambah ke keranjang kuning sekarang!"
+
+- **🧑 Talent:**
+talent = mamih close up.png seoran konten kreator hijabers yang ceria, energik dan meyakinkan mengenakan outfit kantoran
+
+- **📦 Produk & Spesifikasi:**
 ```
-Vertical 9:16, realistic handheld smartphone footage. Overhead shot of a large 180x140 cm foam mattress; two pillows are placed side by side on it with plenty of room to spare. Camera: top-down overhead, slow rotation. Bright airy bedroom, fresh linen mood. Soft fabric sounds, pillow fluff. No music, no text, no visible faces. Super realistic: vertical 9:16 shot on a modern smartphone with natural handheld micro-shake, authentic material textures, realistic indoor home lighting with subtle sensor noise, natural motion blur, slightly imperfect casual framing like a real customer video, true-to-life colors, no cinematic color grading, no letterbox.
+produk: Kasur Busa 180x140x10cm
+Spesifikasi
+-Ukuran: 180 x 140 x 10 cm
+-Tebal Busa: 10 cm
+-Kapasitas: muat 3 orang
+-Rangka: Tanpa rangka (langsung pakai)
+-Material: Busa padat, tanpa pegas
+-Pemakaian: Langsung pakai, tanpa perakitan
 ```
 
-- **🎙️ Voice Over:**
-Gaya suara: wanita, santai, tempo sedikit cepat, ramah — seperti teman sendiri yang merekomendasikan. Rekam sendiri atau pakai TTS di CapCut (jangan minta Veo membuat suara). Teks siap baca:
-"Tidur berdua atau bertiga tetap muat — kasur busa 180x140 cm. Promo 12.12 di keranjang kuning, cek sebelum kehabisan."
-
-- **✏️ Display Text:**
-Hook (0–3 detik, teks besar tebal, tengah-atas, warna kontras): "MUAT BERDUA ATAU BERTIGA"
-CTA (2 detik terakhir, panah ke bawah): "TAMBAH KE KERANJANG — CEK SEKARANG ↓"
+- **✏️ Display Text (untuk CapCut):**
+Hook (0–2 detik, teks besar tebal, tengah-atas, warna kontras): "MUAT BERDUA ATAU BERTIGA"
+CTA (3 detik terakhir, panah ke bawah): "TAMBAH KE KERANJANG — CEK SEKARANG ↓"
 Catatan: tulis sebagai overlay di CapCut — jangan minta Veo menampilkan teks.
 
 - **🚫 Negative Prompt:**
@@ -725,23 +2397,35 @@ cartoon, anime, 3D CGI render, plastic mannequin look, oversaturated colors, art
 
 
 ### Prompt 15 detik
-- **🧠 Konsep:** Showcase ukuran — angle: "Ukuran besar muat berdua/tiga". Gaya: footage smartphone realistis (bukan avatar), tangan saja tanpa wajah, setting rumah Indonesia natural. Tujuan: menampilkan bukti produk berfungsi lalu mengarahkan ke keranjang kuning. Elemen AI hanya untuk mempercepat produksi — bentuk produk harus cocok dengan foto asli (pakai foto produk sebagai first frame di Flow).
+- **🎯 Fokus:** Fokus Lega Buat Berdua Atau Bertiga
 
-- **⏱️ Durasi:** 15 detik · Beat: 0–3s hook visual + teks display → 3–9s demo utama → 9–13s detail/bukti tambahan → 13–15s CTA.
-Cara di Google Flow: generate clip 8 detik lalu Extend dua kali (atau sambung clip 8+6 di Scenebuilder). Kalau generate terpisah, potong dan sambung setelah beat kedua — jeda antar clip dibuat natural.
+- **🎬 Petunjuk Visual:**
+• Petunjuk Visual Hook (0–2 detik): Rekam tangan merentangkan tangan di atas kasur 180x140; permukaan lega terlihat jelas.
+• Petunjuk Visual Body (2–12 detik): Rekam dua bantal diletakkan berjauhan di kasur; masih banyak sisa ruang.
 
-- **🎬 Visual (paste ke Flow):**
+- **🎙️ Voice Over (per segmen):**
+• 0–2 detik (Hook): "Tidur berdua masih berebut tempat?"
+• 2–12 detik (Body): "Kasur busa 180x140 cm — berdua atau bertiga tetap muat lega. Tebal 10 senti, empuk tapi tetap menopang badan!"
+• 12–15 detik (CTA): "Harga spesial 12.12 — tambah ke keranjang kuning sekarang!"
+
+- **🧑 Talent:**
+talent = mamih close up.png seoran konten kreator hijabers yang ceria, energik dan meyakinkan mengenakan outfit kantoran
+
+- **📦 Produk & Spesifikasi:**
 ```
-Vertical 9:16, realistic handheld smartphone footage. Overhead shot of a large 180x140 cm foam mattress; two pillows are placed side by side with plenty of room to spare, then a third pillow joins them to show it still fits. Camera: top-down overhead, slow rotation. Bright airy bedroom, fresh linen mood. Soft fabric sounds, pillow fluff, light laughter off-camera. No music, no text, no visible faces. Super realistic: vertical 9:16 shot on a modern smartphone with natural handheld micro-shake, authentic material textures, realistic indoor home lighting with subtle sensor noise, natural motion blur, slightly imperfect casual framing like a real customer video, true-to-life colors, no cinematic color grading, no letterbox.
+produk: Kasur Busa 180x140x10cm
+Spesifikasi
+-Ukuran: 180 x 140 x 10 cm
+-Tebal Busa: 10 cm
+-Kapasitas: muat 3 orang
+-Rangka: Tanpa rangka (langsung pakai)
+-Material: Busa padat, tanpa pegas
+-Pemakaian: Langsung pakai, tanpa perakitan
 ```
 
-- **🎙️ Voice Over:**
-Gaya suara: wanita, santai, tempo sedikit cepat, ramah — seperti teman sendiri yang merekomendasikan. Rekam sendiri atau pakai TTS di CapCut (jangan minta Veo membuat suara). Teks siap baca:
-"Tidur berdua atau bertiga tetap muat — kasur busa 180x140 cm. Promo 12.12 di keranjang kuning, cek sebelum kehabisan. Ukuran 180 kali 140 senti — lega buat siapa pun."
-
-- **✏️ Display Text:**
-Hook (0–3 detik, teks besar tebal, tengah-atas, warna kontras): "MUAT BERDUA ATAU BERTIGA"
-CTA (2 detik terakhir, panah ke bawah): "TAMBAH KE KERANJANG — CEK SEKARANG ↓"
+- **✏️ Display Text (untuk CapCut):**
+Hook (0–2 detik, teks besar tebal, tengah-atas, warna kontras): "MUAT BERDUA ATAU BERTIGA"
+CTA (3 detik terakhir, panah ke bawah): "TAMBAH KE KERANJANG — CEK SEKARANG ↓"
 Catatan: tulis sebagai overlay di CapCut — jangan minta Veo menampilkan teks.
 
 - **🚫 Negative Prompt:**
@@ -761,23 +2445,204 @@ Bosan nonton di HP? Layar 32 inci beda jauh rasanya. Buat iPhone ada AirPlay, la
 ```
 
 ### Prompt 10 detik
-- **🧠 Konsep:** Before-after (HP ke TV) — angle: "Bosan nonton di HP — cast ke TV". Gaya: footage smartphone realistis (bukan avatar), tangan saja tanpa wajah, setting rumah Indonesia natural. Tujuan: menampilkan bukti produk berfungsi lalu mengarahkan ke keranjang kuning. Elemen AI hanya untuk mempercepat produksi — bentuk produk harus cocok dengan foto asli (pakai foto produk sebagai first frame di Flow).
+- **🎯 Fokus:** Fokus Layar HP Jadi Layar Besar
 
-- **⏱️ Durasi:** 10 detik · Beat: 0–3s hook visual + teks display muncul → 3–8s demo utama → 8–10s CTA singkat.
-Cara di Google Flow: generate clip 8 detik lalu Extend ±2 detik (atau sambung clip 6+4 di Scenebuilder). Aturan: satu gerakan kamera, satu aksi utama, mulai dan berakhir dengan clean.
+- **🎬 Petunjuk Visual:**
+• Petunjuk Visual Hook (0–2 detik): Rekam layar iPhone memutar video, lalu tangan menekan tombol AirPlay; video pindah ke TV.
 
-- **🎬 Visual (paste ke Flow):**
+- **🎙️ Voice Over (per segmen):**
+• 0–2 detik (Hook): "Bosan nonton di HP yang kecil terus?"
+• 2–7 detik (Body): "Bosan layar kecil? AirPlay sekali ketuk — video HP langsung ke TV 32 inci!"
+• 7–10 detik (CTA): "Stok terbatas, langsung checkout di keranjang kuning bawah!"
+
+- **🧑 Talent:**
+talent = mamih close up.png seoran konten kreator hijabers yang ceria, energik dan meyakinkan mengenakan outfit kantoran
+
+- **📦 Produk & Spesifikasi:**
 ```
-Vertical 9:16, realistic handheld smartphone footage. A hand holds a smartphone playing a video, taps the cast icon, and the same video instantly appears on the 32-inch TV across the room. Camera: starts close on the phone screen, whip-pans to the TV as the image transfers. Living room at dusk, cool screen glow. Soft UI tap, subtle whoosh of the cast, TV audio fading in. No music, no readable text, no visible faces. Super realistic: vertical 9:16 shot on a modern smartphone with natural handheld micro-shake, authentic material textures, realistic indoor home lighting with subtle sensor noise, natural motion blur, slightly imperfect casual framing like a real customer video, true-to-life colors, no cinematic color grading, no letterbox.
+produk: Samsung 32" HD TV HE501 Smart TV UA32HE501HKXXD
+Display
+-Screen Size: 32"
+-Resolution: 1366 x 768
+-Refresh Rate: 50 Hz
+-DLG: N/A
+-Anti Reflection: N/A
+Video
+-Picture Engine: Hyper Real
+-HDR (High Dynamic Range): HDR
+-HDR 10+: Support
+-Auto HDR Remastering: N/A
+-Contrast: Mega Contrast
+-Viewing Angle: N/A
+-Micro Dimming: Micro Dimming Pro
+-Contrast Enhancer: Contrast Enhancer
+-Motion Technology: N/A
+-Smart Calibration: N/A
+-AI Picture: N/A
+-Picture Upscale: N/A
+-AI Motion Enhancer: N/A
+-Supersize Picture Enhancer: N/A
+-HDR Brightness Optimizer: N/A
+-Color Booster: N/A
+-Filmmaker Mode: N/A
+-EyeComfort Mode: N/A
+Audio
+-Dolby Atmos: N/A
+-Object Tracking Sound: OTS Lite
+-Dolby Decoder: MS12 2ch
+-Q-Symphony: Yes
+-Audio Pre-selection Descriptor: N/A
+-Sound Output (RMS): 20 W
+-Speaker Type: 2ch
+-Active Voice Amplifier: N/A
+-Adaptive Sound: Adaptive Sound
+-360 Audio: N/A
+-AI Sound Controller: N/A
+Smart Service
+-Operating System: Tizen Smart TV
+-Bixby: Yes (Voice Ready)
+-Far-Field Voice Interaction: N/A
+-Built-in Voice Assistant: N/A
+-Works with AI Speaker: N/A
+-Samsung TV Plus: N/A
+-Web Browser: Yes
+-SmartThings Hub / Matter Hub / IoT-Sensor Functionality / Quick Remote: N/A
+-Samsung Health: N/A
+-Universal Guide: N/A
+Smart Feature
+-Multi Device Experience: Mobile to TV, Sound Mirroring, Wireless TV On
+-Multi-View: N/A
+-Apple AirPlay: Yes
+-Daily+: N/A
+-Now brief: N/A
+-Storage Share: N/A
+-Live Translate: N/A
+-Vision AI Companion: N/A
+-Generative Wallpaper: N/A
+-Karaoke Mic: N/A
+-Google Cast: N/A
+Game Feature
+-Auto Game Mode (ALLM): N/A
+-Game Motion Plus: N/A
+-VRR: N/A
+-Dynamic Black EQ: N/A
+-Surround Sound: N/A
+-Super Ultra Wide Game View: N/A
+-Game Bar: N/A
+-MiniMap Zoom: N/A
+-Hue Sync: N/A
+-FreeSync: N/A
+-G-SYNC: N/A
+-HGiG: N/A
+-Gaming Hub: N/A
+-AI Auto Game Mode: N/A
+-AI Gaming Optimizer: N/A
+Tuner/Broadcasting
+-Digital Broadcasting: DVB-T2 (*VN: DVB-T2C)
+-Analog Tuner: Yes
+-2 Tuner: N/A
+-CI (Common Interface): N/A
+-Data Broadcasting: N/A
+-TV Key: N/A
+Connectivity
+-Wi-Fi: Yes (Wi-Fi 5)
+-Bluetooth: Yes (5.3)
+-HDMI: 2
+-HDMI Maximum Input Rate: N/A
+-HDMI Audio Return Channel: eARC
+-One Connect Box: N/A
+-Anynet+ (HDMI-CEC): Yes
+-USB: 1 x USB-A
+-POGO (SlimFit Cam Only): N/A
+-Ethernet (LAN): 1
+-Audio Out (Mini Jack): N/A
+-Digital Audio Out (Optical): N/A
+-RF In (Terrestrial / Cable input / Satellite input): 1 / 1(Common Use for Terrestrial) / 0
+-Ex-Link ( RS-232C ): N/A
+-CI Slot: N/A
+Design
+-Design: Slim Look
+-Bezel Type: 3 Bezel-less
+-Front Color: Black
+-Stand Type: Flat Feet
+-Stand Color: Black
+Additional Feature
+-Auto Rotation: N/A
+-Art Mode: N/A
+-Art Store: N/A
+-Motion Detection: N/A
+-Knox Vault: N/A
+-Embeded POP: No
+-EPG: Yes
+-Extended PVR: N/A
+-IP Control: Yes
+-OSD Language: Local Languages
+-V-Chip: N/A
+Accessibility
+-Voice Guide: Chinese(China), English(UK), Korean(Korea)
+-Audio Description: Yes
+-High Contrast: Yes
+-Zoom Menu and Text: Yes
+-SeeColors: Yes
+-Colors Inversion: N/A
+-Grayscale: Yes
+-Auto Picture Off: N/A
+-Magnification: N/A
+-Relumino: N/A
+-Audio Subtitles: N/A
+-Audio Phone Number: N/A
+-Closed Caption (Subtitle): Yes
+-Multi-output Audio: Yes
+-Sign Language Zoom: Yes
+-Caption Position: N/A
+-Separate Closed Caption: N/A
+-Slow Button Repeat: Yes
+-Accessibility Remote: Yes
+-Learn TV Remote: Yes
+-Learn Menu Screen: Yes
+-Accessibility Shortcuts Edit: Yes
+-Auto Menu Sort: Yes
+-Sensory-friendly Mode: N/A
+Power & Eco Solution
+-Power Supply: AC100-240 V~ 50/60 Hz
+-Power Consumption (Max): 60W W
+-Power Consumption (Stand-by): N/A
+-Power Consumption (Energy Saving Mode): N/A
+-Power Consumption (Typical): N/A
+-Yearly Power Consumption (EU standard): N/A
+-Eco Sensor: N/A
+-Auto Power Saving: N/A
+-Energy Efficiency Class: N/A
+-Auto Power Off: Yes
+Dimension
+-Package Size (WxHxD): 790.0 x 506.0 x 123.0 mm
+-Set Size with Stand (WxHxD): 719.4 x 450.0 x 160.3 mm
+-Set Size without Stand (WxHxD): 719.4 x 430.7 x 82.7 mm
+-Stand (Basic) (WxD): 160.3 x 14.7 mm
+-Stand (Minimum) (WxD): N/A
+-VESA Spec: 200.0 x 200.0 mm
+Weight
+-Package Weight: 5.0 kg
+-Set Weight with Stand: 3.6 kg
+-Set Weight without Stand: 3.5 kg
+Accessory
+-Slim Fit Wall-mount Support: N/A
+-Studio Stand Support: N/A
+-Full Motion Slim Wall Mount Support (Y22): N/A
+-SlimFit Cam Support: N/A
+-Zigbee / Thread Module: N/A
+-User Manual: Yes
+-ANT-Cable: N/A
+-Power Cable: Yes
+-HDMI Cable: N/A
+-Slim Gender Cable: N/A
+Software Support
+-Security Update Period (At least 5 years): N/A
 ```
 
-- **🎙️ Voice Over:**
-Gaya suara: wanita, santai, tempo sedikit cepat, ramah — seperti teman sendiri yang merekomendasikan. Rekam sendiri atau pakai TTS di CapCut (jangan minta Veo membuat suara). Teks siap baca:
-"Bosan nonton di HP? Layar 32 inci beda jauh rasanya. Buat iPhone ada AirPlay, langsung cast. Keranjang kuning."
-
-- **✏️ Display Text:**
-Hook (0–3 detik, teks besar tebal, tengah-atas, warna kontras): "HP JADI LAYAR BESAR"
-CTA (2 detik terakhir, panah ke bawah): "CEK HARGA 12.12 — KERANJANG KUNING ↓"
+- **✏️ Display Text (untuk CapCut):**
+Hook (0–2 detik, teks besar tebal, tengah-atas, warna kontras): "HP JADI LAYAR BESAR"
+CTA (3 detik terakhir, panah ke bawah): "CEK HARGA 12.12 — KERANJANG KUNING ↓"
 Catatan: tulis sebagai overlay di CapCut — jangan minta Veo menampilkan teks.
 
 - **🚫 Negative Prompt:**
@@ -787,23 +2652,205 @@ cartoon, anime, 3D CGI render, plastic mannequin look, oversaturated colors, art
 
 
 ### Prompt 15 detik
-- **🧠 Konsep:** Before-after (HP ke TV) — angle: "Bosan nonton di HP — cast ke TV". Gaya: footage smartphone realistis (bukan avatar), tangan saja tanpa wajah, setting rumah Indonesia natural. Tujuan: menampilkan bukti produk berfungsi lalu mengarahkan ke keranjang kuning. Elemen AI hanya untuk mempercepat produksi — bentuk produk harus cocok dengan foto asli (pakai foto produk sebagai first frame di Flow).
+- **🎯 Fokus:** Fokus Layar HP Jadi Layar Besar
 
-- **⏱️ Durasi:** 15 detik · Beat: 0–3s hook visual + teks display → 3–9s demo utama → 9–13s detail/bukti tambahan → 13–15s CTA.
-Cara di Google Flow: generate clip 8 detik lalu Extend dua kali (atau sambung clip 8+6 di Scenebuilder). Kalau generate terpisah, potong dan sambung setelah beat kedua — jeda antar clip dibuat natural.
+- **🎬 Petunjuk Visual:**
+• Petunjuk Visual Hook (0–2 detik): Rekam layar iPhone memutar video, lalu tangan menekan tombol AirPlay; video pindah ke TV.
+• Petunjuk Visual Body (2–12 detik): Rekam tangan menggeser video di HP; layar TV menampilkan video yang sama secara nirkabel.
 
-- **🎬 Visual (paste ke Flow):**
+- **🎙️ Voice Over (per segmen):**
+• 0–2 detik (Hook): "Bosan nonton di HP yang kecil terus?"
+• 2–12 detik (Body): "Bosan layar kecil? Apple AirPlay sekali ketuk — video HP langsung ke TV 32 inci. Atau sambung Wi-Fi, YouTube juga langsung jalan!"
+• 12–15 detik (CTA): "Stok terbatas, langsung checkout di keranjang kuning bawah!"
+
+- **🧑 Talent:**
+talent = mamih close up.png seoran konten kreator hijabers yang ceria, energik dan meyakinkan mengenakan outfit kantoran
+
+- **📦 Produk & Spesifikasi:**
 ```
-Vertical 9:16, realistic handheld smartphone footage. A hand holds a smartphone playing a video, taps the cast icon, and the same video instantly appears on the 32-inch TV across the room; the hand lowers the phone as the camera settles on the big screen. Camera: starts close on the phone, whip-pans to the TV, then a slow push-in on the TV. Living room at dusk, cool screen glow. Soft UI tap, subtle cast whoosh, TV audio fading in, room ambience. No music, no readable text, no visible faces. Super realistic: vertical 9:16 shot on a modern smartphone with natural handheld micro-shake, authentic material textures, realistic indoor home lighting with subtle sensor noise, natural motion blur, slightly imperfect casual framing like a real customer video, true-to-life colors, no cinematic color grading, no letterbox.
+produk: Samsung 32" HD TV HE501 Smart TV UA32HE501HKXXD
+Display
+-Screen Size: 32"
+-Resolution: 1366 x 768
+-Refresh Rate: 50 Hz
+-DLG: N/A
+-Anti Reflection: N/A
+Video
+-Picture Engine: Hyper Real
+-HDR (High Dynamic Range): HDR
+-HDR 10+: Support
+-Auto HDR Remastering: N/A
+-Contrast: Mega Contrast
+-Viewing Angle: N/A
+-Micro Dimming: Micro Dimming Pro
+-Contrast Enhancer: Contrast Enhancer
+-Motion Technology: N/A
+-Smart Calibration: N/A
+-AI Picture: N/A
+-Picture Upscale: N/A
+-AI Motion Enhancer: N/A
+-Supersize Picture Enhancer: N/A
+-HDR Brightness Optimizer: N/A
+-Color Booster: N/A
+-Filmmaker Mode: N/A
+-EyeComfort Mode: N/A
+Audio
+-Dolby Atmos: N/A
+-Object Tracking Sound: OTS Lite
+-Dolby Decoder: MS12 2ch
+-Q-Symphony: Yes
+-Audio Pre-selection Descriptor: N/A
+-Sound Output (RMS): 20 W
+-Speaker Type: 2ch
+-Active Voice Amplifier: N/A
+-Adaptive Sound: Adaptive Sound
+-360 Audio: N/A
+-AI Sound Controller: N/A
+Smart Service
+-Operating System: Tizen Smart TV
+-Bixby: Yes (Voice Ready)
+-Far-Field Voice Interaction: N/A
+-Built-in Voice Assistant: N/A
+-Works with AI Speaker: N/A
+-Samsung TV Plus: N/A
+-Web Browser: Yes
+-SmartThings Hub / Matter Hub / IoT-Sensor Functionality / Quick Remote: N/A
+-Samsung Health: N/A
+-Universal Guide: N/A
+Smart Feature
+-Multi Device Experience: Mobile to TV, Sound Mirroring, Wireless TV On
+-Multi-View: N/A
+-Apple AirPlay: Yes
+-Daily+: N/A
+-Now brief: N/A
+-Storage Share: N/A
+-Live Translate: N/A
+-Vision AI Companion: N/A
+-Generative Wallpaper: N/A
+-Karaoke Mic: N/A
+-Google Cast: N/A
+Game Feature
+-Auto Game Mode (ALLM): N/A
+-Game Motion Plus: N/A
+-VRR: N/A
+-Dynamic Black EQ: N/A
+-Surround Sound: N/A
+-Super Ultra Wide Game View: N/A
+-Game Bar: N/A
+-MiniMap Zoom: N/A
+-Hue Sync: N/A
+-FreeSync: N/A
+-G-SYNC: N/A
+-HGiG: N/A
+-Gaming Hub: N/A
+-AI Auto Game Mode: N/A
+-AI Gaming Optimizer: N/A
+Tuner/Broadcasting
+-Digital Broadcasting: DVB-T2 (*VN: DVB-T2C)
+-Analog Tuner: Yes
+-2 Tuner: N/A
+-CI (Common Interface): N/A
+-Data Broadcasting: N/A
+-TV Key: N/A
+Connectivity
+-Wi-Fi: Yes (Wi-Fi 5)
+-Bluetooth: Yes (5.3)
+-HDMI: 2
+-HDMI Maximum Input Rate: N/A
+-HDMI Audio Return Channel: eARC
+-One Connect Box: N/A
+-Anynet+ (HDMI-CEC): Yes
+-USB: 1 x USB-A
+-POGO (SlimFit Cam Only): N/A
+-Ethernet (LAN): 1
+-Audio Out (Mini Jack): N/A
+-Digital Audio Out (Optical): N/A
+-RF In (Terrestrial / Cable input / Satellite input): 1 / 1(Common Use for Terrestrial) / 0
+-Ex-Link ( RS-232C ): N/A
+-CI Slot: N/A
+Design
+-Design: Slim Look
+-Bezel Type: 3 Bezel-less
+-Front Color: Black
+-Stand Type: Flat Feet
+-Stand Color: Black
+Additional Feature
+-Auto Rotation: N/A
+-Art Mode: N/A
+-Art Store: N/A
+-Motion Detection: N/A
+-Knox Vault: N/A
+-Embeded POP: No
+-EPG: Yes
+-Extended PVR: N/A
+-IP Control: Yes
+-OSD Language: Local Languages
+-V-Chip: N/A
+Accessibility
+-Voice Guide: Chinese(China), English(UK), Korean(Korea)
+-Audio Description: Yes
+-High Contrast: Yes
+-Zoom Menu and Text: Yes
+-SeeColors: Yes
+-Colors Inversion: N/A
+-Grayscale: Yes
+-Auto Picture Off: N/A
+-Magnification: N/A
+-Relumino: N/A
+-Audio Subtitles: N/A
+-Audio Phone Number: N/A
+-Closed Caption (Subtitle): Yes
+-Multi-output Audio: Yes
+-Sign Language Zoom: Yes
+-Caption Position: N/A
+-Separate Closed Caption: N/A
+-Slow Button Repeat: Yes
+-Accessibility Remote: Yes
+-Learn TV Remote: Yes
+-Learn Menu Screen: Yes
+-Accessibility Shortcuts Edit: Yes
+-Auto Menu Sort: Yes
+-Sensory-friendly Mode: N/A
+Power & Eco Solution
+-Power Supply: AC100-240 V~ 50/60 Hz
+-Power Consumption (Max): 60W W
+-Power Consumption (Stand-by): N/A
+-Power Consumption (Energy Saving Mode): N/A
+-Power Consumption (Typical): N/A
+-Yearly Power Consumption (EU standard): N/A
+-Eco Sensor: N/A
+-Auto Power Saving: N/A
+-Energy Efficiency Class: N/A
+-Auto Power Off: Yes
+Dimension
+-Package Size (WxHxD): 790.0 x 506.0 x 123.0 mm
+-Set Size with Stand (WxHxD): 719.4 x 450.0 x 160.3 mm
+-Set Size without Stand (WxHxD): 719.4 x 430.7 x 82.7 mm
+-Stand (Basic) (WxD): 160.3 x 14.7 mm
+-Stand (Minimum) (WxD): N/A
+-VESA Spec: 200.0 x 200.0 mm
+Weight
+-Package Weight: 5.0 kg
+-Set Weight with Stand: 3.6 kg
+-Set Weight without Stand: 3.5 kg
+Accessory
+-Slim Fit Wall-mount Support: N/A
+-Studio Stand Support: N/A
+-Full Motion Slim Wall Mount Support (Y22): N/A
+-SlimFit Cam Support: N/A
+-Zigbee / Thread Module: N/A
+-User Manual: Yes
+-ANT-Cable: N/A
+-Power Cable: Yes
+-HDMI Cable: N/A
+-Slim Gender Cable: N/A
+Software Support
+-Security Update Period (At least 5 years): N/A
 ```
 
-- **🎙️ Voice Over:**
-Gaya suara: wanita, santai, tempo sedikit cepat, ramah — seperti teman sendiri yang merekomendasikan. Rekam sendiri atau pakai TTS di CapCut (jangan minta Veo membuat suara). Teks siap baca:
-"Bosan nonton di HP? Layar 32 inci beda jauh rasanya. Buat iPhone ada AirPlay, langsung cast. Keranjang kuning. Buat iPhone ada AirPlay — satu ketuk, langsung nge-cast."
-
-- **✏️ Display Text:**
-Hook (0–3 detik, teks besar tebal, tengah-atas, warna kontras): "HP JADI LAYAR BESAR"
-CTA (2 detik terakhir, panah ke bawah): "CEK HARGA 12.12 — KERANJANG KUNING ↓"
+- **✏️ Display Text (untuk CapCut):**
+Hook (0–2 detik, teks besar tebal, tengah-atas, warna kontras): "HP JADI LAYAR BESAR"
+CTA (3 detik terakhir, panah ke bawah): "CEK HARGA 12.12 — KERANJANG KUNING ↓"
 Catatan: tulis sebagai overlay di CapCut — jangan minta Veo menampilkan teks.
 
 - **🚫 Negative Prompt:**
@@ -823,23 +2870,40 @@ Blanket, Jeans, Delicates — 6 pilihan cycle, tiap baju dapat perlakuan beda. S
 ```
 
 ### Prompt 10 detik
-- **🧠 Konsep:** Demo fitur cycle — angle: "6 pilihan cycle tiap baju beda". Gaya: footage smartphone realistis (bukan avatar), tangan saja tanpa wajah, setting rumah Indonesia natural. Tujuan: menampilkan bukti produk berfungsi lalu mengarahkan ke keranjang kuning. Elemen AI hanya untuk mempercepat produksi — bentuk produk harus cocok dengan foto asli (pakai foto produk sebagai first frame di Flow).
+- **🎯 Fokus:** Fokus Tiap Baju Dapat Perlakuan Beda
 
-- **⏱️ Durasi:** 10 detik · Beat: 0–3s hook visual + teks display muncul → 3–8s demo utama → 8–10s CTA singkat.
-Cara di Google Flow: generate clip 8 detik lalu Extend ±2 detik (atau sambung clip 6+4 di Scenebuilder). Aturan: satu gerakan kamera, satu aksi utama, mulai dan berakhir dengan clean.
+- **🎬 Petunjuk Visual:**
+• Petunjuk Visual Hook (0–2 detik): Rekam tangan memilih cycle Delicates di panel mesin cuci; nama cycle muncul di display.
 
-- **🎬 Visual (paste ke Flow):**
+- **🎙️ Voice Over (per segmen):**
+• 0–2 detik (Hook): "Semua baju dicuci dengan cara yang sama?"
+• 2–7 detik (Body): "Blanket, Jeans, Delicates — 6 pilihan cycle, tiap baju dapat perlakuan beda!"
+• 7–10 detik (CTA): "Promo 12.12 tinggal hari ini — checkout di keranjang kuning sekarang!"
+
+- **🧑 Talent:**
+talent = mamih close up.png seoran konten kreator hijabers yang ceria, energik dan meyakinkan mengenakan outfit kantoran
+
+- **📦 Produk & Spesifikasi:**
 ```
-Vertical 9:16, realistic handheld smartphone footage. Close-up of a finger tapping through the cycle options on the washing machine panel — Blanket, Jeans, Delicates — indicator lights following the selection. Camera: tight close-up on the panel, slight handheld drift. Bright laundry room, clean technical mood. Panel beeps with each tap, quiet room tone. No music, no readable text, no visible faces. Super realistic: vertical 9:16 shot on a modern smartphone with natural handheld micro-shake, authentic material textures, realistic indoor home lighting with subtle sensor noise, natural motion blur, slightly imperfect casual framing like a real customer video, true-to-life colors, no cinematic color grading, no letterbox.
+produk: Samsung Mesin Cuci WA80H 8kg
+Kapasitas & Fitur
+-Tipe: Top Load
+-Kapasitas: 8 kg
+-Kecepatan Putar: 700 rpm
+-Filter: Magic Filter
+-Perawatan Tabung: Eco Tub Clean
+-Cuci Cepat: Quick Wash
+-Cycle: 6 mode (Blanket, Jeans, Delicates, ...)
+-Kaca: Tempered Glass
+-Panel: Dual Cluster
+Dimensi
+-Ukuran (WxHxD): 540 x 850 x 560 mm
+-Berat: 31 kg
 ```
 
-- **🎙️ Voice Over:**
-Gaya suara: wanita, santai, tempo sedikit cepat, ramah — seperti teman sendiri yang merekomendasikan. Rekam sendiri atau pakai TTS di CapCut (jangan minta Veo membuat suara). Teks siap baca:
-"Blanket, Jeans, Delicates — 6 pilihan cycle, tiap baju dapat perlakuan beda. Samsung WA80H, cek promo 12.12 di kuning."
-
-- **✏️ Display Text:**
-Hook (0–3 detik, teks besar tebal, tengah-atas, warna kontras): "6 PILIHAN CYCLE"
-CTA (2 detik terakhir, panah ke bawah): "PROMO 12.12 — KLIK KERANJANG ↓"
+- **✏️ Display Text (untuk CapCut):**
+Hook (0–2 detik, teks besar tebal, tengah-atas, warna kontras): "6 PILIHAN CYCLE"
+CTA (3 detik terakhir, panah ke bawah): "PROMO 12.12 — KLIK KERANJANG ↓"
 Catatan: tulis sebagai overlay di CapCut — jangan minta Veo menampilkan teks.
 
 - **🚫 Negative Prompt:**
@@ -849,23 +2913,41 @@ cartoon, anime, 3D CGI render, plastic mannequin look, oversaturated colors, art
 
 
 ### Prompt 15 detik
-- **🧠 Konsep:** Demo fitur cycle — angle: "6 pilihan cycle tiap baju beda". Gaya: footage smartphone realistis (bukan avatar), tangan saja tanpa wajah, setting rumah Indonesia natural. Tujuan: menampilkan bukti produk berfungsi lalu mengarahkan ke keranjang kuning. Elemen AI hanya untuk mempercepat produksi — bentuk produk harus cocok dengan foto asli (pakai foto produk sebagai first frame di Flow).
+- **🎯 Fokus:** Fokus Tiap Baju Dapat Perlakuan Beda
 
-- **⏱️ Durasi:** 15 detik · Beat: 0–3s hook visual + teks display → 3–9s demo utama → 9–13s detail/bukti tambahan → 13–15s CTA.
-Cara di Google Flow: generate clip 8 detik lalu Extend dua kali (atau sambung clip 8+6 di Scenebuilder). Kalau generate terpisah, potong dan sambung setelah beat kedua — jeda antar clip dibuat natural.
+- **🎬 Petunjuk Visual:**
+• Petunjuk Visual Hook (0–2 detik): Rekam tangan memilih cycle Delicates di panel mesin cuci; nama cycle muncul di display.
+• Petunjuk Visual Body (2–12 detik): Rekam tangan berganti ke cycle Blanket; tabung mulai berputar dengan mode baru.
 
-- **🎬 Visual (paste ke Flow):**
+- **🎙️ Voice Over (per segmen):**
+• 0–2 detik (Hook): "Semua baju dicuci dengan cara yang sama?"
+• 2–12 detik (Body): "Blanket, Jeans, Delicates — 6 pilihan cycle, tiap baju dapat perlakuan beda. Baju kerja aman, selimut tetap bersih!"
+• 12–15 detik (CTA): "Promo 12.12 tinggal hari ini — checkout di keranjang kuning sekarang!"
+
+- **🧑 Talent:**
+talent = mamih close up.png seoran konten kreator hijabers yang ceria, energik dan meyakinkan mengenakan outfit kantoran
+
+- **📦 Produk & Spesifikasi:**
 ```
-Vertical 9:16, realistic handheld smartphone footage. Close-up of a finger tapping through the cycle options on the washing machine panel — Blanket, Jeans, Delicates — indicator lights following the selection, then the camera tilts down through the tempered glass window showing the drum starting to turn with clothes inside. Camera: tight close-up on the panel, tilt down to the glass window. Bright laundry room, clean technical mood. Panel beeps with each tap, water swish, drum motor hum. No music, no readable text, no visible faces. Super realistic: vertical 9:16 shot on a modern smartphone with natural handheld micro-shake, authentic material textures, realistic indoor home lighting with subtle sensor noise, natural motion blur, slightly imperfect casual framing like a real customer video, true-to-life colors, no cinematic color grading, no letterbox.
+produk: Samsung Mesin Cuci WA80H 8kg
+Kapasitas & Fitur
+-Tipe: Top Load
+-Kapasitas: 8 kg
+-Kecepatan Putar: 700 rpm
+-Filter: Magic Filter
+-Perawatan Tabung: Eco Tub Clean
+-Cuci Cepat: Quick Wash
+-Cycle: 6 mode (Blanket, Jeans, Delicates, ...)
+-Kaca: Tempered Glass
+-Panel: Dual Cluster
+Dimensi
+-Ukuran (WxHxD): 540 x 850 x 560 mm
+-Berat: 31 kg
 ```
 
-- **🎙️ Voice Over:**
-Gaya suara: wanita, santai, tempo sedikit cepat, ramah — seperti teman sendiri yang merekomendasikan. Rekam sendiri atau pakai TTS di CapCut (jangan minta Veo membuat suara). Teks siap baca:
-"Blanket, Jeans, Delicates — 6 pilihan cycle, tiap baju dapat perlakuan beda. Samsung WA80H, cek promo 12.12 di kuning. Blanket, jeans, delicates — semuanya ada cycle-nya."
-
-- **✏️ Display Text:**
-Hook (0–3 detik, teks besar tebal, tengah-atas, warna kontras): "6 PILIHAN CYCLE"
-CTA (2 detik terakhir, panah ke bawah): "PROMO 12.12 — KLIK KERANJANG ↓"
+- **✏️ Display Text (untuk CapCut):**
+Hook (0–2 detik, teks besar tebal, tengah-atas, warna kontras): "6 PILIHAN CYCLE"
+CTA (3 detik terakhir, panah ke bawah): "PROMO 12.12 — KLIK KERANJANG ↓"
 Catatan: tulis sebagai overlay di CapCut — jangan minta Veo menampilkan teks.
 
 - **🚫 Negative Prompt:**
@@ -885,23 +2967,34 @@ Bukan kasur pegas — busa solid, gak ada bunyi 'krek' saat bergerak. Tenang bua
 ```
 
 ### Prompt 10 detik
-- **🧠 Konsep:** Press test senyap — angle: "Bukan pegas — senyap saat bergerak". Gaya: footage smartphone realistis (bukan avatar), tangan saja tanpa wajah, setting rumah Indonesia natural. Tujuan: menampilkan bukti produk berfungsi lalu mengarahkan ke keranjang kuning. Elemen AI hanya untuk mempercepat produksi — bentuk produk harus cocok dengan foto asli (pakai foto produk sebagai first frame di Flow).
+- **🎯 Fokus:** Fokus Tidur Nyenyak Tanpa Bunyi Pegas
 
-- **⏱️ Durasi:** 10 detik · Beat: 0–3s hook visual + teks display muncul → 3–8s demo utama → 8–10s CTA singkat.
-Cara di Google Flow: generate clip 8 detik lalu Extend ±2 detik (atau sambung clip 6+4 di Scenebuilder). Aturan: satu gerakan kamera, satu aksi utama, mulai dan berakhir dengan clean.
+- **🎬 Petunjuk Visual:**
+• Petunjuk Visual Hook (0–2 detik): Rekam tangan menekan kasur busa berulang; tidak ada bunyi pegas, hanya kepadatan busa.
 
-- **🎬 Visual (paste ke Flow):**
+- **🎙️ Voice Over (per segmen):**
+• 0–2 detik (Hook): "Bunyi pegas ganggu tidur?"
+• 2–7 detik (Body): "Bukan kasur pegas — busa solid, gak ada bunyi saat bergerak!"
+• 7–10 detik (CTA): "Harga spesial 12.12 — tambah ke keranjang kuning sekarang!"
+
+- **🧑 Talent:**
+talent = mamih close up.png seoran konten kreator hijabers yang ceria, energik dan meyakinkan mengenakan outfit kantoran
+
+- **📦 Produk & Spesifikasi:**
 ```
-Vertical 9:16, realistic handheld smartphone footage. A person (seen from waist down, no face) shifts position and rolls over on the thick foam mattress; the mattress stays completely still and silent. Camera: low side angle at mattress level, static. Night scene, soft bedside lamp, peaceful mood. Only faint fabric whisper, no creaks. No music, no text, no visible faces. Super realistic: vertical 9:16 shot on a modern smartphone with natural handheld micro-shake, authentic material textures, realistic indoor home lighting with subtle sensor noise, natural motion blur, slightly imperfect casual framing like a real customer video, true-to-life colors, no cinematic color grading, no letterbox.
+produk: Kasur Busa 180x140x10cm
+Spesifikasi
+-Ukuran: 180 x 140 x 10 cm
+-Tebal Busa: 10 cm
+-Kapasitas: muat 3 orang
+-Rangka: Tanpa rangka (langsung pakai)
+-Material: Busa padat, tanpa pegas
+-Pemakaian: Langsung pakai, tanpa perakitan
 ```
 
-- **🎙️ Voice Over:**
-Gaya suara: wanita, santai, tempo sedikit cepat, ramah — seperti teman sendiri yang merekomendasikan. Rekam sendiri atau pakai TTS di CapCut (jangan minta Veo membuat suara). Teks siap baca:
-"Bukan kasur pegas — busa solid, gak ada bunyi 'krek' saat bergerak. Tenang buat yang gampang bangun. Keranjang kuning."
-
-- **✏️ Display Text:**
-Hook (0–3 detik, teks besar tebal, tengah-atas, warna kontras): "TANPA BUNYI 'KREK'"
-CTA (2 detik terakhir, panah ke bawah): "TAMBAH KE KERANJANG — CEK SEKARANG ↓"
+- **✏️ Display Text (untuk CapCut):**
+Hook (0–2 detik, teks besar tebal, tengah-atas, warna kontras): "TANPA BUNYI 'KREK'"
+CTA (3 detik terakhir, panah ke bawah): "TAMBAH KE KERANJANG — CEK SEKARANG ↓"
 Catatan: tulis sebagai overlay di CapCut — jangan minta Veo menampilkan teks.
 
 - **🚫 Negative Prompt:**
@@ -911,23 +3004,35 @@ cartoon, anime, 3D CGI render, plastic mannequin look, oversaturated colors, art
 
 
 ### Prompt 15 detik
-- **🧠 Konsep:** Press test senyap — angle: "Bukan pegas — senyap saat bergerak". Gaya: footage smartphone realistis (bukan avatar), tangan saja tanpa wajah, setting rumah Indonesia natural. Tujuan: menampilkan bukti produk berfungsi lalu mengarahkan ke keranjang kuning. Elemen AI hanya untuk mempercepat produksi — bentuk produk harus cocok dengan foto asli (pakai foto produk sebagai first frame di Flow).
+- **🎯 Fokus:** Fokus Tidur Nyenyak Tanpa Bunyi Pegas
 
-- **⏱️ Durasi:** 15 detik · Beat: 0–3s hook visual + teks display → 3–9s demo utama → 9–13s detail/bukti tambahan → 13–15s CTA.
-Cara di Google Flow: generate clip 8 detik lalu Extend dua kali (atau sambung clip 8+6 di Scenebuilder). Kalau generate terpisah, potong dan sambung setelah beat kedua — jeda antar clip dibuat natural.
+- **🎬 Petunjuk Visual:**
+• Petunjuk Visual Hook (0–2 detik): Rekam tangan menekan kasur busa berulang; tidak ada bunyi pegas, hanya kepadatan busa.
+• Petunjuk Visual Body (2–12 detik): Rekam seseorang berguling di kasur; permukaan tetap stabil tanpa bunyi.
 
-- **🎬 Visual (paste ke Flow):**
+- **🎙️ Voice Over (per segmen):**
+• 0–2 detik (Hook): "Bunyi pegas ganggu tidur?"
+• 2–12 detik (Body): "Bukan kasur pegas — busa solid, gak ada bunyi saat bergerak. Tenang buat yang gampang bangun dini hari!"
+• 12–15 detik (CTA): "Harga spesial 12.12 — tambah ke keranjang kuning sekarang!"
+
+- **🧑 Talent:**
+talent = mamih close up.png seoran konten kreator hijabers yang ceria, energik dan meyakinkan mengenakan outfit kantoran
+
+- **📦 Produk & Spesifikasi:**
 ```
-Vertical 9:16, realistic handheld smartphone footage. A person (seen from waist down, no face) shifts position and rolls over on the thick foam mattress; the mattress stays completely still and silent, then settles as the person finds a comfortable spot and the bedside lamp dims slightly. Camera: low side angle at mattress level, static with a slow subtle push-in. Night scene, soft bedside lamp, peaceful mood. Only faint fabric whisper, no creaks, gentle lamp click. No music, no text, no visible faces. Super realistic: vertical 9:16 shot on a modern smartphone with natural handheld micro-shake, authentic material textures, realistic indoor home lighting with subtle sensor noise, natural motion blur, slightly imperfect casual framing like a real customer video, true-to-life colors, no cinematic color grading, no letterbox.
+produk: Kasur Busa 180x140x10cm
+Spesifikasi
+-Ukuran: 180 x 140 x 10 cm
+-Tebal Busa: 10 cm
+-Kapasitas: muat 3 orang
+-Rangka: Tanpa rangka (langsung pakai)
+-Material: Busa padat, tanpa pegas
+-Pemakaian: Langsung pakai, tanpa perakitan
 ```
 
-- **🎙️ Voice Over:**
-Gaya suara: wanita, santai, tempo sedikit cepat, ramah — seperti teman sendiri yang merekomendasikan. Rekam sendiri atau pakai TTS di CapCut (jangan minta Veo membuat suara). Teks siap baca:
-"Bukan kasur pegas — busa solid, gak ada bunyi 'krek' saat bergerak. Tenang buat yang gampang bangun. Keranjang kuning. Busa solid, gak ada pegas — gak ada bunyi krek."
-
-- **✏️ Display Text:**
-Hook (0–3 detik, teks besar tebal, tengah-atas, warna kontras): "TANPA BUNYI 'KREK'"
-CTA (2 detik terakhir, panah ke bawah): "TAMBAH KE KERANJANG — CEK SEKARANG ↓"
+- **✏️ Display Text (untuk CapCut):**
+Hook (0–2 detik, teks besar tebal, tengah-atas, warna kontras): "TANPA BUNYI 'KREK'"
+CTA (3 detik terakhir, panah ke bawah): "TAMBAH KE KERANJANG — CEK SEKARANG ↓"
 Catatan: tulis sebagai overlay di CapCut — jangan minta Veo menampilkan teks.
 
 - **🚫 Negative Prompt:**
@@ -947,23 +3052,204 @@ Kado akhir tahun yang kepakai tiap hari — TV smart Samsung 32 inci. Stok & vou
 ```
 
 ### Prompt 10 detik
-- **🧠 Konsep:** Showcase kado — angle: "Kado akhir tahun yang kepakai tiap hari". Gaya: footage smartphone realistis (bukan avatar), tangan saja tanpa wajah, setting rumah Indonesia natural. Tujuan: menampilkan bukti produk berfungsi lalu mengarahkan ke keranjang kuning. Elemen AI hanya untuk mempercepat produksi — bentuk produk harus cocok dengan foto asli (pakai foto produk sebagai first frame di Flow).
+- **🎯 Fokus:** Fokus Kado Akhir Tahun Yang Kepakai Tiap Hari
 
-- **⏱️ Durasi:** 10 detik · Beat: 0–3s hook visual + teks display muncul → 3–8s demo utama → 8–10s CTA singkat.
-Cara di Google Flow: generate clip 8 detik lalu Extend ±2 detik (atau sambung clip 6+4 di Scenebuilder). Aturan: satu gerakan kamera, satu aksi utama, mulai dan berakhir dengan clean.
+- **🎬 Petunjuk Visual:**
+• Petunjuk Visual Hook (0–2 detik): Rekam tangan membuka pita hadiah di depan TV Samsung yang menyala; layar menampilkan acara keluarga.
 
-- **🎬 Visual (paste ke Flow):**
+- **🎙️ Voice Over (per segmen):**
+• 0–2 detik (Hook): "Bingung kado akhir tahun yang kepakai tiap hari?"
+• 2–7 detik (Body): "TV smart Samsung 32 inci — kado yang berguna tiap hari, bukan cuma dipajang!"
+• 7–10 detik (CTA): "Stok terbatas, langsung checkout di keranjang kuning bawah!"
+
+- **🧑 Talent:**
+talent = mamih close up.png seoran konten kreator hijabers yang ceria, energik dan meyakinkan mengenakan outfit kantoran
+
+- **📦 Produk & Spesifikasi:**
 ```
-Vertical 9:16, realistic handheld smartphone footage. Hands tie a red ribbon around a slim TV box, then lift the 32-inch bezel-less TV out and set it on a console where it lights up with a colorful celebratory scene. Camera: close-up on the ribbon knot, tilt up to the switched-on TV. Warm festive string lights in background, gift-giving mood. Ribbon rustle, soft TV startup chime, gentle gasp off-camera. No music, no text, no visible faces. Super realistic: vertical 9:16 shot on a modern smartphone with natural handheld micro-shake, authentic material textures, realistic indoor home lighting with subtle sensor noise, natural motion blur, slightly imperfect casual framing like a real customer video, true-to-life colors, no cinematic color grading, no letterbox.
+produk: Samsung 32" HD TV HE501 Smart TV UA32HE501HKXXD
+Display
+-Screen Size: 32"
+-Resolution: 1366 x 768
+-Refresh Rate: 50 Hz
+-DLG: N/A
+-Anti Reflection: N/A
+Video
+-Picture Engine: Hyper Real
+-HDR (High Dynamic Range): HDR
+-HDR 10+: Support
+-Auto HDR Remastering: N/A
+-Contrast: Mega Contrast
+-Viewing Angle: N/A
+-Micro Dimming: Micro Dimming Pro
+-Contrast Enhancer: Contrast Enhancer
+-Motion Technology: N/A
+-Smart Calibration: N/A
+-AI Picture: N/A
+-Picture Upscale: N/A
+-AI Motion Enhancer: N/A
+-Supersize Picture Enhancer: N/A
+-HDR Brightness Optimizer: N/A
+-Color Booster: N/A
+-Filmmaker Mode: N/A
+-EyeComfort Mode: N/A
+Audio
+-Dolby Atmos: N/A
+-Object Tracking Sound: OTS Lite
+-Dolby Decoder: MS12 2ch
+-Q-Symphony: Yes
+-Audio Pre-selection Descriptor: N/A
+-Sound Output (RMS): 20 W
+-Speaker Type: 2ch
+-Active Voice Amplifier: N/A
+-Adaptive Sound: Adaptive Sound
+-360 Audio: N/A
+-AI Sound Controller: N/A
+Smart Service
+-Operating System: Tizen Smart TV
+-Bixby: Yes (Voice Ready)
+-Far-Field Voice Interaction: N/A
+-Built-in Voice Assistant: N/A
+-Works with AI Speaker: N/A
+-Samsung TV Plus: N/A
+-Web Browser: Yes
+-SmartThings Hub / Matter Hub / IoT-Sensor Functionality / Quick Remote: N/A
+-Samsung Health: N/A
+-Universal Guide: N/A
+Smart Feature
+-Multi Device Experience: Mobile to TV, Sound Mirroring, Wireless TV On
+-Multi-View: N/A
+-Apple AirPlay: Yes
+-Daily+: N/A
+-Now brief: N/A
+-Storage Share: N/A
+-Live Translate: N/A
+-Vision AI Companion: N/A
+-Generative Wallpaper: N/A
+-Karaoke Mic: N/A
+-Google Cast: N/A
+Game Feature
+-Auto Game Mode (ALLM): N/A
+-Game Motion Plus: N/A
+-VRR: N/A
+-Dynamic Black EQ: N/A
+-Surround Sound: N/A
+-Super Ultra Wide Game View: N/A
+-Game Bar: N/A
+-MiniMap Zoom: N/A
+-Hue Sync: N/A
+-FreeSync: N/A
+-G-SYNC: N/A
+-HGiG: N/A
+-Gaming Hub: N/A
+-AI Auto Game Mode: N/A
+-AI Gaming Optimizer: N/A
+Tuner/Broadcasting
+-Digital Broadcasting: DVB-T2 (*VN: DVB-T2C)
+-Analog Tuner: Yes
+-2 Tuner: N/A
+-CI (Common Interface): N/A
+-Data Broadcasting: N/A
+-TV Key: N/A
+Connectivity
+-Wi-Fi: Yes (Wi-Fi 5)
+-Bluetooth: Yes (5.3)
+-HDMI: 2
+-HDMI Maximum Input Rate: N/A
+-HDMI Audio Return Channel: eARC
+-One Connect Box: N/A
+-Anynet+ (HDMI-CEC): Yes
+-USB: 1 x USB-A
+-POGO (SlimFit Cam Only): N/A
+-Ethernet (LAN): 1
+-Audio Out (Mini Jack): N/A
+-Digital Audio Out (Optical): N/A
+-RF In (Terrestrial / Cable input / Satellite input): 1 / 1(Common Use for Terrestrial) / 0
+-Ex-Link ( RS-232C ): N/A
+-CI Slot: N/A
+Design
+-Design: Slim Look
+-Bezel Type: 3 Bezel-less
+-Front Color: Black
+-Stand Type: Flat Feet
+-Stand Color: Black
+Additional Feature
+-Auto Rotation: N/A
+-Art Mode: N/A
+-Art Store: N/A
+-Motion Detection: N/A
+-Knox Vault: N/A
+-Embeded POP: No
+-EPG: Yes
+-Extended PVR: N/A
+-IP Control: Yes
+-OSD Language: Local Languages
+-V-Chip: N/A
+Accessibility
+-Voice Guide: Chinese(China), English(UK), Korean(Korea)
+-Audio Description: Yes
+-High Contrast: Yes
+-Zoom Menu and Text: Yes
+-SeeColors: Yes
+-Colors Inversion: N/A
+-Grayscale: Yes
+-Auto Picture Off: N/A
+-Magnification: N/A
+-Relumino: N/A
+-Audio Subtitles: N/A
+-Audio Phone Number: N/A
+-Closed Caption (Subtitle): Yes
+-Multi-output Audio: Yes
+-Sign Language Zoom: Yes
+-Caption Position: N/A
+-Separate Closed Caption: N/A
+-Slow Button Repeat: Yes
+-Accessibility Remote: Yes
+-Learn TV Remote: Yes
+-Learn Menu Screen: Yes
+-Accessibility Shortcuts Edit: Yes
+-Auto Menu Sort: Yes
+-Sensory-friendly Mode: N/A
+Power & Eco Solution
+-Power Supply: AC100-240 V~ 50/60 Hz
+-Power Consumption (Max): 60W W
+-Power Consumption (Stand-by): N/A
+-Power Consumption (Energy Saving Mode): N/A
+-Power Consumption (Typical): N/A
+-Yearly Power Consumption (EU standard): N/A
+-Eco Sensor: N/A
+-Auto Power Saving: N/A
+-Energy Efficiency Class: N/A
+-Auto Power Off: Yes
+Dimension
+-Package Size (WxHxD): 790.0 x 506.0 x 123.0 mm
+-Set Size with Stand (WxHxD): 719.4 x 450.0 x 160.3 mm
+-Set Size without Stand (WxHxD): 719.4 x 430.7 x 82.7 mm
+-Stand (Basic) (WxD): 160.3 x 14.7 mm
+-Stand (Minimum) (WxD): N/A
+-VESA Spec: 200.0 x 200.0 mm
+Weight
+-Package Weight: 5.0 kg
+-Set Weight with Stand: 3.6 kg
+-Set Weight without Stand: 3.5 kg
+Accessory
+-Slim Fit Wall-mount Support: N/A
+-Studio Stand Support: N/A
+-Full Motion Slim Wall Mount Support (Y22): N/A
+-SlimFit Cam Support: N/A
+-Zigbee / Thread Module: N/A
+-User Manual: Yes
+-ANT-Cable: N/A
+-Power Cable: Yes
+-HDMI Cable: N/A
+-Slim Gender Cable: N/A
+Software Support
+-Security Update Period (At least 5 years): N/A
 ```
 
-- **🎙️ Voice Over:**
-Gaya suara: wanita, santai, tempo sedikit cepat, ramah — seperti teman sendiri yang merekomendasikan. Rekam sendiri atau pakai TTS di CapCut (jangan minta Veo membuat suara). Teks siap baca:
-"Kado akhir tahun yang kepakai tiap hari — TV smart Samsung 32 inci. Stok & voucher 12.12 di keranjang kuning."
-
-- **✏️ Display Text:**
-Hook (0–3 detik, teks besar tebal, tengah-atas, warna kontras): "KADO YANG DIPAKAI TIAP HARI"
-CTA (2 detik terakhir, panah ke bawah): "CEK HARGA 12.12 — KERANJANG KUNING ↓"
+- **✏️ Display Text (untuk CapCut):**
+Hook (0–2 detik, teks besar tebal, tengah-atas, warna kontras): "KADO YANG DIPAKAI TIAP HARI"
+CTA (3 detik terakhir, panah ke bawah): "CEK HARGA 12.12 — KERANJANG KUNING ↓"
 Catatan: tulis sebagai overlay di CapCut — jangan minta Veo menampilkan teks.
 
 - **🚫 Negative Prompt:**
@@ -973,23 +3259,205 @@ cartoon, anime, 3D CGI render, plastic mannequin look, oversaturated colors, art
 
 
 ### Prompt 15 detik
-- **🧠 Konsep:** Showcase kado — angle: "Kado akhir tahun yang kepakai tiap hari". Gaya: footage smartphone realistis (bukan avatar), tangan saja tanpa wajah, setting rumah Indonesia natural. Tujuan: menampilkan bukti produk berfungsi lalu mengarahkan ke keranjang kuning. Elemen AI hanya untuk mempercepat produksi — bentuk produk harus cocok dengan foto asli (pakai foto produk sebagai first frame di Flow).
+- **🎯 Fokus:** Fokus Kado Akhir Tahun Yang Kepakai Tiap Hari
 
-- **⏱️ Durasi:** 15 detik · Beat: 0–3s hook visual + teks display → 3–9s demo utama → 9–13s detail/bukti tambahan → 13–15s CTA.
-Cara di Google Flow: generate clip 8 detik lalu Extend dua kali (atau sambung clip 8+6 di Scenebuilder). Kalau generate terpisah, potong dan sambung setelah beat kedua — jeda antar clip dibuat natural.
+- **🎬 Petunjuk Visual:**
+• Petunjuk Visual Hook (0–2 detik): Rekam tangan membuka pita hadiah di depan TV Samsung yang menyala; layar menampilkan acara keluarga.
+• Petunjuk Visual Body (2–12 detik): Kamera pull-back menampilkan TV di ruang keluarga; tangan menunjuk stiker voucher 12.12.
 
-- **🎬 Visual (paste ke Flow):**
+- **🎙️ Voice Over (per segmen):**
+• 0–2 detik (Hook): "Bingung kado akhir tahun yang kepakai tiap hari?"
+• 2–12 detik (Body): "TV smart Samsung 32 inci — kado akhir tahun yang kepakai tiap hari. Stok dan voucher 12.12 menunggu di keranjang!"
+• 12–15 detik (CTA): "Stok terbatas, langsung checkout di keranjang kuning bawah!"
+
+- **🧑 Talent:**
+talent = mamih close up.png seoran konten kreator hijabers yang ceria, energik dan meyakinkan mengenakan outfit kantoran
+
+- **📦 Produk & Spesifikasi:**
 ```
-Vertical 9:16, realistic handheld smartphone footage. Hands tie a red ribbon around a slim TV box, then lift the 32-inch bezel-less TV out and set it on a console where it lights up with a colorful celebratory scene; two hands give a thumbs-up in front of the glowing screen. Camera: close-up on the ribbon knot, tilt up to the TV, hold on the thumbs-up. Warm festive string lights in background, gift-giving mood. Ribbon rustle, soft TV startup chime, gentle gasp off-camera. No music, no text, no visible faces. Super realistic: vertical 9:16 shot on a modern smartphone with natural handheld micro-shake, authentic material textures, realistic indoor home lighting with subtle sensor noise, natural motion blur, slightly imperfect casual framing like a real customer video, true-to-life colors, no cinematic color grading, no letterbox.
+produk: Samsung 32" HD TV HE501 Smart TV UA32HE501HKXXD
+Display
+-Screen Size: 32"
+-Resolution: 1366 x 768
+-Refresh Rate: 50 Hz
+-DLG: N/A
+-Anti Reflection: N/A
+Video
+-Picture Engine: Hyper Real
+-HDR (High Dynamic Range): HDR
+-HDR 10+: Support
+-Auto HDR Remastering: N/A
+-Contrast: Mega Contrast
+-Viewing Angle: N/A
+-Micro Dimming: Micro Dimming Pro
+-Contrast Enhancer: Contrast Enhancer
+-Motion Technology: N/A
+-Smart Calibration: N/A
+-AI Picture: N/A
+-Picture Upscale: N/A
+-AI Motion Enhancer: N/A
+-Supersize Picture Enhancer: N/A
+-HDR Brightness Optimizer: N/A
+-Color Booster: N/A
+-Filmmaker Mode: N/A
+-EyeComfort Mode: N/A
+Audio
+-Dolby Atmos: N/A
+-Object Tracking Sound: OTS Lite
+-Dolby Decoder: MS12 2ch
+-Q-Symphony: Yes
+-Audio Pre-selection Descriptor: N/A
+-Sound Output (RMS): 20 W
+-Speaker Type: 2ch
+-Active Voice Amplifier: N/A
+-Adaptive Sound: Adaptive Sound
+-360 Audio: N/A
+-AI Sound Controller: N/A
+Smart Service
+-Operating System: Tizen Smart TV
+-Bixby: Yes (Voice Ready)
+-Far-Field Voice Interaction: N/A
+-Built-in Voice Assistant: N/A
+-Works with AI Speaker: N/A
+-Samsung TV Plus: N/A
+-Web Browser: Yes
+-SmartThings Hub / Matter Hub / IoT-Sensor Functionality / Quick Remote: N/A
+-Samsung Health: N/A
+-Universal Guide: N/A
+Smart Feature
+-Multi Device Experience: Mobile to TV, Sound Mirroring, Wireless TV On
+-Multi-View: N/A
+-Apple AirPlay: Yes
+-Daily+: N/A
+-Now brief: N/A
+-Storage Share: N/A
+-Live Translate: N/A
+-Vision AI Companion: N/A
+-Generative Wallpaper: N/A
+-Karaoke Mic: N/A
+-Google Cast: N/A
+Game Feature
+-Auto Game Mode (ALLM): N/A
+-Game Motion Plus: N/A
+-VRR: N/A
+-Dynamic Black EQ: N/A
+-Surround Sound: N/A
+-Super Ultra Wide Game View: N/A
+-Game Bar: N/A
+-MiniMap Zoom: N/A
+-Hue Sync: N/A
+-FreeSync: N/A
+-G-SYNC: N/A
+-HGiG: N/A
+-Gaming Hub: N/A
+-AI Auto Game Mode: N/A
+-AI Gaming Optimizer: N/A
+Tuner/Broadcasting
+-Digital Broadcasting: DVB-T2 (*VN: DVB-T2C)
+-Analog Tuner: Yes
+-2 Tuner: N/A
+-CI (Common Interface): N/A
+-Data Broadcasting: N/A
+-TV Key: N/A
+Connectivity
+-Wi-Fi: Yes (Wi-Fi 5)
+-Bluetooth: Yes (5.3)
+-HDMI: 2
+-HDMI Maximum Input Rate: N/A
+-HDMI Audio Return Channel: eARC
+-One Connect Box: N/A
+-Anynet+ (HDMI-CEC): Yes
+-USB: 1 x USB-A
+-POGO (SlimFit Cam Only): N/A
+-Ethernet (LAN): 1
+-Audio Out (Mini Jack): N/A
+-Digital Audio Out (Optical): N/A
+-RF In (Terrestrial / Cable input / Satellite input): 1 / 1(Common Use for Terrestrial) / 0
+-Ex-Link ( RS-232C ): N/A
+-CI Slot: N/A
+Design
+-Design: Slim Look
+-Bezel Type: 3 Bezel-less
+-Front Color: Black
+-Stand Type: Flat Feet
+-Stand Color: Black
+Additional Feature
+-Auto Rotation: N/A
+-Art Mode: N/A
+-Art Store: N/A
+-Motion Detection: N/A
+-Knox Vault: N/A
+-Embeded POP: No
+-EPG: Yes
+-Extended PVR: N/A
+-IP Control: Yes
+-OSD Language: Local Languages
+-V-Chip: N/A
+Accessibility
+-Voice Guide: Chinese(China), English(UK), Korean(Korea)
+-Audio Description: Yes
+-High Contrast: Yes
+-Zoom Menu and Text: Yes
+-SeeColors: Yes
+-Colors Inversion: N/A
+-Grayscale: Yes
+-Auto Picture Off: N/A
+-Magnification: N/A
+-Relumino: N/A
+-Audio Subtitles: N/A
+-Audio Phone Number: N/A
+-Closed Caption (Subtitle): Yes
+-Multi-output Audio: Yes
+-Sign Language Zoom: Yes
+-Caption Position: N/A
+-Separate Closed Caption: N/A
+-Slow Button Repeat: Yes
+-Accessibility Remote: Yes
+-Learn TV Remote: Yes
+-Learn Menu Screen: Yes
+-Accessibility Shortcuts Edit: Yes
+-Auto Menu Sort: Yes
+-Sensory-friendly Mode: N/A
+Power & Eco Solution
+-Power Supply: AC100-240 V~ 50/60 Hz
+-Power Consumption (Max): 60W W
+-Power Consumption (Stand-by): N/A
+-Power Consumption (Energy Saving Mode): N/A
+-Power Consumption (Typical): N/A
+-Yearly Power Consumption (EU standard): N/A
+-Eco Sensor: N/A
+-Auto Power Saving: N/A
+-Energy Efficiency Class: N/A
+-Auto Power Off: Yes
+Dimension
+-Package Size (WxHxD): 790.0 x 506.0 x 123.0 mm
+-Set Size with Stand (WxHxD): 719.4 x 450.0 x 160.3 mm
+-Set Size without Stand (WxHxD): 719.4 x 430.7 x 82.7 mm
+-Stand (Basic) (WxD): 160.3 x 14.7 mm
+-Stand (Minimum) (WxD): N/A
+-VESA Spec: 200.0 x 200.0 mm
+Weight
+-Package Weight: 5.0 kg
+-Set Weight with Stand: 3.6 kg
+-Set Weight without Stand: 3.5 kg
+Accessory
+-Slim Fit Wall-mount Support: N/A
+-Studio Stand Support: N/A
+-Full Motion Slim Wall Mount Support (Y22): N/A
+-SlimFit Cam Support: N/A
+-Zigbee / Thread Module: N/A
+-User Manual: Yes
+-ANT-Cable: N/A
+-Power Cable: Yes
+-HDMI Cable: N/A
+-Slim Gender Cable: N/A
+Software Support
+-Security Update Period (At least 5 years): N/A
 ```
 
-- **🎙️ Voice Over:**
-Gaya suara: wanita, santai, tempo sedikit cepat, ramah — seperti teman sendiri yang merekomendasikan. Rekam sendiri atau pakai TTS di CapCut (jangan minta Veo membuat suara). Teks siap baca:
-"Kado akhir tahun yang kepakai tiap hari — TV smart Samsung 32 inci. Stok & voucher 12.12 di keranjang kuning. Stok aman, voucher 12.12 tinggal klaim di keranjang."
-
-- **✏️ Display Text:**
-Hook (0–3 detik, teks besar tebal, tengah-atas, warna kontras): "KADO YANG DIPAKAI TIAP HARI"
-CTA (2 detik terakhir, panah ke bawah): "CEK HARGA 12.12 — KERANJANG KUNING ↓"
+- **✏️ Display Text (untuk CapCut):**
+Hook (0–2 detik, teks besar tebal, tengah-atas, warna kontras): "KADO YANG DIPAKAI TIAP HARI"
+CTA (3 detik terakhir, panah ke bawah): "CEK HARGA 12.12 — KERANJANG KUNING ↓"
 Catatan: tulis sebagai overlay di CapCut — jangan minta Veo menampilkan teks.
 
 - **🚫 Negative Prompt:**
@@ -1009,23 +3477,40 @@ Eco Tub Clean jaga tabung tetap bersih & wangi — cucian gak bau apek lagi. Sam
 ```
 
 ### Prompt 10 detik
-- **🧠 Konsep:** Before-after (kebersihan tabung) — angle: "Eco Tub Clean — tabung wangi, gak bau apek". Gaya: footage smartphone realistis (bukan avatar), tangan saja tanpa wajah, setting rumah Indonesia natural. Tujuan: menampilkan bukti produk berfungsi lalu mengarahkan ke keranjang kuning. Elemen AI hanya untuk mempercepat produksi — bentuk produk harus cocok dengan foto asli (pakai foto produk sebagai first frame di Flow).
+- **🎯 Fokus:** Fokus Tabung Bersih Wangi Tanpa Bau Apek
 
-- **⏱️ Durasi:** 10 detik · Beat: 0–3s hook visual + teks display muncul → 3–8s demo utama → 8–10s CTA singkat.
-Cara di Google Flow: generate clip 8 detik lalu Extend ±2 detik (atau sambung clip 6+4 di Scenebuilder). Aturan: satu gerakan kamera, satu aksi utama, mulai dan berakhir dengan clean.
+- **🎬 Petunjuk Visual:**
+• Petunjuk Visual Hook (0–2 detik): Rekam tangan menekan tombol Eco Tub Clean di panel; tabung mulai berputar bersih.
 
-- **🎬 Visual (paste ke Flow):**
+- **🎙️ Voice Over (per segmen):**
+• 0–2 detik (Hook): "Mesin cuci udah bau apek?"
+• 2–7 detik (Body): "Eco Tub Clean jaga tabung tetap bersih dan wangi — cucian gak bau apek lagi!"
+• 7–10 detik (CTA): "Promo 12.12 tinggal hari ini — checkout di keranjang kuning sekarang!"
+
+- **🧑 Talent:**
+talent = mamih close up.png seoran konten kreator hijabers yang ceria, energik dan meyakinkan mengenakan outfit kantoran
+
+- **📦 Produk & Spesifikasi:**
 ```
-Vertical 9:16, realistic handheld smartphone footage. The empty washing machine drum spins fast with clean water swishing inside during an Eco Tub Clean cycle; a hand then opens the lid and wafts the fresh scent from the drum. Camera: close-up through the tempered glass window, then follow the lid opening. Bright clean laundry room, fresh mood. Water swish, lid open, satisfied sniff. No music, no text, no visible faces. Super realistic: vertical 9:16 shot on a modern smartphone with natural handheld micro-shake, authentic material textures, realistic indoor home lighting with subtle sensor noise, natural motion blur, slightly imperfect casual framing like a real customer video, true-to-life colors, no cinematic color grading, no letterbox.
+produk: Samsung Mesin Cuci WA80H 8kg
+Kapasitas & Fitur
+-Tipe: Top Load
+-Kapasitas: 8 kg
+-Kecepatan Putar: 700 rpm
+-Filter: Magic Filter
+-Perawatan Tabung: Eco Tub Clean
+-Cuci Cepat: Quick Wash
+-Cycle: 6 mode (Blanket, Jeans, Delicates, ...)
+-Kaca: Tempered Glass
+-Panel: Dual Cluster
+Dimensi
+-Ukuran (WxHxD): 540 x 850 x 560 mm
+-Berat: 31 kg
 ```
 
-- **🎙️ Voice Over:**
-Gaya suara: wanita, santai, tempo sedikit cepat, ramah — seperti teman sendiri yang merekomendasikan. Rekam sendiri atau pakai TTS di CapCut (jangan minta Veo membuat suara). Teks siap baca:
-"Eco Tub Clean jaga tabung tetap bersih & wangi — cucian gak bau apek lagi. Samsung WA80H. Klik keranjang kuning."
-
-- **✏️ Display Text:**
-Hook (0–3 detik, teks besar tebal, tengah-atas, warna kontras): "CUCIAN GAK BAU APEK"
-CTA (2 detik terakhir, panah ke bawah): "PROMO 12.12 — KLIK KERANJANG ↓"
+- **✏️ Display Text (untuk CapCut):**
+Hook (0–2 detik, teks besar tebal, tengah-atas, warna kontras): "CUCIAN GAK BAU APEK"
+CTA (3 detik terakhir, panah ke bawah): "PROMO 12.12 — KLIK KERANJANG ↓"
 Catatan: tulis sebagai overlay di CapCut — jangan minta Veo menampilkan teks.
 
 - **🚫 Negative Prompt:**
@@ -1035,23 +3520,41 @@ cartoon, anime, 3D CGI render, plastic mannequin look, oversaturated colors, art
 
 
 ### Prompt 15 detik
-- **🧠 Konsep:** Before-after (kebersihan tabung) — angle: "Eco Tub Clean — tabung wangi, gak bau apek". Gaya: footage smartphone realistis (bukan avatar), tangan saja tanpa wajah, setting rumah Indonesia natural. Tujuan: menampilkan bukti produk berfungsi lalu mengarahkan ke keranjang kuning. Elemen AI hanya untuk mempercepat produksi — bentuk produk harus cocok dengan foto asli (pakai foto produk sebagai first frame di Flow).
+- **🎯 Fokus:** Fokus Tabung Bersih Wangi Tanpa Bau Apek
 
-- **⏱️ Durasi:** 15 detik · Beat: 0–3s hook visual + teks display → 3–9s demo utama → 9–13s detail/bukti tambahan → 13–15s CTA.
-Cara di Google Flow: generate clip 8 detik lalu Extend dua kali (atau sambung clip 8+6 di Scenebuilder). Kalau generate terpisah, potong dan sambung setelah beat kedua — jeda antar clip dibuat natural.
+- **🎬 Petunjuk Visual:**
+• Petunjuk Visual Hook (0–2 detik): Rekam tangan menekan tombol Eco Tub Clean di panel; tabung mulai berputar bersih.
+• Petunjuk Visual Body (2–12 detik): Rekam tangan mengangkat tutup mesin; tabung terlihat bersih dan wangi dari dalam.
 
-- **🎬 Visual (paste ke Flow):**
+- **🎙️ Voice Over (per segmen):**
+• 0–2 detik (Hook): "Mesin cuci udah bau apek?"
+• 2–12 detik (Body): "Eco Tub Clean jaga tabung tetap bersih dan wangi — cucian gak bau apek lagi. Cukup tekan tombol, mesin merawat dirinya sendiri!"
+• 12–15 detik (CTA): "Promo 12.12 tinggal hari ini — checkout di keranjang kuning sekarang!"
+
+- **🧑 Talent:**
+talent = mamih close up.png seoran konten kreator hijabers yang ceria, energik dan meyakinkan mengenakan outfit kantoran
+
+- **📦 Produk & Spesifikasi:**
 ```
-Vertical 9:16, realistic handheld smartphone footage. The empty washing machine drum spins fast with clean water swishing inside during an Eco Tub Clean cycle; a hand opens the lid and wafts the fresh scent from the drum, then runs a fingertip along the sparkling clean inner wall. Camera: close-up through the tempered glass, follow the lid opening, tilt to the inner wall. Bright clean laundry room, fresh mood. Water swish, lid open, satisfied sniff, fingertip squeak on clean metal. No music, no text, no visible faces. Super realistic: vertical 9:16 shot on a modern smartphone with natural handheld micro-shake, authentic material textures, realistic indoor home lighting with subtle sensor noise, natural motion blur, slightly imperfect casual framing like a real customer video, true-to-life colors, no cinematic color grading, no letterbox.
+produk: Samsung Mesin Cuci WA80H 8kg
+Kapasitas & Fitur
+-Tipe: Top Load
+-Kapasitas: 8 kg
+-Kecepatan Putar: 700 rpm
+-Filter: Magic Filter
+-Perawatan Tabung: Eco Tub Clean
+-Cuci Cepat: Quick Wash
+-Cycle: 6 mode (Blanket, Jeans, Delicates, ...)
+-Kaca: Tempered Glass
+-Panel: Dual Cluster
+Dimensi
+-Ukuran (WxHxD): 540 x 850 x 560 mm
+-Berat: 31 kg
 ```
 
-- **🎙️ Voice Over:**
-Gaya suara: wanita, santai, tempo sedikit cepat, ramah — seperti teman sendiri yang merekomendasikan. Rekam sendiri atau pakai TTS di CapCut (jangan minta Veo membuat suara). Teks siap baca:
-"Eco Tub Clean jaga tabung tetap bersih & wangi — cucian gak bau apek lagi. Samsung WA80H. Klik keranjang kuning. Eco Tub Clean jaga tabung tetap bersih dan wangi."
-
-- **✏️ Display Text:**
-Hook (0–3 detik, teks besar tebal, tengah-atas, warna kontras): "CUCIAN GAK BAU APEK"
-CTA (2 detik terakhir, panah ke bawah): "PROMO 12.12 — KLIK KERANJANG ↓"
+- **✏️ Display Text (untuk CapCut):**
+Hook (0–2 detik, teks besar tebal, tengah-atas, warna kontras): "CUCIAN GAK BAU APEK"
+CTA (3 detik terakhir, panah ke bawah): "PROMO 12.12 — KLIK KERANJANG ↓"
 Catatan: tulis sebagai overlay di CapCut — jangan minta Veo menampilkan teks.
 
 - **🚫 Negative Prompt:**
@@ -1071,23 +3574,34 @@ Kasur cadangan buat tamu menginap — tebal 10 cm, gak tipis. Simpan rapi, kelua
 ```
 
 ### Prompt 10 detik
-- **🧠 Konsep:** Unboxing & setup tamu — angle: "Kasur tamu — simpan, keluarkan saat perlu". Gaya: footage smartphone realistis (bukan avatar), tangan saja tanpa wajah, setting rumah Indonesia natural. Tujuan: menampilkan bukti produk berfungsi lalu mengarahkan ke keranjang kuning. Elemen AI hanya untuk mempercepat produksi — bentuk produk harus cocok dengan foto asli (pakai foto produk sebagai first frame di Flow).
+- **🎯 Fokus:** Fokus Kasur Tamu Siap Saat Perlu
 
-- **⏱️ Durasi:** 10 detik · Beat: 0–3s hook visual + teks display muncul → 3–8s demo utama → 8–10s CTA singkat.
-Cara di Google Flow: generate clip 8 detik lalu Extend ±2 detik (atau sambung clip 6+4 di Scenebuilder). Aturan: satu gerakan kamera, satu aksi utama, mulai dan berakhir dengan clean.
+- **🎬 Petunjuk Visual:**
+• Petunjuk Visual Hook (0–2 detik): Rekam tangan menggulung kasur busa dan menyimpannya rapi di lemari.
 
-- **🎬 Visual (paste ke Flow):**
+- **🎙️ Voice Over (per segmen):**
+• 0–2 detik (Hook): "Tamu menginap tapi gak ada kasur cadangan?"
+• 2–7 detik (Body): "Kasur cadangan tebal 10 cm — simpan rapi, keluarkan saat perlu!"
+• 7–10 detik (CTA): "Harga spesial 12.12 — tambah ke keranjang kuning sekarang!"
+
+- **🧑 Talent:**
+talent = mamih close up.png seoran konten kreator hijabers yang ceria, energik dan meyakinkan mengenakan outfit kantoran
+
+- **📦 Produk & Spesifikasi:**
 ```
-Vertical 9:16, realistic handheld smartphone footage. Hands slide the folded foam mattress into a wardrobe, then the scene transitions to it being laid out neatly on the living room floor with a fresh sheet for an arriving guest. Camera: medium shot at wardrobe, smooth pan to the made-up mattress. Warm welcoming lamp light, hospitable mood. Wardrobe slide, sheet snap, soft footsteps. No music, no text, no visible faces. Super realistic: vertical 9:16 shot on a modern smartphone with natural handheld micro-shake, authentic material textures, realistic indoor home lighting with subtle sensor noise, natural motion blur, slightly imperfect casual framing like a real customer video, true-to-life colors, no cinematic color grading, no letterbox.
+produk: Kasur Busa 180x140x10cm
+Spesifikasi
+-Ukuran: 180 x 140 x 10 cm
+-Tebal Busa: 10 cm
+-Kapasitas: muat 3 orang
+-Rangka: Tanpa rangka (langsung pakai)
+-Material: Busa padat, tanpa pegas
+-Pemakaian: Langsung pakai, tanpa perakitan
 ```
 
-- **🎙️ Voice Over:**
-Gaya suara: wanita, santai, tempo sedikit cepat, ramah — seperti teman sendiri yang merekomendasikan. Rekam sendiri atau pakai TTS di CapCut (jangan minta Veo membuat suara). Teks siap baca:
-"Kasur cadangan buat tamu menginap — tebal 10 cm, gak tipis. Simpan rapi, keluarkan saat perlu. Cek keranjang kuning."
-
-- **✏️ Display Text:**
-Hook (0–3 detik, teks besar tebal, tengah-atas, warna kontras): "KASUR TAMU SIAP PAKAI"
-CTA (2 detik terakhir, panah ke bawah): "TAMBAH KE KERANJANG — CEK SEKARANG ↓"
+- **✏️ Display Text (untuk CapCut):**
+Hook (0–2 detik, teks besar tebal, tengah-atas, warna kontras): "KASUR TAMU SIAP PAKAI"
+CTA (3 detik terakhir, panah ke bawah): "TAMBAH KE KERANJANG — CEK SEKARANG ↓"
 Catatan: tulis sebagai overlay di CapCut — jangan minta Veo menampilkan teks.
 
 - **🚫 Negative Prompt:**
@@ -1097,23 +3611,35 @@ cartoon, anime, 3D CGI render, plastic mannequin look, oversaturated colors, art
 
 
 ### Prompt 15 detik
-- **🧠 Konsep:** Unboxing & setup tamu — angle: "Kasur tamu — simpan, keluarkan saat perlu". Gaya: footage smartphone realistis (bukan avatar), tangan saja tanpa wajah, setting rumah Indonesia natural. Tujuan: menampilkan bukti produk berfungsi lalu mengarahkan ke keranjang kuning. Elemen AI hanya untuk mempercepat produksi — bentuk produk harus cocok dengan foto asli (pakai foto produk sebagai first frame di Flow).
+- **🎯 Fokus:** Fokus Kasur Tamu Siap Saat Perlu
 
-- **⏱️ Durasi:** 15 detik · Beat: 0–3s hook visual + teks display → 3–9s demo utama → 9–13s detail/bukti tambahan → 13–15s CTA.
-Cara di Google Flow: generate clip 8 detik lalu Extend dua kali (atau sambung clip 8+6 di Scenebuilder). Kalau generate terpisah, potong dan sambung setelah beat kedua — jeda antar clip dibuat natural.
+- **🎬 Petunjuk Visual:**
+• Petunjuk Visual Hook (0–2 detik): Rekam tangan menggulung kasur busa dan menyimpannya rapi di lemari.
+• Petunjuk Visual Body (2–12 detik): Rekam tangan mengeluarkan kasur dari lemari dan menggelarnya kembali; langsung siap untuk tamu.
 
-- **🎬 Visual (paste ke Flow):**
+- **🎙️ Voice Over (per segmen):**
+• 0–2 detik (Hook): "Tamu menginap tapi gak ada kasur cadangan?"
+• 2–12 detik (Body): "Kasur cadangan tebal 10 cm — simpan rapi di lemari, keluarkan saat ada tamu. Langsung empuk, gak tipis!"
+• 12–15 detik (CTA): "Harga spesial 12.12 — tambah ke keranjang kuning sekarang!"
+
+- **🧑 Talent:**
+talent = mamih close up.png seoran konten kreator hijabers yang ceria, energik dan meyakinkan mengenakan outfit kantoran
+
+- **📦 Produk & Spesifikasi:**
 ```
-Vertical 9:16, realistic handheld smartphone footage. Hands slide the folded foam mattress into a wardrobe, then the scene transitions to it being laid out neatly on the living room floor with a fresh sheet; a hand pats the mattress twice as if inviting a guest to sit, and a small side table with a glass of water is placed beside it. Camera: medium shot at wardrobe, smooth pan to the made-up mattress, slight push-in on the inviting pat. Warm welcoming lamp light, hospitable mood. Wardrobe slide, sheet snap, pat pat, soft footsteps. No music, no text, no visible faces. Super realistic: vertical 9:16 shot on a modern smartphone with natural handheld micro-shake, authentic material textures, realistic indoor home lighting with subtle sensor noise, natural motion blur, slightly imperfect casual framing like a real customer video, true-to-life colors, no cinematic color grading, no letterbox.
+produk: Kasur Busa 180x140x10cm
+Spesifikasi
+-Ukuran: 180 x 140 x 10 cm
+-Tebal Busa: 10 cm
+-Kapasitas: muat 3 orang
+-Rangka: Tanpa rangka (langsung pakai)
+-Material: Busa padat, tanpa pegas
+-Pemakaian: Langsung pakai, tanpa perakitan
 ```
 
-- **🎙️ Voice Over:**
-Gaya suara: wanita, santai, tempo sedikit cepat, ramah — seperti teman sendiri yang merekomendasikan. Rekam sendiri atau pakai TTS di CapCut (jangan minta Veo membuat suara). Teks siap baca:
-"Kasur cadangan buat tamu menginap — tebal 10 cm, gak tipis. Simpan rapi, keluarkan saat perlu. Cek keranjang kuning. Simpan rapi di lemari, keluarkan saat ada tamu menginap."
-
-- **✏️ Display Text:**
-Hook (0–3 detik, teks besar tebal, tengah-atas, warna kontras): "KASUR TAMU SIAP PAKAI"
-CTA (2 detik terakhir, panah ke bawah): "TAMBAH KE KERANJANG — CEK SEKARANG ↓"
+- **✏️ Display Text (untuk CapCut):**
+Hook (0–2 detik, teks besar tebal, tengah-atas, warna kontras): "KASUR TAMU SIAP PAKAI"
+CTA (3 detik terakhir, panah ke bawah): "TAMBAH KE KERANJANG — CEK SEKARANG ↓"
 Catatan: tulis sebagai overlay di CapCut — jangan minta Veo menampilkan teks.
 
 - **🚫 Negative Prompt:**
@@ -1133,23 +3659,204 @@ Review jujur: 32 inci HD 1366x768, memang bukan 4K — tapi untuk kamar & nonton
 ```
 
 ### Prompt 10 detik
-- **🧠 Konsep:** Review jujur — angle: "Review jujur: HD bukan 4K, tapi pas". Gaya: footage smartphone realistis (bukan avatar), tangan saja tanpa wajah, setting rumah Indonesia natural. Tujuan: menampilkan bukti produk berfungsi lalu mengarahkan ke keranjang kuning. Elemen AI hanya untuk mempercepat produksi — bentuk produk harus cocok dengan foto asli (pakai foto produk sebagai first frame di Flow).
+- **🎯 Fokus:** Fokus Review Jujur HD Bukan 4K
 
-- **⏱️ Durasi:** 10 detik · Beat: 0–3s hook visual + teks display muncul → 3–8s demo utama → 8–10s CTA singkat.
-Cara di Google Flow: generate clip 8 detik lalu Extend ±2 detik (atau sambung clip 6+4 di Scenebuilder). Aturan: satu gerakan kamera, satu aksi utama, mulai dan berakhir dengan clean.
+- **🎬 Petunjuk Visual:**
+• Petunjuk Visual Hook (0–2 detik): Rekam tangan menunjuk layar TV dari dekat; gambar HD 1366x768 terlihat tajam tanpa buram.
 
-- **🎬 Visual (paste ke Flow):**
+- **🎙️ Voice Over (per segmen):**
+• 0–2 detik (Hook): "TV 4K mahal, HD cukup gak sih?"
+• 2–7 detik (Body): "Review jujur: HD 1366x768 memang bukan 4K — tapi buat kamar, pas banget!"
+• 7–10 detik (CTA): "Stok terbatas, langsung checkout di keranjang kuning bawah!"
+
+- **🧑 Talent:**
+talent = mamih close up.png seoran konten kreator hijabers yang ceria, energik dan meyakinkan mengenakan outfit kantoran
+
+- **📦 Produk & Spesifikasi:**
 ```
-Vertical 9:16, realistic handheld smartphone footage. A hand gestures honestly toward a 32-inch TV showing a crisp colorful cartoon, then zooms into the screen pixels to show sharp HD detail for normal viewing distance. Camera: medium shot with an honest open-palm gesture, quick push-in to screen detail. Natural daylight living room, candid honest mood. Room ambience, faint cartoon audio. No music, no text, no visible faces. Super realistic: vertical 9:16 shot on a modern smartphone with natural handheld micro-shake, authentic material textures, realistic indoor home lighting with subtle sensor noise, natural motion blur, slightly imperfect casual framing like a real customer video, true-to-life colors, no cinematic color grading, no letterbox.
+produk: Samsung 32" HD TV HE501 Smart TV UA32HE501HKXXD
+Display
+-Screen Size: 32"
+-Resolution: 1366 x 768
+-Refresh Rate: 50 Hz
+-DLG: N/A
+-Anti Reflection: N/A
+Video
+-Picture Engine: Hyper Real
+-HDR (High Dynamic Range): HDR
+-HDR 10+: Support
+-Auto HDR Remastering: N/A
+-Contrast: Mega Contrast
+-Viewing Angle: N/A
+-Micro Dimming: Micro Dimming Pro
+-Contrast Enhancer: Contrast Enhancer
+-Motion Technology: N/A
+-Smart Calibration: N/A
+-AI Picture: N/A
+-Picture Upscale: N/A
+-AI Motion Enhancer: N/A
+-Supersize Picture Enhancer: N/A
+-HDR Brightness Optimizer: N/A
+-Color Booster: N/A
+-Filmmaker Mode: N/A
+-EyeComfort Mode: N/A
+Audio
+-Dolby Atmos: N/A
+-Object Tracking Sound: OTS Lite
+-Dolby Decoder: MS12 2ch
+-Q-Symphony: Yes
+-Audio Pre-selection Descriptor: N/A
+-Sound Output (RMS): 20 W
+-Speaker Type: 2ch
+-Active Voice Amplifier: N/A
+-Adaptive Sound: Adaptive Sound
+-360 Audio: N/A
+-AI Sound Controller: N/A
+Smart Service
+-Operating System: Tizen Smart TV
+-Bixby: Yes (Voice Ready)
+-Far-Field Voice Interaction: N/A
+-Built-in Voice Assistant: N/A
+-Works with AI Speaker: N/A
+-Samsung TV Plus: N/A
+-Web Browser: Yes
+-SmartThings Hub / Matter Hub / IoT-Sensor Functionality / Quick Remote: N/A
+-Samsung Health: N/A
+-Universal Guide: N/A
+Smart Feature
+-Multi Device Experience: Mobile to TV, Sound Mirroring, Wireless TV On
+-Multi-View: N/A
+-Apple AirPlay: Yes
+-Daily+: N/A
+-Now brief: N/A
+-Storage Share: N/A
+-Live Translate: N/A
+-Vision AI Companion: N/A
+-Generative Wallpaper: N/A
+-Karaoke Mic: N/A
+-Google Cast: N/A
+Game Feature
+-Auto Game Mode (ALLM): N/A
+-Game Motion Plus: N/A
+-VRR: N/A
+-Dynamic Black EQ: N/A
+-Surround Sound: N/A
+-Super Ultra Wide Game View: N/A
+-Game Bar: N/A
+-MiniMap Zoom: N/A
+-Hue Sync: N/A
+-FreeSync: N/A
+-G-SYNC: N/A
+-HGiG: N/A
+-Gaming Hub: N/A
+-AI Auto Game Mode: N/A
+-AI Gaming Optimizer: N/A
+Tuner/Broadcasting
+-Digital Broadcasting: DVB-T2 (*VN: DVB-T2C)
+-Analog Tuner: Yes
+-2 Tuner: N/A
+-CI (Common Interface): N/A
+-Data Broadcasting: N/A
+-TV Key: N/A
+Connectivity
+-Wi-Fi: Yes (Wi-Fi 5)
+-Bluetooth: Yes (5.3)
+-HDMI: 2
+-HDMI Maximum Input Rate: N/A
+-HDMI Audio Return Channel: eARC
+-One Connect Box: N/A
+-Anynet+ (HDMI-CEC): Yes
+-USB: 1 x USB-A
+-POGO (SlimFit Cam Only): N/A
+-Ethernet (LAN): 1
+-Audio Out (Mini Jack): N/A
+-Digital Audio Out (Optical): N/A
+-RF In (Terrestrial / Cable input / Satellite input): 1 / 1(Common Use for Terrestrial) / 0
+-Ex-Link ( RS-232C ): N/A
+-CI Slot: N/A
+Design
+-Design: Slim Look
+-Bezel Type: 3 Bezel-less
+-Front Color: Black
+-Stand Type: Flat Feet
+-Stand Color: Black
+Additional Feature
+-Auto Rotation: N/A
+-Art Mode: N/A
+-Art Store: N/A
+-Motion Detection: N/A
+-Knox Vault: N/A
+-Embeded POP: No
+-EPG: Yes
+-Extended PVR: N/A
+-IP Control: Yes
+-OSD Language: Local Languages
+-V-Chip: N/A
+Accessibility
+-Voice Guide: Chinese(China), English(UK), Korean(Korea)
+-Audio Description: Yes
+-High Contrast: Yes
+-Zoom Menu and Text: Yes
+-SeeColors: Yes
+-Colors Inversion: N/A
+-Grayscale: Yes
+-Auto Picture Off: N/A
+-Magnification: N/A
+-Relumino: N/A
+-Audio Subtitles: N/A
+-Audio Phone Number: N/A
+-Closed Caption (Subtitle): Yes
+-Multi-output Audio: Yes
+-Sign Language Zoom: Yes
+-Caption Position: N/A
+-Separate Closed Caption: N/A
+-Slow Button Repeat: Yes
+-Accessibility Remote: Yes
+-Learn TV Remote: Yes
+-Learn Menu Screen: Yes
+-Accessibility Shortcuts Edit: Yes
+-Auto Menu Sort: Yes
+-Sensory-friendly Mode: N/A
+Power & Eco Solution
+-Power Supply: AC100-240 V~ 50/60 Hz
+-Power Consumption (Max): 60W W
+-Power Consumption (Stand-by): N/A
+-Power Consumption (Energy Saving Mode): N/A
+-Power Consumption (Typical): N/A
+-Yearly Power Consumption (EU standard): N/A
+-Eco Sensor: N/A
+-Auto Power Saving: N/A
+-Energy Efficiency Class: N/A
+-Auto Power Off: Yes
+Dimension
+-Package Size (WxHxD): 790.0 x 506.0 x 123.0 mm
+-Set Size with Stand (WxHxD): 719.4 x 450.0 x 160.3 mm
+-Set Size without Stand (WxHxD): 719.4 x 430.7 x 82.7 mm
+-Stand (Basic) (WxD): 160.3 x 14.7 mm
+-Stand (Minimum) (WxD): N/A
+-VESA Spec: 200.0 x 200.0 mm
+Weight
+-Package Weight: 5.0 kg
+-Set Weight with Stand: 3.6 kg
+-Set Weight without Stand: 3.5 kg
+Accessory
+-Slim Fit Wall-mount Support: N/A
+-Studio Stand Support: N/A
+-Full Motion Slim Wall Mount Support (Y22): N/A
+-SlimFit Cam Support: N/A
+-Zigbee / Thread Module: N/A
+-User Manual: Yes
+-ANT-Cable: N/A
+-Power Cable: Yes
+-HDMI Cable: N/A
+-Slim Gender Cable: N/A
+Software Support
+-Security Update Period (At least 5 years): N/A
 ```
 
-- **🎙️ Voice Over:**
-Gaya suara: wanita, santai, tempo sedikit cepat, ramah — seperti teman sendiri yang merekomendasikan. Rekam sendiri atau pakai TTS di CapCut (jangan minta Veo membuat suara). Teks siap baca:
-"Review jujur: 32 inci HD 1366x768, memang bukan 4K — tapi untuk kamar & nonton harian, pas banget. Harga 12.12? Keranjang."
-
-- **✏️ Display Text:**
-Hook (0–3 detik, teks besar tebal, tengah-atas, warna kontras): "REVIEW JUJUR: HD, BUKAN 4K"
-CTA (2 detik terakhir, panah ke bawah): "CEK HARGA 12.12 — KERANJANG KUNING ↓"
+- **✏️ Display Text (untuk CapCut):**
+Hook (0–2 detik, teks besar tebal, tengah-atas, warna kontras): "REVIEW JUJUR: HD, BUKAN 4K"
+CTA (3 detik terakhir, panah ke bawah): "CEK HARGA 12.12 — KERANJANG KUNING ↓"
 Catatan: tulis sebagai overlay di CapCut — jangan minta Veo menampilkan teks.
 
 - **🚫 Negative Prompt:**
@@ -1159,23 +3866,205 @@ cartoon, anime, 3D CGI render, plastic mannequin look, oversaturated colors, art
 
 
 ### Prompt 15 detik
-- **🧠 Konsep:** Review jujur — angle: "Review jujur: HD bukan 4K, tapi pas". Gaya: footage smartphone realistis (bukan avatar), tangan saja tanpa wajah, setting rumah Indonesia natural. Tujuan: menampilkan bukti produk berfungsi lalu mengarahkan ke keranjang kuning. Elemen AI hanya untuk mempercepat produksi — bentuk produk harus cocok dengan foto asli (pakai foto produk sebagai first frame di Flow).
+- **🎯 Fokus:** Fokus Review Jujur HD Bukan 4K
 
-- **⏱️ Durasi:** 15 detik · Beat: 0–3s hook visual + teks display → 3–9s demo utama → 9–13s detail/bukti tambahan → 13–15s CTA.
-Cara di Google Flow: generate clip 8 detik lalu Extend dua kali (atau sambung clip 8+6 di Scenebuilder). Kalau generate terpisah, potong dan sambung setelah beat kedua — jeda antar clip dibuat natural.
+- **🎬 Petunjuk Visual:**
+• Petunjuk Visual Hook (0–2 detik): Rekam tangan menunjuk layar TV dari dekat; gambar HD 1366x768 terlihat tajam tanpa buram.
+• Petunjuk Visual Body (2–12 detik): Kamera berpindah sudut menampilkan gambar tetap jernih dari samping.
 
-- **🎬 Visual (paste ke Flow):**
+- **🎙️ Voice Over (per segmen):**
+• 0–2 detik (Hook): "TV 4K mahal, HD cukup gak sih?"
+• 2–12 detik (Body): "Review jujur: HD 1366x768 memang bukan 4K. Tapi buat kamar dan nonton harian, pas banget — apalagi dengan HDR dan Mega Contrast!"
+• 12–15 detik (CTA): "Stok terbatas, langsung checkout di keranjang kuning bawah!"
+
+- **🧑 Talent:**
+talent = mamih close up.png seoran konten kreator hijabers yang ceria, energik dan meyakinkan mengenakan outfit kantoran
+
+- **📦 Produk & Spesifikasi:**
 ```
-Vertical 9:16, realistic handheld smartphone footage. A hand gestures honestly toward a 32-inch TV showing a crisp colorful cartoon, pushes in to show sharp HD detail, then pulls back to reveal the viewing distance from a sofa where two people would sit comfortably. Camera: medium shot with open-palm gesture, quick push-in to screen detail, smooth pull-back to wide shot. Natural daylight living room, candid honest mood. Room ambience, faint cartoon audio, soft sofa cushion pat. No music, no text, no visible faces. Super realistic: vertical 9:16 shot on a modern smartphone with natural handheld micro-shake, authentic material textures, realistic indoor home lighting with subtle sensor noise, natural motion blur, slightly imperfect casual framing like a real customer video, true-to-life colors, no cinematic color grading, no letterbox.
+produk: Samsung 32" HD TV HE501 Smart TV UA32HE501HKXXD
+Display
+-Screen Size: 32"
+-Resolution: 1366 x 768
+-Refresh Rate: 50 Hz
+-DLG: N/A
+-Anti Reflection: N/A
+Video
+-Picture Engine: Hyper Real
+-HDR (High Dynamic Range): HDR
+-HDR 10+: Support
+-Auto HDR Remastering: N/A
+-Contrast: Mega Contrast
+-Viewing Angle: N/A
+-Micro Dimming: Micro Dimming Pro
+-Contrast Enhancer: Contrast Enhancer
+-Motion Technology: N/A
+-Smart Calibration: N/A
+-AI Picture: N/A
+-Picture Upscale: N/A
+-AI Motion Enhancer: N/A
+-Supersize Picture Enhancer: N/A
+-HDR Brightness Optimizer: N/A
+-Color Booster: N/A
+-Filmmaker Mode: N/A
+-EyeComfort Mode: N/A
+Audio
+-Dolby Atmos: N/A
+-Object Tracking Sound: OTS Lite
+-Dolby Decoder: MS12 2ch
+-Q-Symphony: Yes
+-Audio Pre-selection Descriptor: N/A
+-Sound Output (RMS): 20 W
+-Speaker Type: 2ch
+-Active Voice Amplifier: N/A
+-Adaptive Sound: Adaptive Sound
+-360 Audio: N/A
+-AI Sound Controller: N/A
+Smart Service
+-Operating System: Tizen Smart TV
+-Bixby: Yes (Voice Ready)
+-Far-Field Voice Interaction: N/A
+-Built-in Voice Assistant: N/A
+-Works with AI Speaker: N/A
+-Samsung TV Plus: N/A
+-Web Browser: Yes
+-SmartThings Hub / Matter Hub / IoT-Sensor Functionality / Quick Remote: N/A
+-Samsung Health: N/A
+-Universal Guide: N/A
+Smart Feature
+-Multi Device Experience: Mobile to TV, Sound Mirroring, Wireless TV On
+-Multi-View: N/A
+-Apple AirPlay: Yes
+-Daily+: N/A
+-Now brief: N/A
+-Storage Share: N/A
+-Live Translate: N/A
+-Vision AI Companion: N/A
+-Generative Wallpaper: N/A
+-Karaoke Mic: N/A
+-Google Cast: N/A
+Game Feature
+-Auto Game Mode (ALLM): N/A
+-Game Motion Plus: N/A
+-VRR: N/A
+-Dynamic Black EQ: N/A
+-Surround Sound: N/A
+-Super Ultra Wide Game View: N/A
+-Game Bar: N/A
+-MiniMap Zoom: N/A
+-Hue Sync: N/A
+-FreeSync: N/A
+-G-SYNC: N/A
+-HGiG: N/A
+-Gaming Hub: N/A
+-AI Auto Game Mode: N/A
+-AI Gaming Optimizer: N/A
+Tuner/Broadcasting
+-Digital Broadcasting: DVB-T2 (*VN: DVB-T2C)
+-Analog Tuner: Yes
+-2 Tuner: N/A
+-CI (Common Interface): N/A
+-Data Broadcasting: N/A
+-TV Key: N/A
+Connectivity
+-Wi-Fi: Yes (Wi-Fi 5)
+-Bluetooth: Yes (5.3)
+-HDMI: 2
+-HDMI Maximum Input Rate: N/A
+-HDMI Audio Return Channel: eARC
+-One Connect Box: N/A
+-Anynet+ (HDMI-CEC): Yes
+-USB: 1 x USB-A
+-POGO (SlimFit Cam Only): N/A
+-Ethernet (LAN): 1
+-Audio Out (Mini Jack): N/A
+-Digital Audio Out (Optical): N/A
+-RF In (Terrestrial / Cable input / Satellite input): 1 / 1(Common Use for Terrestrial) / 0
+-Ex-Link ( RS-232C ): N/A
+-CI Slot: N/A
+Design
+-Design: Slim Look
+-Bezel Type: 3 Bezel-less
+-Front Color: Black
+-Stand Type: Flat Feet
+-Stand Color: Black
+Additional Feature
+-Auto Rotation: N/A
+-Art Mode: N/A
+-Art Store: N/A
+-Motion Detection: N/A
+-Knox Vault: N/A
+-Embeded POP: No
+-EPG: Yes
+-Extended PVR: N/A
+-IP Control: Yes
+-OSD Language: Local Languages
+-V-Chip: N/A
+Accessibility
+-Voice Guide: Chinese(China), English(UK), Korean(Korea)
+-Audio Description: Yes
+-High Contrast: Yes
+-Zoom Menu and Text: Yes
+-SeeColors: Yes
+-Colors Inversion: N/A
+-Grayscale: Yes
+-Auto Picture Off: N/A
+-Magnification: N/A
+-Relumino: N/A
+-Audio Subtitles: N/A
+-Audio Phone Number: N/A
+-Closed Caption (Subtitle): Yes
+-Multi-output Audio: Yes
+-Sign Language Zoom: Yes
+-Caption Position: N/A
+-Separate Closed Caption: N/A
+-Slow Button Repeat: Yes
+-Accessibility Remote: Yes
+-Learn TV Remote: Yes
+-Learn Menu Screen: Yes
+-Accessibility Shortcuts Edit: Yes
+-Auto Menu Sort: Yes
+-Sensory-friendly Mode: N/A
+Power & Eco Solution
+-Power Supply: AC100-240 V~ 50/60 Hz
+-Power Consumption (Max): 60W W
+-Power Consumption (Stand-by): N/A
+-Power Consumption (Energy Saving Mode): N/A
+-Power Consumption (Typical): N/A
+-Yearly Power Consumption (EU standard): N/A
+-Eco Sensor: N/A
+-Auto Power Saving: N/A
+-Energy Efficiency Class: N/A
+-Auto Power Off: Yes
+Dimension
+-Package Size (WxHxD): 790.0 x 506.0 x 123.0 mm
+-Set Size with Stand (WxHxD): 719.4 x 450.0 x 160.3 mm
+-Set Size without Stand (WxHxD): 719.4 x 430.7 x 82.7 mm
+-Stand (Basic) (WxD): 160.3 x 14.7 mm
+-Stand (Minimum) (WxD): N/A
+-VESA Spec: 200.0 x 200.0 mm
+Weight
+-Package Weight: 5.0 kg
+-Set Weight with Stand: 3.6 kg
+-Set Weight without Stand: 3.5 kg
+Accessory
+-Slim Fit Wall-mount Support: N/A
+-Studio Stand Support: N/A
+-Full Motion Slim Wall Mount Support (Y22): N/A
+-SlimFit Cam Support: N/A
+-Zigbee / Thread Module: N/A
+-User Manual: Yes
+-ANT-Cable: N/A
+-Power Cable: Yes
+-HDMI Cable: N/A
+-Slim Gender Cable: N/A
+Software Support
+-Security Update Period (At least 5 years): N/A
 ```
 
-- **🎙️ Voice Over:**
-Gaya suara: wanita, santai, tempo sedikit cepat, ramah — seperti teman sendiri yang merekomendasikan. Rekam sendiri atau pakai TTS di CapCut (jangan minta Veo membuat suara). Teks siap baca:
-"Review jujur: 32 inci HD 1366x768, memang bukan 4K — tapi untuk kamar & nonton harian, pas banget. Harga 12.12? Keranjang. Memang bukan 4K — tapi buat kamar, pas banget."
-
-- **✏️ Display Text:**
-Hook (0–3 detik, teks besar tebal, tengah-atas, warna kontras): "REVIEW JUJUR: HD, BUKAN 4K"
-CTA (2 detik terakhir, panah ke bawah): "CEK HARGA 12.12 — KERANJANG KUNING ↓"
+- **✏️ Display Text (untuk CapCut):**
+Hook (0–2 detik, teks besar tebal, tengah-atas, warna kontras): "REVIEW JUJUR: HD, BUKAN 4K"
+CTA (3 detik terakhir, panah ke bawah): "CEK HARGA 12.12 — KERANJANG KUNING ↓"
 Catatan: tulis sebagai overlay di CapCut — jangan minta Veo menampilkan teks.
 
 - **🚫 Negative Prompt:**
@@ -1195,23 +4084,40 @@ Jendela tempered glass kelihatan cucian muter, tetap awet. Panel dual cluster ga
 ```
 
 ### Prompt 10 detik
-- **🧠 Konsep:** Demo bahan (tempered glass) — angle: "Kaca tempered + panel gampang dipencet". Gaya: footage smartphone realistis (bukan avatar), tangan saja tanpa wajah, setting rumah Indonesia natural. Tujuan: menampilkan bukti produk berfungsi lalu mengarahkan ke keranjang kuning. Elemen AI hanya untuk mempercepat produksi — bentuk produk harus cocok dengan foto asli (pakai foto produk sebagai first frame di Flow).
+- **🎯 Fokus:** Fokus Kaca Kuat Panel Mudah
 
-- **⏱️ Durasi:** 10 detik · Beat: 0–3s hook visual + teks display muncul → 3–8s demo utama → 8–10s CTA singkat.
-Cara di Google Flow: generate clip 8 detik lalu Extend ±2 detik (atau sambung clip 6+4 di Scenebuilder). Aturan: satu gerakan kamera, satu aksi utama, mulai dan berakhir dengan clean.
+- **🎬 Petunjuk Visual:**
+• Petunjuk Visual Hook (0–2 detik): Rekam tangan mengetuk kaca tempered glass mesin cuci; terdengar padat, tidak mudah pecah.
 
-- **🎬 Visual (paste ke Flow):**
+- **🎙️ Voice Over (per segmen):**
+• 0–2 detik (Hook): "Kaca mesin cuci gampang pecah?"
+• 2–7 detik (Body): "Tempered glass kelihatan cucian muter, panel dual cluster gampang dipencet!"
+• 7–10 detik (CTA): "Promo 12.12 tinggal hari ini — checkout di keranjang kuning sekarang!"
+
+- **🧑 Talent:**
+talent = mamih close up.png seoran konten kreator hijabers yang ceria, energik dan meyakinkan mengenakan outfit kantoran
+
+- **📦 Produk & Spesifikasi:**
 ```
-Vertical 9:16, realistic handheld smartphone footage. Close-up of clothes tumbling behind the tempered glass window of the washing machine, then a hand easily presses the dual-cluster control buttons. Camera: tight close-up on the glass, tilt up to the panel. Evening laundry corner, warm light, sturdy reliable mood. Water sloshing, drum rhythm, soft button click. No music, no text, no visible faces. Super realistic: vertical 9:16 shot on a modern smartphone with natural handheld micro-shake, authentic material textures, realistic indoor home lighting with subtle sensor noise, natural motion blur, slightly imperfect casual framing like a real customer video, true-to-life colors, no cinematic color grading, no letterbox.
+produk: Samsung Mesin Cuci WA80H 8kg
+Kapasitas & Fitur
+-Tipe: Top Load
+-Kapasitas: 8 kg
+-Kecepatan Putar: 700 rpm
+-Filter: Magic Filter
+-Perawatan Tabung: Eco Tub Clean
+-Cuci Cepat: Quick Wash
+-Cycle: 6 mode (Blanket, Jeans, Delicates, ...)
+-Kaca: Tempered Glass
+-Panel: Dual Cluster
+Dimensi
+-Ukuran (WxHxD): 540 x 850 x 560 mm
+-Berat: 31 kg
 ```
 
-- **🎙️ Voice Over:**
-Gaya suara: wanita, santai, tempo sedikit cepat, ramah — seperti teman sendiri yang merekomendasikan. Rekam sendiri atau pakai TTS di CapCut (jangan minta Veo membuat suara). Teks siap baca:
-"Jendela tempered glass kelihatan cucian muter, tetap awet. Panel dual cluster gampang dipencet. Samsung WA80H — kuning."
-
-- **✏️ Display Text:**
-Hook (0–3 detik, teks besar tebal, tengah-atas, warna kontras): "KACA KUAT, PANEL MUDAH"
-CTA (2 detik terakhir, panah ke bawah): "PROMO 12.12 — KLIK KERANJANG ↓"
+- **✏️ Display Text (untuk CapCut):**
+Hook (0–2 detik, teks besar tebal, tengah-atas, warna kontras): "KACA KUAT, PANEL MUDAH"
+CTA (3 detik terakhir, panah ke bawah): "PROMO 12.12 — KLIK KERANJANG ↓"
 Catatan: tulis sebagai overlay di CapCut — jangan minta Veo menampilkan teks.
 
 - **🚫 Negative Prompt:**
@@ -1221,23 +4127,41 @@ cartoon, anime, 3D CGI render, plastic mannequin look, oversaturated colors, art
 
 
 ### Prompt 15 detik
-- **🧠 Konsep:** Demo bahan (tempered glass) — angle: "Kaca tempered + panel gampang dipencet". Gaya: footage smartphone realistis (bukan avatar), tangan saja tanpa wajah, setting rumah Indonesia natural. Tujuan: menampilkan bukti produk berfungsi lalu mengarahkan ke keranjang kuning. Elemen AI hanya untuk mempercepat produksi — bentuk produk harus cocok dengan foto asli (pakai foto produk sebagai first frame di Flow).
+- **🎯 Fokus:** Fokus Kaca Kuat Panel Mudah
 
-- **⏱️ Durasi:** 15 detik · Beat: 0–3s hook visual + teks display → 3–9s demo utama → 9–13s detail/bukti tambahan → 13–15s CTA.
-Cara di Google Flow: generate clip 8 detik lalu Extend dua kali (atau sambung clip 8+6 di Scenebuilder). Kalau generate terpisah, potong dan sambung setelah beat kedua — jeda antar clip dibuat natural.
+- **🎬 Petunjuk Visual:**
+• Petunjuk Visual Hook (0–2 detik): Rekam tangan mengetuk kaca tempered glass mesin cuci; terdengar padat, tidak mudah pecah.
+• Petunjuk Visual Body (2–12 detik): Rekam tangan menekan tombol di panel dual cluster; responsif dan mudah dipencet.
 
-- **🎬 Visual (paste ke Flow):**
+- **🎙️ Voice Over (per segmen):**
+• 0–2 detik (Hook): "Kaca mesin cuci gampang pecah?"
+• 2–12 detik (Body): "Tempered glass awet dan kelihatan cucian muter, panel dual cluster gampang dipencet. Praktis tiap hari!"
+• 12–15 detik (CTA): "Promo 12.12 tinggal hari ini — checkout di keranjang kuning sekarang!"
+
+- **🧑 Talent:**
+talent = mamih close up.png seoran konten kreator hijabers yang ceria, energik dan meyakinkan mengenakan outfit kantoran
+
+- **📦 Produk & Spesifikasi:**
 ```
-Vertical 9:16, realistic handheld smartphone footage. Close-up of clothes tumbling behind the tempered glass window of the washing machine, then a hand easily presses the dual-cluster control buttons and knocks twice on the solid glass to show its sturdiness. Camera: tight close-up on the glass, tilt up to the panel, hold for the knock. Evening laundry corner, warm light, sturdy reliable mood. Water sloshing, drum rhythm, soft button click, two solid knocks. No music, no text, no visible faces. Super realistic: vertical 9:16 shot on a modern smartphone with natural handheld micro-shake, authentic material textures, realistic indoor home lighting with subtle sensor noise, natural motion blur, slightly imperfect casual framing like a real customer video, true-to-life colors, no cinematic color grading, no letterbox.
+produk: Samsung Mesin Cuci WA80H 8kg
+Kapasitas & Fitur
+-Tipe: Top Load
+-Kapasitas: 8 kg
+-Kecepatan Putar: 700 rpm
+-Filter: Magic Filter
+-Perawatan Tabung: Eco Tub Clean
+-Cuci Cepat: Quick Wash
+-Cycle: 6 mode (Blanket, Jeans, Delicates, ...)
+-Kaca: Tempered Glass
+-Panel: Dual Cluster
+Dimensi
+-Ukuran (WxHxD): 540 x 850 x 560 mm
+-Berat: 31 kg
 ```
 
-- **🎙️ Voice Over:**
-Gaya suara: wanita, santai, tempo sedikit cepat, ramah — seperti teman sendiri yang merekomendasikan. Rekam sendiri atau pakai TTS di CapCut (jangan minta Veo membuat suara). Teks siap baca:
-"Jendela tempered glass kelihatan cucian muter, tetap awet. Panel dual cluster gampang dipencet. Samsung WA80H — kuning. Kaca tempered glass — lihat cucian muter sambil tetap awet."
-
-- **✏️ Display Text:**
-Hook (0–3 detik, teks besar tebal, tengah-atas, warna kontras): "KACA KUAT, PANEL MUDAH"
-CTA (2 detik terakhir, panah ke bawah): "PROMO 12.12 — KLIK KERANJANG ↓"
+- **✏️ Display Text (untuk CapCut):**
+Hook (0–2 detik, teks besar tebal, tengah-atas, warna kontras): "KACA KUAT, PANEL MUDAH"
+CTA (3 detik terakhir, panah ke bawah): "PROMO 12.12 — KLIK KERANJANG ↓"
 Catatan: tulis sebagai overlay di CapCut — jangan minta Veo menampilkan teks.
 
 - **🚫 Negative Prompt:**
@@ -1257,23 +4181,34 @@ Badan 'melayang' bukan 'tenggelam' — busa empuk tapi tetap padat. Kasur busa t
 ```
 
 ### Prompt 10 detik
-- **🧠 Konsep:** Press test bukti (elastis) — angle: "Empuk tapi gak tenggelam". Gaya: footage smartphone realistis (bukan avatar), tangan saja tanpa wajah, setting rumah Indonesia natural. Tujuan: menampilkan bukti produk berfungsi lalu mengarahkan ke keranjang kuning. Elemen AI hanya untuk mempercepat produksi — bentuk produk harus cocok dengan foto asli (pakai foto produk sebagai first frame di Flow).
+- **🎯 Fokus:** Fokus Melayang Bukan Tenggelam
 
-- **⏱️ Durasi:** 10 detik · Beat: 0–3s hook visual + teks display muncul → 3–8s demo utama → 8–10s CTA singkat.
-Cara di Google Flow: generate clip 8 detik lalu Extend ±2 detik (atau sambung clip 6+4 di Scenebuilder). Aturan: satu gerakan kamera, satu aksi utama, mulai dan berakhir dengan clean.
+- **🎬 Petunjuk Visual:**
+• Petunjuk Visual Hook (0–2 detik): Rekam tangan menekan kasur kuat lalu melepas; busa langsung mengembang kembali.
 
-- **🎬 Visual (paste ke Flow):**
+- **🎙️ Voice Over (per segmen):**
+• 0–2 detik (Hook): "Kasur empuk malah bikin badan tenggelam?"
+• 2–7 detik (Body): "Badan 'melayang' bukan 'tenggelam' — busa empuk tapi tetap padat!"
+• 7–10 detik (CTA): "Harga spesial 12.12 — tambah ke keranjang kuning sekarang!"
+
+- **🧑 Talent:**
+talent = mamih close up.png seoran konten kreator hijabers yang ceria, energik dan meyakinkan mengenakan outfit kantoran
+
+- **📦 Produk & Spesifikasi:**
 ```
-Vertical 9:16, realistic handheld smartphone footage. A hand drops a heavy book onto the foam mattress; it lands with a soft bounce and the foam quickly recovers its shape. Camera: side close-up at mattress level, slight slow-motion feel. Soft morning light, playful experimental mood. Muffled soft thud, foam recovery squeak. No music, no text, no visible faces. Super realistic: vertical 9:16 shot on a modern smartphone with natural handheld micro-shake, authentic material textures, realistic indoor home lighting with subtle sensor noise, natural motion blur, slightly imperfect casual framing like a real customer video, true-to-life colors, no cinematic color grading, no letterbox.
+produk: Kasur Busa 180x140x10cm
+Spesifikasi
+-Ukuran: 180 x 140 x 10 cm
+-Tebal Busa: 10 cm
+-Kapasitas: muat 3 orang
+-Rangka: Tanpa rangka (langsung pakai)
+-Material: Busa padat, tanpa pegas
+-Pemakaian: Langsung pakai, tanpa perakitan
 ```
 
-- **🎙️ Voice Over:**
-Gaya suara: wanita, santai, tempo sedikit cepat, ramah — seperti teman sendiri yang merekomendasikan. Rekam sendiri atau pakai TTS di CapCut (jangan minta Veo membuat suara). Teks siap baca:
-"Badan 'melayang' bukan 'tenggelam' — busa empuk tapi tetap padat. Kasur busa tebal 10 cm. Promo 12.12, keranjang kuning."
-
-- **✏️ Display Text:**
-Hook (0–3 detik, teks besar tebal, tengah-atas, warna kontras): "MELAYANG, BUKAN TENGGELAM"
-CTA (2 detik terakhir, panah ke bawah): "TAMBAH KE KERANJANG — CEK SEKARANG ↓"
+- **✏️ Display Text (untuk CapCut):**
+Hook (0–2 detik, teks besar tebal, tengah-atas, warna kontras): "MELAYANG, BUKAN TENGGELAM"
+CTA (3 detik terakhir, panah ke bawah): "TAMBAH KE KERANJANG — CEK SEKARANG ↓"
 Catatan: tulis sebagai overlay di CapCut — jangan minta Veo menampilkan teks.
 
 - **🚫 Negative Prompt:**
@@ -1283,23 +4218,35 @@ cartoon, anime, 3D CGI render, plastic mannequin look, oversaturated colors, art
 
 
 ### Prompt 15 detik
-- **🧠 Konsep:** Press test bukti (elastis) — angle: "Empuk tapi gak tenggelam". Gaya: footage smartphone realistis (bukan avatar), tangan saja tanpa wajah, setting rumah Indonesia natural. Tujuan: menampilkan bukti produk berfungsi lalu mengarahkan ke keranjang kuning. Elemen AI hanya untuk mempercepat produksi — bentuk produk harus cocok dengan foto asli (pakai foto produk sebagai first frame di Flow).
+- **🎯 Fokus:** Fokus Melayang Bukan Tenggelam
 
-- **⏱️ Durasi:** 15 detik · Beat: 0–3s hook visual + teks display → 3–9s demo utama → 9–13s detail/bukti tambahan → 13–15s CTA.
-Cara di Google Flow: generate clip 8 detik lalu Extend dua kali (atau sambung clip 8+6 di Scenebuilder). Kalau generate terpisah, potong dan sambung setelah beat kedua — jeda antar clip dibuat natural.
+- **🎬 Petunjuk Visual:**
+• Petunjuk Visual Hook (0–2 detik): Rekam tangan menekan kasur kuat lalu melepas; busa langsung mengembang kembali.
+• Petunjuk Visual Body (2–12 detik): Rekam seseorang berbaring; badan menopang rata, tidak tenggelam ke dasar.
 
-- **🎬 Visual (paste ke Flow):**
+- **🎙️ Voice Over (per segmen):**
+• 0–2 detik (Hook): "Kasur empuk malah bikin badan tenggelam?"
+• 2–12 detik (Body): "Badan 'melayang' bukan 'tenggelam' — busa empuk tapi tetap padat. Tebal 10 senti, menopang badan seharian!"
+• 12–15 detik (CTA): "Harga spesial 12.12 — tambah ke keranjang kuning sekarang!"
+
+- **🧑 Talent:**
+talent = mamih close up.png seoran konten kreator hijabers yang ceria, energik dan meyakinkan mengenakan outfit kantoran
+
+- **📦 Produk & Spesifikasi:**
 ```
-Vertical 9:16, realistic handheld smartphone footage. A hand drops a heavy book onto the foam mattress; it lands with a soft bounce and the foam quickly recovers its shape, then a hand presses flat and slides across the surface showing firm support. Camera: side close-up at mattress level, slight slow-motion feel, follow the sliding hand. Soft morning light, playful experimental mood. Muffled thud, foam squeak, palm sliding on fabric. No music, no text, no visible faces. Super realistic: vertical 9:16 shot on a modern smartphone with natural handheld micro-shake, authentic material textures, realistic indoor home lighting with subtle sensor noise, natural motion blur, slightly imperfect casual framing like a real customer video, true-to-life colors, no cinematic color grading, no letterbox.
+produk: Kasur Busa 180x140x10cm
+Spesifikasi
+-Ukuran: 180 x 140 x 10 cm
+-Tebal Busa: 10 cm
+-Kapasitas: muat 3 orang
+-Rangka: Tanpa rangka (langsung pakai)
+-Material: Busa padat, tanpa pegas
+-Pemakaian: Langsung pakai, tanpa perakitan
 ```
 
-- **🎙️ Voice Over:**
-Gaya suara: wanita, santai, tempo sedikit cepat, ramah — seperti teman sendiri yang merekomendasikan. Rekam sendiri atau pakai TTS di CapCut (jangan minta Veo membuat suara). Teks siap baca:
-"Badan 'melayang' bukan 'tenggelam' — busa empuk tapi tetap padat. Kasur busa tebal 10 cm. Promo 12.12, keranjang kuning. Ditekan, langsung balik — gak cepat kempes."
-
-- **✏️ Display Text:**
-Hook (0–3 detik, teks besar tebal, tengah-atas, warna kontras): "MELAYANG, BUKAN TENGGELAM"
-CTA (2 detik terakhir, panah ke bawah): "TAMBAH KE KERANJANG — CEK SEKARANG ↓"
+- **✏️ Display Text (untuk CapCut):**
+Hook (0–2 detik, teks besar tebal, tengah-atas, warna kontras): "MELAYANG, BUKAN TENGGELAM"
+CTA (3 detik terakhir, panah ke bawah): "TAMBAH KE KERANJANG — CEK SEKARANG ↓"
 Catatan: tulis sebagai overlay di CapCut — jangan minta Veo menampilkan teks.
 
 - **🚫 Negative Prompt:**
@@ -1319,23 +4266,204 @@ Speaker 20W + Dolby MS12 — dialog film jelas tanpa pengeras suara tambahan. La
 ```
 
 ### Prompt 10 detik
-- **🧠 Konsep:** Demo audio — angle: "Speaker 20W + Dolby — dialog jelas". Gaya: footage smartphone realistis (bukan avatar), tangan saja tanpa wajah, setting rumah Indonesia natural. Tujuan: menampilkan bukti produk berfungsi lalu mengarahkan ke keranjang kuning. Elemen AI hanya untuk mempercepat produksi — bentuk produk harus cocok dengan foto asli (pakai foto produk sebagai first frame di Flow).
+- **🎯 Fokus:** Fokus Suara Nendang Tanpa Speaker Tambahan
 
-- **⏱️ Durasi:** 10 detik · Beat: 0–3s hook visual + teks display muncul → 3–8s demo utama → 8–10s CTA singkat.
-Cara di Google Flow: generate clip 8 detik lalu Extend ±2 detik (atau sambung clip 6+4 di Scenebuilder). Aturan: satu gerakan kamera, satu aksi utama, mulai dan berakhir dengan clean.
+- **🎬 Petunjuk Visual:**
+• Petunjuk Visual Hook (0–2 detik): Rekam tangan menaikkan volume TV; dialog film terdengar jelas dari speaker bawaan.
 
-- **🎬 Visual (paste ke Flow):**
+- **🎙️ Voice Over (per segmen):**
+• 0–2 detik (Hook): "Dialog film susah kedengeran?"
+• 2–7 detik (Body): "Speaker 20 watt + Dolby MS12 — dialog jelas, suara nendang tanpa speaker tambahan!"
+• 7–10 detik (CTA): "Stok terbatas, langsung checkout di keranjang kuning bawah!"
+
+- **🧑 Talent:**
+talent = mamih close up.png seoran konten kreator hijabers yang ceria, energik dan meyakinkan mengenakan outfit kantoran
+
+- **📦 Produk & Spesifikasi:**
 ```
-Vertical 9:16, realistic handheld smartphone footage. Close-up of the bottom speaker grille of the 32-inch TV while a movie dialogue plays clearly; a hand turns the remote volume up and the sound visibly fills the room. Camera: slow slide along the speaker grille, slight push to the screen. Movie night dim lighting, immersive mood. Clear dialogue from TV speakers, volume click. No music, no readable text, no visible faces. Super realistic: vertical 9:16 shot on a modern smartphone with natural handheld micro-shake, authentic material textures, realistic indoor home lighting with subtle sensor noise, natural motion blur, slightly imperfect casual framing like a real customer video, true-to-life colors, no cinematic color grading, no letterbox.
+produk: Samsung 32" HD TV HE501 Smart TV UA32HE501HKXXD
+Display
+-Screen Size: 32"
+-Resolution: 1366 x 768
+-Refresh Rate: 50 Hz
+-DLG: N/A
+-Anti Reflection: N/A
+Video
+-Picture Engine: Hyper Real
+-HDR (High Dynamic Range): HDR
+-HDR 10+: Support
+-Auto HDR Remastering: N/A
+-Contrast: Mega Contrast
+-Viewing Angle: N/A
+-Micro Dimming: Micro Dimming Pro
+-Contrast Enhancer: Contrast Enhancer
+-Motion Technology: N/A
+-Smart Calibration: N/A
+-AI Picture: N/A
+-Picture Upscale: N/A
+-AI Motion Enhancer: N/A
+-Supersize Picture Enhancer: N/A
+-HDR Brightness Optimizer: N/A
+-Color Booster: N/A
+-Filmmaker Mode: N/A
+-EyeComfort Mode: N/A
+Audio
+-Dolby Atmos: N/A
+-Object Tracking Sound: OTS Lite
+-Dolby Decoder: MS12 2ch
+-Q-Symphony: Yes
+-Audio Pre-selection Descriptor: N/A
+-Sound Output (RMS): 20 W
+-Speaker Type: 2ch
+-Active Voice Amplifier: N/A
+-Adaptive Sound: Adaptive Sound
+-360 Audio: N/A
+-AI Sound Controller: N/A
+Smart Service
+-Operating System: Tizen Smart TV
+-Bixby: Yes (Voice Ready)
+-Far-Field Voice Interaction: N/A
+-Built-in Voice Assistant: N/A
+-Works with AI Speaker: N/A
+-Samsung TV Plus: N/A
+-Web Browser: Yes
+-SmartThings Hub / Matter Hub / IoT-Sensor Functionality / Quick Remote: N/A
+-Samsung Health: N/A
+-Universal Guide: N/A
+Smart Feature
+-Multi Device Experience: Mobile to TV, Sound Mirroring, Wireless TV On
+-Multi-View: N/A
+-Apple AirPlay: Yes
+-Daily+: N/A
+-Now brief: N/A
+-Storage Share: N/A
+-Live Translate: N/A
+-Vision AI Companion: N/A
+-Generative Wallpaper: N/A
+-Karaoke Mic: N/A
+-Google Cast: N/A
+Game Feature
+-Auto Game Mode (ALLM): N/A
+-Game Motion Plus: N/A
+-VRR: N/A
+-Dynamic Black EQ: N/A
+-Surround Sound: N/A
+-Super Ultra Wide Game View: N/A
+-Game Bar: N/A
+-MiniMap Zoom: N/A
+-Hue Sync: N/A
+-FreeSync: N/A
+-G-SYNC: N/A
+-HGiG: N/A
+-Gaming Hub: N/A
+-AI Auto Game Mode: N/A
+-AI Gaming Optimizer: N/A
+Tuner/Broadcasting
+-Digital Broadcasting: DVB-T2 (*VN: DVB-T2C)
+-Analog Tuner: Yes
+-2 Tuner: N/A
+-CI (Common Interface): N/A
+-Data Broadcasting: N/A
+-TV Key: N/A
+Connectivity
+-Wi-Fi: Yes (Wi-Fi 5)
+-Bluetooth: Yes (5.3)
+-HDMI: 2
+-HDMI Maximum Input Rate: N/A
+-HDMI Audio Return Channel: eARC
+-One Connect Box: N/A
+-Anynet+ (HDMI-CEC): Yes
+-USB: 1 x USB-A
+-POGO (SlimFit Cam Only): N/A
+-Ethernet (LAN): 1
+-Audio Out (Mini Jack): N/A
+-Digital Audio Out (Optical): N/A
+-RF In (Terrestrial / Cable input / Satellite input): 1 / 1(Common Use for Terrestrial) / 0
+-Ex-Link ( RS-232C ): N/A
+-CI Slot: N/A
+Design
+-Design: Slim Look
+-Bezel Type: 3 Bezel-less
+-Front Color: Black
+-Stand Type: Flat Feet
+-Stand Color: Black
+Additional Feature
+-Auto Rotation: N/A
+-Art Mode: N/A
+-Art Store: N/A
+-Motion Detection: N/A
+-Knox Vault: N/A
+-Embeded POP: No
+-EPG: Yes
+-Extended PVR: N/A
+-IP Control: Yes
+-OSD Language: Local Languages
+-V-Chip: N/A
+Accessibility
+-Voice Guide: Chinese(China), English(UK), Korean(Korea)
+-Audio Description: Yes
+-High Contrast: Yes
+-Zoom Menu and Text: Yes
+-SeeColors: Yes
+-Colors Inversion: N/A
+-Grayscale: Yes
+-Auto Picture Off: N/A
+-Magnification: N/A
+-Relumino: N/A
+-Audio Subtitles: N/A
+-Audio Phone Number: N/A
+-Closed Caption (Subtitle): Yes
+-Multi-output Audio: Yes
+-Sign Language Zoom: Yes
+-Caption Position: N/A
+-Separate Closed Caption: N/A
+-Slow Button Repeat: Yes
+-Accessibility Remote: Yes
+-Learn TV Remote: Yes
+-Learn Menu Screen: Yes
+-Accessibility Shortcuts Edit: Yes
+-Auto Menu Sort: Yes
+-Sensory-friendly Mode: N/A
+Power & Eco Solution
+-Power Supply: AC100-240 V~ 50/60 Hz
+-Power Consumption (Max): 60W W
+-Power Consumption (Stand-by): N/A
+-Power Consumption (Energy Saving Mode): N/A
+-Power Consumption (Typical): N/A
+-Yearly Power Consumption (EU standard): N/A
+-Eco Sensor: N/A
+-Auto Power Saving: N/A
+-Energy Efficiency Class: N/A
+-Auto Power Off: Yes
+Dimension
+-Package Size (WxHxD): 790.0 x 506.0 x 123.0 mm
+-Set Size with Stand (WxHxD): 719.4 x 450.0 x 160.3 mm
+-Set Size without Stand (WxHxD): 719.4 x 430.7 x 82.7 mm
+-Stand (Basic) (WxD): 160.3 x 14.7 mm
+-Stand (Minimum) (WxD): N/A
+-VESA Spec: 200.0 x 200.0 mm
+Weight
+-Package Weight: 5.0 kg
+-Set Weight with Stand: 3.6 kg
+-Set Weight without Stand: 3.5 kg
+Accessory
+-Slim Fit Wall-mount Support: N/A
+-Studio Stand Support: N/A
+-Full Motion Slim Wall Mount Support (Y22): N/A
+-SlimFit Cam Support: N/A
+-Zigbee / Thread Module: N/A
+-User Manual: Yes
+-ANT-Cable: N/A
+-Power Cable: Yes
+-HDMI Cable: N/A
+-Slim Gender Cable: N/A
+Software Support
+-Security Update Period (At least 5 years): N/A
 ```
 
-- **🎙️ Voice Over:**
-Gaya suara: wanita, santai, tempo sedikit cepat, ramah — seperti teman sendiri yang merekomendasikan. Rekam sendiri atau pakai TTS di CapCut (jangan minta Veo membuat suara). Teks siap baca:
-"Speaker 20W + Dolby MS12 — dialog film jelas tanpa pengeras suara tambahan. Layar pas, suara nendang. Cek 12.12!"
-
-- **✏️ Display Text:**
-Hook (0–3 detik, teks besar tebal, tengah-atas, warna kontras): "SUARA NENDANG, LAYAR PAS"
-CTA (2 detik terakhir, panah ke bawah): "CEK HARGA 12.12 — KERANJANG KUNING ↓"
+- **✏️ Display Text (untuk CapCut):**
+Hook (0–2 detik, teks besar tebal, tengah-atas, warna kontras): "SUARA NENDANG, LAYAR PAS"
+CTA (3 detik terakhir, panah ke bawah): "CEK HARGA 12.12 — KERANJANG KUNING ↓"
 Catatan: tulis sebagai overlay di CapCut — jangan minta Veo menampilkan teks.
 
 - **🚫 Negative Prompt:**
@@ -1345,23 +4473,205 @@ cartoon, anime, 3D CGI render, plastic mannequin look, oversaturated colors, art
 
 
 ### Prompt 15 detik
-- **🧠 Konsep:** Demo audio — angle: "Speaker 20W + Dolby — dialog jelas". Gaya: footage smartphone realistis (bukan avatar), tangan saja tanpa wajah, setting rumah Indonesia natural. Tujuan: menampilkan bukti produk berfungsi lalu mengarahkan ke keranjang kuning. Elemen AI hanya untuk mempercepat produksi — bentuk produk harus cocok dengan foto asli (pakai foto produk sebagai first frame di Flow).
+- **🎯 Fokus:** Fokus Suara Nendang Tanpa Speaker Tambahan
 
-- **⏱️ Durasi:** 15 detik · Beat: 0–3s hook visual + teks display → 3–9s demo utama → 9–13s detail/bukti tambahan → 13–15s CTA.
-Cara di Google Flow: generate clip 8 detik lalu Extend dua kali (atau sambung clip 8+6 di Scenebuilder). Kalau generate terpisah, potong dan sambung setelah beat kedua — jeda antar clip dibuat natural.
+- **🎬 Petunjuk Visual:**
+• Petunjuk Visual Hook (0–2 detik): Rekam tangan menaikkan volume TV; dialog film terdengar jelas dari speaker bawaan.
+• Petunjuk Visual Body (2–12 detik): Kamera close-up ke grille speaker TV saat suara keras; tidak ada distorsi.
 
-- **🎬 Visual (paste ke Flow):**
+- **🎙️ Voice Over (per segmen):**
+• 0–2 detik (Hook): "Dialog film susah kedengeran?"
+• 2–12 detik (Body): "Speaker 20 watt + Dolby MS12 — dialog film jelas tanpa pengeras suara tambahan. Suara nendang, layar pas!"
+• 12–15 detik (CTA): "Stok terbatas, langsung checkout di keranjang kuning bawah!"
+
+- **🧑 Talent:**
+talent = mamih close up.png seoran konten kreator hijabers yang ceria, energik dan meyakinkan mengenakan outfit kantoran
+
+- **📦 Produk & Spesifikasi:**
 ```
-Vertical 9:16, realistic handheld smartphone footage. Close-up of the bottom speaker grille of the 32-inch TV while a movie dialogue plays clearly; a hand turns the remote volume up, then the camera pulls back to show the whole living room bathed in the movie's glow with sound clearly audible. Camera: slow slide along the grille, push to the screen, smooth pull-back to wide shot. Movie night dim lighting, immersive mood. Clear dialogue, volume click, room-filling audio. No music, no readable text, no visible faces. Super realistic: vertical 9:16 shot on a modern smartphone with natural handheld micro-shake, authentic material textures, realistic indoor home lighting with subtle sensor noise, natural motion blur, slightly imperfect casual framing like a real customer video, true-to-life colors, no cinematic color grading, no letterbox.
+produk: Samsung 32" HD TV HE501 Smart TV UA32HE501HKXXD
+Display
+-Screen Size: 32"
+-Resolution: 1366 x 768
+-Refresh Rate: 50 Hz
+-DLG: N/A
+-Anti Reflection: N/A
+Video
+-Picture Engine: Hyper Real
+-HDR (High Dynamic Range): HDR
+-HDR 10+: Support
+-Auto HDR Remastering: N/A
+-Contrast: Mega Contrast
+-Viewing Angle: N/A
+-Micro Dimming: Micro Dimming Pro
+-Contrast Enhancer: Contrast Enhancer
+-Motion Technology: N/A
+-Smart Calibration: N/A
+-AI Picture: N/A
+-Picture Upscale: N/A
+-AI Motion Enhancer: N/A
+-Supersize Picture Enhancer: N/A
+-HDR Brightness Optimizer: N/A
+-Color Booster: N/A
+-Filmmaker Mode: N/A
+-EyeComfort Mode: N/A
+Audio
+-Dolby Atmos: N/A
+-Object Tracking Sound: OTS Lite
+-Dolby Decoder: MS12 2ch
+-Q-Symphony: Yes
+-Audio Pre-selection Descriptor: N/A
+-Sound Output (RMS): 20 W
+-Speaker Type: 2ch
+-Active Voice Amplifier: N/A
+-Adaptive Sound: Adaptive Sound
+-360 Audio: N/A
+-AI Sound Controller: N/A
+Smart Service
+-Operating System: Tizen Smart TV
+-Bixby: Yes (Voice Ready)
+-Far-Field Voice Interaction: N/A
+-Built-in Voice Assistant: N/A
+-Works with AI Speaker: N/A
+-Samsung TV Plus: N/A
+-Web Browser: Yes
+-SmartThings Hub / Matter Hub / IoT-Sensor Functionality / Quick Remote: N/A
+-Samsung Health: N/A
+-Universal Guide: N/A
+Smart Feature
+-Multi Device Experience: Mobile to TV, Sound Mirroring, Wireless TV On
+-Multi-View: N/A
+-Apple AirPlay: Yes
+-Daily+: N/A
+-Now brief: N/A
+-Storage Share: N/A
+-Live Translate: N/A
+-Vision AI Companion: N/A
+-Generative Wallpaper: N/A
+-Karaoke Mic: N/A
+-Google Cast: N/A
+Game Feature
+-Auto Game Mode (ALLM): N/A
+-Game Motion Plus: N/A
+-VRR: N/A
+-Dynamic Black EQ: N/A
+-Surround Sound: N/A
+-Super Ultra Wide Game View: N/A
+-Game Bar: N/A
+-MiniMap Zoom: N/A
+-Hue Sync: N/A
+-FreeSync: N/A
+-G-SYNC: N/A
+-HGiG: N/A
+-Gaming Hub: N/A
+-AI Auto Game Mode: N/A
+-AI Gaming Optimizer: N/A
+Tuner/Broadcasting
+-Digital Broadcasting: DVB-T2 (*VN: DVB-T2C)
+-Analog Tuner: Yes
+-2 Tuner: N/A
+-CI (Common Interface): N/A
+-Data Broadcasting: N/A
+-TV Key: N/A
+Connectivity
+-Wi-Fi: Yes (Wi-Fi 5)
+-Bluetooth: Yes (5.3)
+-HDMI: 2
+-HDMI Maximum Input Rate: N/A
+-HDMI Audio Return Channel: eARC
+-One Connect Box: N/A
+-Anynet+ (HDMI-CEC): Yes
+-USB: 1 x USB-A
+-POGO (SlimFit Cam Only): N/A
+-Ethernet (LAN): 1
+-Audio Out (Mini Jack): N/A
+-Digital Audio Out (Optical): N/A
+-RF In (Terrestrial / Cable input / Satellite input): 1 / 1(Common Use for Terrestrial) / 0
+-Ex-Link ( RS-232C ): N/A
+-CI Slot: N/A
+Design
+-Design: Slim Look
+-Bezel Type: 3 Bezel-less
+-Front Color: Black
+-Stand Type: Flat Feet
+-Stand Color: Black
+Additional Feature
+-Auto Rotation: N/A
+-Art Mode: N/A
+-Art Store: N/A
+-Motion Detection: N/A
+-Knox Vault: N/A
+-Embeded POP: No
+-EPG: Yes
+-Extended PVR: N/A
+-IP Control: Yes
+-OSD Language: Local Languages
+-V-Chip: N/A
+Accessibility
+-Voice Guide: Chinese(China), English(UK), Korean(Korea)
+-Audio Description: Yes
+-High Contrast: Yes
+-Zoom Menu and Text: Yes
+-SeeColors: Yes
+-Colors Inversion: N/A
+-Grayscale: Yes
+-Auto Picture Off: N/A
+-Magnification: N/A
+-Relumino: N/A
+-Audio Subtitles: N/A
+-Audio Phone Number: N/A
+-Closed Caption (Subtitle): Yes
+-Multi-output Audio: Yes
+-Sign Language Zoom: Yes
+-Caption Position: N/A
+-Separate Closed Caption: N/A
+-Slow Button Repeat: Yes
+-Accessibility Remote: Yes
+-Learn TV Remote: Yes
+-Learn Menu Screen: Yes
+-Accessibility Shortcuts Edit: Yes
+-Auto Menu Sort: Yes
+-Sensory-friendly Mode: N/A
+Power & Eco Solution
+-Power Supply: AC100-240 V~ 50/60 Hz
+-Power Consumption (Max): 60W W
+-Power Consumption (Stand-by): N/A
+-Power Consumption (Energy Saving Mode): N/A
+-Power Consumption (Typical): N/A
+-Yearly Power Consumption (EU standard): N/A
+-Eco Sensor: N/A
+-Auto Power Saving: N/A
+-Energy Efficiency Class: N/A
+-Auto Power Off: Yes
+Dimension
+-Package Size (WxHxD): 790.0 x 506.0 x 123.0 mm
+-Set Size with Stand (WxHxD): 719.4 x 450.0 x 160.3 mm
+-Set Size without Stand (WxHxD): 719.4 x 430.7 x 82.7 mm
+-Stand (Basic) (WxD): 160.3 x 14.7 mm
+-Stand (Minimum) (WxD): N/A
+-VESA Spec: 200.0 x 200.0 mm
+Weight
+-Package Weight: 5.0 kg
+-Set Weight with Stand: 3.6 kg
+-Set Weight without Stand: 3.5 kg
+Accessory
+-Slim Fit Wall-mount Support: N/A
+-Studio Stand Support: N/A
+-Full Motion Slim Wall Mount Support (Y22): N/A
+-SlimFit Cam Support: N/A
+-Zigbee / Thread Module: N/A
+-User Manual: Yes
+-ANT-Cable: N/A
+-Power Cable: Yes
+-HDMI Cable: N/A
+-Slim Gender Cable: N/A
+Software Support
+-Security Update Period (At least 5 years): N/A
 ```
 
-- **🎙️ Voice Over:**
-Gaya suara: wanita, santai, tempo sedikit cepat, ramah — seperti teman sendiri yang merekomendasikan. Rekam sendiri atau pakai TTS di CapCut (jangan minta Veo membuat suara). Teks siap baca:
-"Speaker 20W + Dolby MS12 — dialog film jelas tanpa pengeras suara tambahan. Layar pas, suara nendang. Cek 12.12! Speaker 20 watt plus Dolby — dialog film gak kelewat."
-
-- **✏️ Display Text:**
-Hook (0–3 detik, teks besar tebal, tengah-atas, warna kontras): "SUARA NENDANG, LAYAR PAS"
-CTA (2 detik terakhir, panah ke bawah): "CEK HARGA 12.12 — KERANJANG KUNING ↓"
+- **✏️ Display Text (untuk CapCut):**
+Hook (0–2 detik, teks besar tebal, tengah-atas, warna kontras): "SUARA NENDANG, LAYAR PAS"
+CTA (3 detik terakhir, panah ke bawah): "CEK HARGA 12.12 — KERANJANG KUNING ↓"
 Catatan: tulis sebagai overlay di CapCut — jangan minta Veo menampilkan teks.
 
 - **🚫 Negative Prompt:**
@@ -1381,23 +4691,40 @@ Cucian keluarga seminggu beres satu kali jalan — 8kg muat penuh. Samsung top l
 ```
 
 ### Prompt 10 detik
-- **🧠 Konsep:** Demo kapasitas keluarga — angle: "Cucian keluarga seminggu sekali jalan". Gaya: footage smartphone realistis (bukan avatar), tangan saja tanpa wajah, setting rumah Indonesia natural. Tujuan: menampilkan bukti produk berfungsi lalu mengarahkan ke keranjang kuning. Elemen AI hanya untuk mempercepat produksi — bentuk produk harus cocok dengan foto asli (pakai foto produk sebagai first frame di Flow).
+- **🎯 Fokus:** Fokus Cucian Keluarga Sekali Jalan
 
-- **⏱️ Durasi:** 10 detik · Beat: 0–3s hook visual + teks display muncul → 3–8s demo utama → 8–10s CTA singkat.
-Cara di Google Flow: generate clip 8 detik lalu Extend ±2 detik (atau sambung clip 6+4 di Scenebuilder). Aturan: satu gerakan kamera, satu aksi utama, mulai dan berakhir dengan clean.
+- **🎬 Petunjuk Visual:**
+• Petunjuk Visual Hook (0–2 detik): Rekam tangan memasukkan cucian kotor sebanyak penuh ke mesin cuci 8 kilo.
 
-- **🎬 Visual (paste ke Flow):**
+- **🎙️ Voice Over (per segmen):**
+• 0–2 detik (Hook): "Cucian keluarga seminggu masih bolak-balik?"
+• 2–7 detik (Body): "8 kilo muat penuh — cucian keluarga seminggu beres satu kali jalan!"
+• 7–10 detik (CTA): "Promo 12.12 tinggal hari ini — checkout di keranjang kuning sekarang!"
+
+- **🧑 Talent:**
+talent = mamih close up.png seoran konten kreator hijabers yang ceria, energik dan meyakinkan mengenakan outfit kantoran
+
+- **📦 Produk & Spesifikasi:**
 ```
-Vertical 9:16, realistic handheld smartphone footage. Hands carry a full laundry basket to the washing machine and load it all in one go — a whole family's week of clothes disappearing into the 8kg drum. Camera: wide shot following the basket, settle on the full drum. Weekend morning bright light, efficient family mood. Basket rustle, fabric drops, lid close. No music, no text, no visible faces. Super realistic: vertical 9:16 shot on a modern smartphone with natural handheld micro-shake, authentic material textures, realistic indoor home lighting with subtle sensor noise, natural motion blur, slightly imperfect casual framing like a real customer video, true-to-life colors, no cinematic color grading, no letterbox.
+produk: Samsung Mesin Cuci WA80H 8kg
+Kapasitas & Fitur
+-Tipe: Top Load
+-Kapasitas: 8 kg
+-Kecepatan Putar: 700 rpm
+-Filter: Magic Filter
+-Perawatan Tabung: Eco Tub Clean
+-Cuci Cepat: Quick Wash
+-Cycle: 6 mode (Blanket, Jeans, Delicates, ...)
+-Kaca: Tempered Glass
+-Panel: Dual Cluster
+Dimensi
+-Ukuran (WxHxD): 540 x 850 x 560 mm
+-Berat: 31 kg
 ```
 
-- **🎙️ Voice Over:**
-Gaya suara: wanita, santai, tempo sedikit cepat, ramah — seperti teman sendiri yang merekomendasikan. Rekam sendiri atau pakai TTS di CapCut (jangan minta Veo membuat suara). Teks siap baca:
-"Cucian keluarga seminggu beres satu kali jalan — 8kg muat penuh. Samsung top load, cek promo 12.12 di kuning."
-
-- **✏️ Display Text:**
-Hook (0–3 detik, teks besar tebal, tengah-atas, warna kontras): "SEKALI JALAN, SELESAI"
-CTA (2 detik terakhir, panah ke bawah): "PROMO 12.12 — KLIK KERANJANG ↓"
+- **✏️ Display Text (untuk CapCut):**
+Hook (0–2 detik, teks besar tebal, tengah-atas, warna kontras): "SEKALI JALAN, SELESAI"
+CTA (3 detik terakhir, panah ke bawah): "PROMO 12.12 — KLIK KERANJANG ↓"
 Catatan: tulis sebagai overlay di CapCut — jangan minta Veo menampilkan teks.
 
 - **🚫 Negative Prompt:**
@@ -1407,23 +4734,41 @@ cartoon, anime, 3D CGI render, plastic mannequin look, oversaturated colors, art
 
 
 ### Prompt 15 detik
-- **🧠 Konsep:** Demo kapasitas keluarga — angle: "Cucian keluarga seminggu sekali jalan". Gaya: footage smartphone realistis (bukan avatar), tangan saja tanpa wajah, setting rumah Indonesia natural. Tujuan: menampilkan bukti produk berfungsi lalu mengarahkan ke keranjang kuning. Elemen AI hanya untuk mempercepat produksi — bentuk produk harus cocok dengan foto asli (pakai foto produk sebagai first frame di Flow).
+- **🎯 Fokus:** Fokus Cucian Keluarga Sekali Jalan
 
-- **⏱️ Durasi:** 15 detik · Beat: 0–3s hook visual + teks display → 3–9s demo utama → 9–13s detail/bukti tambahan → 13–15s CTA.
-Cara di Google Flow: generate clip 8 detik lalu Extend dua kali (atau sambung clip 8+6 di Scenebuilder). Kalau generate terpisah, potong dan sambung setelah beat kedua — jeda antar clip dibuat natural.
+- **🎬 Petunjuk Visual:**
+• Petunjuk Visual Hook (0–2 detik): Rekam tangan memasukkan cucian kotor sebanyak penuh ke mesin cuci 8 kilo.
+• Petunjuk Visual Body (2–12 detik): Rekam tabung berputar penuh; cucian keluarga teraduk rata tanpa macet.
 
-- **🎬 Visual (paste ke Flow):**
+- **🎙️ Voice Over (per segmen):**
+• 0–2 detik (Hook): "Cucian keluarga seminggu masih bolak-balik?"
+• 2–12 detik (Body): "8 kilo muat penuh — cucian keluarga seminggu beres satu kali jalan. Top load, sekali tekan langsung jalan!"
+• 12–15 detik (CTA): "Promo 12.12 tinggal hari ini — checkout di keranjang kuning sekarang!"
+
+- **🧑 Talent:**
+talent = mamih close up.png seoran konten kreator hijabers yang ceria, energik dan meyakinkan mengenakan outfit kantoran
+
+- **📦 Produk & Spesifikasi:**
 ```
-Vertical 9:16, realistic handheld smartphone footage. Hands carry a full laundry basket to the washing machine and load it all in one go into the 8kg drum; the lid closes and the camera drifts to an empty corner where the basket now sits upside down, job done. Camera: wide shot following the basket, settle on the full drum, gentle drift to the empty corner. Weekend morning bright light, efficient family mood. Basket rustle, fabric drops, lid close, machine starting hum. No music, no text, no visible faces. Super realistic: vertical 9:16 shot on a modern smartphone with natural handheld micro-shake, authentic material textures, realistic indoor home lighting with subtle sensor noise, natural motion blur, slightly imperfect casual framing like a real customer video, true-to-life colors, no cinematic color grading, no letterbox.
+produk: Samsung Mesin Cuci WA80H 8kg
+Kapasitas & Fitur
+-Tipe: Top Load
+-Kapasitas: 8 kg
+-Kecepatan Putar: 700 rpm
+-Filter: Magic Filter
+-Perawatan Tabung: Eco Tub Clean
+-Cuci Cepat: Quick Wash
+-Cycle: 6 mode (Blanket, Jeans, Delicates, ...)
+-Kaca: Tempered Glass
+-Panel: Dual Cluster
+Dimensi
+-Ukuran (WxHxD): 540 x 850 x 560 mm
+-Berat: 31 kg
 ```
 
-- **🎙️ Voice Over:**
-Gaya suara: wanita, santai, tempo sedikit cepat, ramah — seperti teman sendiri yang merekomendasikan. Rekam sendiri atau pakai TTS di CapCut (jangan minta Veo membuat suara). Teks siap baca:
-"Cucian keluarga seminggu beres satu kali jalan — 8kg muat penuh. Samsung top load, cek promo 12.12 di kuning. Sekali jalan, selesai — gak perlu bolak-balik."
-
-- **✏️ Display Text:**
-Hook (0–3 detik, teks besar tebal, tengah-atas, warna kontras): "SEKALI JALAN, SELESAI"
-CTA (2 detik terakhir, panah ke bawah): "PROMO 12.12 — KLIK KERANJANG ↓"
+- **✏️ Display Text (untuk CapCut):**
+Hook (0–2 detik, teks besar tebal, tengah-atas, warna kontras): "SEKALI JALAN, SELESAI"
+CTA (3 detik terakhir, panah ke bawah): "PROMO 12.12 — KLIK KERANJANG ↓"
 Catatan: tulis sebagai overlay di CapCut — jangan minta Veo menampilkan teks.
 
 - **🚫 Negative Prompt:**
@@ -1443,23 +4788,34 @@ Kamar anak butuh kasur aman — tanpa sudut besi, empuk di mana-mana. Ukuran 180
 ```
 
 ### Prompt 10 detik
-- **🧠 Konsep:** Demo aman anak — angle: "Kamar anak — aman, gak ada sudut besi". Gaya: footage smartphone realistis (bukan avatar), tangan saja tanpa wajah, setting rumah Indonesia natural. Tujuan: menampilkan bukti produk berfungsi lalu mengarahkan ke keranjang kuning. Elemen AI hanya untuk mempercepat produksi — bentuk produk harus cocok dengan foto asli (pakai foto produk sebagai first frame di Flow).
+- **🎯 Fokus:** Fokus Aman Untuk Kamar Anak
 
-- **⏱️ Durasi:** 10 detik · Beat: 0–3s hook visual + teks display muncul → 3–8s demo utama → 8–10s CTA singkat.
-Cara di Google Flow: generate clip 8 detik lalu Extend ±2 detik (atau sambung clip 6+4 di Scenebuilder). Aturan: satu gerakan kamera, satu aksi utama, mulai dan berakhir dengan clean.
+- **🎬 Petunjuk Visual:**
+• Petunjuk Visual Hook (0–2 detik): Rekam tangan meraba tepi kasur busa; empuk, tanpa sudut besi tajam.
 
-- **🎬 Visual (paste ke Flow):**
+- **🎙️ Voice Over (per segmen):**
+• 0–2 detik (Hook): "Kasur rangka berbahaya buat kamar anak?"
+• 2–7 detik (Body): "Tanpa sudut besi, empuk di mana-mana — aman buat kamar anak!"
+• 7–10 detik (CTA): "Harga spesial 12.12 — tambah ke keranjang kuning sekarang!"
+
+- **🧑 Talent:**
+talent = mamih close up.png seoran konten kreator hijabers yang ceria, energik dan meyakinkan mengenakan outfit kantoran
+
+- **📦 Produk & Spesifikasi:**
 ```
-Vertical 9:16, realistic handheld smartphone footage. A child's small hands (only hands visible) press into the soft foam mattress in a colorful kids' room; the rounded soft edges have no hard corners anywhere. Camera: low close-up on the pressing hands, gentle pan along the soft edge. Soft pastel kids' room, safe gentle mood. Quiet play ambience, foam squish. No music, no text, no visible faces. Super realistic: vertical 9:16 shot on a modern smartphone with natural handheld micro-shake, authentic material textures, realistic indoor home lighting with subtle sensor noise, natural motion blur, slightly imperfect casual framing like a real customer video, true-to-life colors, no cinematic color grading, no letterbox.
+produk: Kasur Busa 180x140x10cm
+Spesifikasi
+-Ukuran: 180 x 140 x 10 cm
+-Tebal Busa: 10 cm
+-Kapasitas: muat 3 orang
+-Rangka: Tanpa rangka (langsung pakai)
+-Material: Busa padat, tanpa pegas
+-Pemakaian: Langsung pakai, tanpa perakitan
 ```
 
-- **🎙️ Voice Over:**
-Gaya suara: wanita, santai, tempo sedikit cepat, ramah — seperti teman sendiri yang merekomendasikan. Rekam sendiri atau pakai TTS di CapCut (jangan minta Veo membuat suara). Teks siap baca:
-"Kamar anak butuh kasur aman — tanpa sudut besi, empuk di mana-mana. Ukuran 180x140 cm. Cek keranjang kuning."
-
-- **✏️ Display Text:**
-Hook (0–3 detik, teks besar tebal, tengah-atas, warna kontras): "AMAN UNTUK KAMAR ANAK"
-CTA (2 detik terakhir, panah ke bawah): "TAMBAH KE KERANJANG — CEK SEKARANG ↓"
+- **✏️ Display Text (untuk CapCut):**
+Hook (0–2 detik, teks besar tebal, tengah-atas, warna kontras): "AMAN UNTUK KAMAR ANAK"
+CTA (3 detik terakhir, panah ke bawah): "TAMBAH KE KERANJANG — CEK SEKARANG ↓"
 Catatan: tulis sebagai overlay di CapCut — jangan minta Veo menampilkan teks.
 
 - **🚫 Negative Prompt:**
@@ -1469,23 +4825,35 @@ cartoon, anime, 3D CGI render, plastic mannequin look, oversaturated colors, art
 
 
 ### Prompt 15 detik
-- **🧠 Konsep:** Demo aman anak — angle: "Kamar anak — aman, gak ada sudut besi". Gaya: footage smartphone realistis (bukan avatar), tangan saja tanpa wajah, setting rumah Indonesia natural. Tujuan: menampilkan bukti produk berfungsi lalu mengarahkan ke keranjang kuning. Elemen AI hanya untuk mempercepat produksi — bentuk produk harus cocok dengan foto asli (pakai foto produk sebagai first frame di Flow).
+- **🎯 Fokus:** Fokus Aman Untuk Kamar Anak
 
-- **⏱️ Durasi:** 15 detik · Beat: 0–3s hook visual + teks display → 3–9s demo utama → 9–13s detail/bukti tambahan → 13–15s CTA.
-Cara di Google Flow: generate clip 8 detik lalu Extend dua kali (atau sambung clip 8+6 di Scenebuilder). Kalau generate terpisah, potong dan sambung setelah beat kedua — jeda antar clip dibuat natural.
+- **🎬 Petunjuk Visual:**
+• Petunjuk Visual Hook (0–2 detik): Rekam tangan meraba tepi kasur busa; empuk, tanpa sudut besi tajam.
+• Petunjuk Visual Body (2–12 detik): Rekam tangan menekuk sudut kasur; seluruh permukaan busa lunak dan aman.
 
-- **🎬 Visual (paste ke Flow):**
+- **🎙️ Voice Over (per segmen):**
+• 0–2 detik (Hook): "Kasur rangka berbahaya buat kamar anak?"
+• 2–12 detik (Body): "Tanpa sudut besi, empuk di mana-mana — aman buat kamar anak. Ukuran 180x140, tebal 10 senti!"
+• 12–15 detik (CTA): "Harga spesial 12.12 — tambah ke keranjang kuning sekarang!"
+
+- **🧑 Talent:**
+talent = mamih close up.png seoran konten kreator hijabers yang ceria, energik dan meyakinkan mengenakan outfit kantoran
+
+- **📦 Produk & Spesifikasi:**
 ```
-Vertical 9:16, realistic handheld smartphone footage. A child's small hands press into the soft foam mattress in a colorful kids' room; the camera pans along the rounded soft edge showing no hard corners, then a stuffed animal is placed on the mattress as a final cozy touch. Camera: low close-up on the hands, gentle pan along the edge, settle on the stuffed animal. Soft pastel kids' room, safe gentle mood. Quiet play ambience, foam squish, plush toy pat. No music, no text, no visible faces. Super realistic: vertical 9:16 shot on a modern smartphone with natural handheld micro-shake, authentic material textures, realistic indoor home lighting with subtle sensor noise, natural motion blur, slightly imperfect casual framing like a real customer video, true-to-life colors, no cinematic color grading, no letterbox.
+produk: Kasur Busa 180x140x10cm
+Spesifikasi
+-Ukuran: 180 x 140 x 10 cm
+-Tebal Busa: 10 cm
+-Kapasitas: muat 3 orang
+-Rangka: Tanpa rangka (langsung pakai)
+-Material: Busa padat, tanpa pegas
+-Pemakaian: Langsung pakai, tanpa perakitan
 ```
 
-- **🎙️ Voice Over:**
-Gaya suara: wanita, santai, tempo sedikit cepat, ramah — seperti teman sendiri yang merekomendasikan. Rekam sendiri atau pakai TTS di CapCut (jangan minta Veo membuat suara). Teks siap baca:
-"Kamar anak butuh kasur aman — tanpa sudut besi, empuk di mana-mana. Ukuran 180x140 cm. Cek keranjang kuning. Tanpa sudut besi — empuk di mana-mana."
-
-- **✏️ Display Text:**
-Hook (0–3 detik, teks besar tebal, tengah-atas, warna kontras): "AMAN UNTUK KAMAR ANAK"
-CTA (2 detik terakhir, panah ke bawah): "TAMBAH KE KERANJANG — CEK SEKARANG ↓"
+- **✏️ Display Text (untuk CapCut):**
+Hook (0–2 detik, teks besar tebal, tengah-atas, warna kontras): "AMAN UNTUK KAMAR ANAK"
+CTA (3 detik terakhir, panah ke bawah): "TAMBAH KE KERANJANG — CEK SEKARANG ↓"
 Catatan: tulis sebagai overlay di CapCut — jangan minta Veo menampilkan teks.
 
 - **🚫 Negative Prompt:**
@@ -1505,23 +4873,204 @@ Bezel-less — dari depan, layar doang yang kelihatan. TV 32 Samsung cocok di me
 ```
 
 ### Prompt 10 detik
-- **🧠 Konsep:** Showcase desain — angle: "Desain bezel-less — dari depan cuma layar". Gaya: footage smartphone realistis (bukan avatar), tangan saja tanpa wajah, setting rumah Indonesia natural. Tujuan: menampilkan bukti produk berfungsi lalu mengarahkan ke keranjang kuning. Elemen AI hanya untuk mempercepat produksi — bentuk produk harus cocok dengan foto asli (pakai foto produk sebagai first frame di Flow).
+- **🎯 Fokus:** Fokus Dari Depan Cuma Layar
 
-- **⏱️ Durasi:** 10 detik · Beat: 0–3s hook visual + teks display muncul → 3–8s demo utama → 8–10s CTA singkat.
-Cara di Google Flow: generate clip 8 detik lalu Extend ±2 detik (atau sambung clip 6+4 di Scenebuilder). Aturan: satu gerakan kamera, satu aksi utama, mulai dan berakhir dengan clean.
+- **🎬 Petunjuk Visual:**
+• Petunjuk Visual Hook (0–2 detik): Rekam tangan menggeser TV tipis bezel-less di atas meja; dari depan hanya layar yang terlihat.
 
-- **🎬 Visual (paste ke Flow):**
+- **🎙️ Voice Over (per segmen):**
+• 0–2 detik (Hook): "TV tebal makan tempat di meja?"
+• 2–7 detik (Body): "Bezel-less — dari depan, cuma layar yang kelihatan. Cocok di meja maupun dinding!"
+• 7–10 detik (CTA): "Stok terbatas, langsung checkout di keranjang kuning bawah!"
+
+- **🧑 Talent:**
+talent = mamih close up.png seoran konten kreator hijabers yang ceria, energik dan meyakinkan mengenakan outfit kantoran
+
+- **📦 Produk & Spesifikasi:**
 ```
-Vertical 9:16, realistic handheld smartphone footage. Extreme close-up sliding along the nearly invisible bezel edge of the 32-inch TV, revealing the screen goes almost edge to edge. Camera: macro-style lateral slide along the frame edge. Gallery-like soft lighting, premium minimal mood. Near-silent room tone, faint fingertip trace sound. No music, no text, no visible faces. Super realistic: vertical 9:16 shot on a modern smartphone with natural handheld micro-shake, authentic material textures, realistic indoor home lighting with subtle sensor noise, natural motion blur, slightly imperfect casual framing like a real customer video, true-to-life colors, no cinematic color grading, no letterbox.
+produk: Samsung 32" HD TV HE501 Smart TV UA32HE501HKXXD
+Display
+-Screen Size: 32"
+-Resolution: 1366 x 768
+-Refresh Rate: 50 Hz
+-DLG: N/A
+-Anti Reflection: N/A
+Video
+-Picture Engine: Hyper Real
+-HDR (High Dynamic Range): HDR
+-HDR 10+: Support
+-Auto HDR Remastering: N/A
+-Contrast: Mega Contrast
+-Viewing Angle: N/A
+-Micro Dimming: Micro Dimming Pro
+-Contrast Enhancer: Contrast Enhancer
+-Motion Technology: N/A
+-Smart Calibration: N/A
+-AI Picture: N/A
+-Picture Upscale: N/A
+-AI Motion Enhancer: N/A
+-Supersize Picture Enhancer: N/A
+-HDR Brightness Optimizer: N/A
+-Color Booster: N/A
+-Filmmaker Mode: N/A
+-EyeComfort Mode: N/A
+Audio
+-Dolby Atmos: N/A
+-Object Tracking Sound: OTS Lite
+-Dolby Decoder: MS12 2ch
+-Q-Symphony: Yes
+-Audio Pre-selection Descriptor: N/A
+-Sound Output (RMS): 20 W
+-Speaker Type: 2ch
+-Active Voice Amplifier: N/A
+-Adaptive Sound: Adaptive Sound
+-360 Audio: N/A
+-AI Sound Controller: N/A
+Smart Service
+-Operating System: Tizen Smart TV
+-Bixby: Yes (Voice Ready)
+-Far-Field Voice Interaction: N/A
+-Built-in Voice Assistant: N/A
+-Works with AI Speaker: N/A
+-Samsung TV Plus: N/A
+-Web Browser: Yes
+-SmartThings Hub / Matter Hub / IoT-Sensor Functionality / Quick Remote: N/A
+-Samsung Health: N/A
+-Universal Guide: N/A
+Smart Feature
+-Multi Device Experience: Mobile to TV, Sound Mirroring, Wireless TV On
+-Multi-View: N/A
+-Apple AirPlay: Yes
+-Daily+: N/A
+-Now brief: N/A
+-Storage Share: N/A
+-Live Translate: N/A
+-Vision AI Companion: N/A
+-Generative Wallpaper: N/A
+-Karaoke Mic: N/A
+-Google Cast: N/A
+Game Feature
+-Auto Game Mode (ALLM): N/A
+-Game Motion Plus: N/A
+-VRR: N/A
+-Dynamic Black EQ: N/A
+-Surround Sound: N/A
+-Super Ultra Wide Game View: N/A
+-Game Bar: N/A
+-MiniMap Zoom: N/A
+-Hue Sync: N/A
+-FreeSync: N/A
+-G-SYNC: N/A
+-HGiG: N/A
+-Gaming Hub: N/A
+-AI Auto Game Mode: N/A
+-AI Gaming Optimizer: N/A
+Tuner/Broadcasting
+-Digital Broadcasting: DVB-T2 (*VN: DVB-T2C)
+-Analog Tuner: Yes
+-2 Tuner: N/A
+-CI (Common Interface): N/A
+-Data Broadcasting: N/A
+-TV Key: N/A
+Connectivity
+-Wi-Fi: Yes (Wi-Fi 5)
+-Bluetooth: Yes (5.3)
+-HDMI: 2
+-HDMI Maximum Input Rate: N/A
+-HDMI Audio Return Channel: eARC
+-One Connect Box: N/A
+-Anynet+ (HDMI-CEC): Yes
+-USB: 1 x USB-A
+-POGO (SlimFit Cam Only): N/A
+-Ethernet (LAN): 1
+-Audio Out (Mini Jack): N/A
+-Digital Audio Out (Optical): N/A
+-RF In (Terrestrial / Cable input / Satellite input): 1 / 1(Common Use for Terrestrial) / 0
+-Ex-Link ( RS-232C ): N/A
+-CI Slot: N/A
+Design
+-Design: Slim Look
+-Bezel Type: 3 Bezel-less
+-Front Color: Black
+-Stand Type: Flat Feet
+-Stand Color: Black
+Additional Feature
+-Auto Rotation: N/A
+-Art Mode: N/A
+-Art Store: N/A
+-Motion Detection: N/A
+-Knox Vault: N/A
+-Embeded POP: No
+-EPG: Yes
+-Extended PVR: N/A
+-IP Control: Yes
+-OSD Language: Local Languages
+-V-Chip: N/A
+Accessibility
+-Voice Guide: Chinese(China), English(UK), Korean(Korea)
+-Audio Description: Yes
+-High Contrast: Yes
+-Zoom Menu and Text: Yes
+-SeeColors: Yes
+-Colors Inversion: N/A
+-Grayscale: Yes
+-Auto Picture Off: N/A
+-Magnification: N/A
+-Relumino: N/A
+-Audio Subtitles: N/A
+-Audio Phone Number: N/A
+-Closed Caption (Subtitle): Yes
+-Multi-output Audio: Yes
+-Sign Language Zoom: Yes
+-Caption Position: N/A
+-Separate Closed Caption: N/A
+-Slow Button Repeat: Yes
+-Accessibility Remote: Yes
+-Learn TV Remote: Yes
+-Learn Menu Screen: Yes
+-Accessibility Shortcuts Edit: Yes
+-Auto Menu Sort: Yes
+-Sensory-friendly Mode: N/A
+Power & Eco Solution
+-Power Supply: AC100-240 V~ 50/60 Hz
+-Power Consumption (Max): 60W W
+-Power Consumption (Stand-by): N/A
+-Power Consumption (Energy Saving Mode): N/A
+-Power Consumption (Typical): N/A
+-Yearly Power Consumption (EU standard): N/A
+-Eco Sensor: N/A
+-Auto Power Saving: N/A
+-Energy Efficiency Class: N/A
+-Auto Power Off: Yes
+Dimension
+-Package Size (WxHxD): 790.0 x 506.0 x 123.0 mm
+-Set Size with Stand (WxHxD): 719.4 x 450.0 x 160.3 mm
+-Set Size without Stand (WxHxD): 719.4 x 430.7 x 82.7 mm
+-Stand (Basic) (WxD): 160.3 x 14.7 mm
+-Stand (Minimum) (WxD): N/A
+-VESA Spec: 200.0 x 200.0 mm
+Weight
+-Package Weight: 5.0 kg
+-Set Weight with Stand: 3.6 kg
+-Set Weight without Stand: 3.5 kg
+Accessory
+-Slim Fit Wall-mount Support: N/A
+-Studio Stand Support: N/A
+-Full Motion Slim Wall Mount Support (Y22): N/A
+-SlimFit Cam Support: N/A
+-Zigbee / Thread Module: N/A
+-User Manual: Yes
+-ANT-Cable: N/A
+-Power Cable: Yes
+-HDMI Cable: N/A
+-Slim Gender Cable: N/A
+Software Support
+-Security Update Period (At least 5 years): N/A
 ```
 
-- **🎙️ Voice Over:**
-Gaya suara: wanita, santai, tempo sedikit cepat, ramah — seperti teman sendiri yang merekomendasikan. Rekam sendiri atau pakai TTS di CapCut (jangan minta Veo membuat suara). Teks siap baca:
-"Bezel-less — dari depan, layar doang yang kelihatan. TV 32 Samsung cocok di meja maupun dinding. Promo 12.12, kuning."
-
-- **✏️ Display Text:**
-Hook (0–3 detik, teks besar tebal, tengah-atas, warna kontras): "DARI DEPAN, CUMA LAYAR"
-CTA (2 detik terakhir, panah ke bawah): "CEK HARGA 12.12 — KERANJANG KUNING ↓"
+- **✏️ Display Text (untuk CapCut):**
+Hook (0–2 detik, teks besar tebal, tengah-atas, warna kontras): "DARI DEPAN, CUMA LAYAR"
+CTA (3 detik terakhir, panah ke bawah): "CEK HARGA 12.12 — KERANJANG KUNING ↓"
 Catatan: tulis sebagai overlay di CapCut — jangan minta Veo menampilkan teks.
 
 - **🚫 Negative Prompt:**
@@ -1531,23 +5080,205 @@ cartoon, anime, 3D CGI render, plastic mannequin look, oversaturated colors, art
 
 
 ### Prompt 15 detik
-- **🧠 Konsep:** Showcase desain — angle: "Desain bezel-less — dari depan cuma layar". Gaya: footage smartphone realistis (bukan avatar), tangan saja tanpa wajah, setting rumah Indonesia natural. Tujuan: menampilkan bukti produk berfungsi lalu mengarahkan ke keranjang kuning. Elemen AI hanya untuk mempercepat produksi — bentuk produk harus cocok dengan foto asli (pakai foto produk sebagai first frame di Flow).
+- **🎯 Fokus:** Fokus Dari Depan Cuma Layar
 
-- **⏱️ Durasi:** 15 detik · Beat: 0–3s hook visual + teks display → 3–9s demo utama → 9–13s detail/bukti tambahan → 13–15s CTA.
-Cara di Google Flow: generate clip 8 detik lalu Extend dua kali (atau sambung clip 8+6 di Scenebuilder). Kalau generate terpisah, potong dan sambung setelah beat kedua — jeda antar clip dibuat natural.
+- **🎬 Petunjuk Visual:**
+• Petunjuk Visual Hook (0–2 detik): Rekam tangan menggeser TV tipis bezel-less di atas meja; dari depan hanya layar yang terlihat.
+• Petunjuk Visual Body (2–12 detik): Kamera berpindah dari samping ke depan; bodi tipis dan bezel minimal terlihat jelas.
 
-- **🎬 Visual (paste ke Flow):**
+- **🎙️ Voice Over (per segmen):**
+• 0–2 detik (Hook): "TV tebal makan tempat di meja?"
+• 2–12 detik (Body): "Bezel-less — dari depan, cuma layar yang kelihatan. Cocok di meja maupun dinding, tipis dan elegan!"
+• 12–15 detik (CTA): "Stok terbatas, langsung checkout di keranjang kuning bawah!"
+
+- **🧑 Talent:**
+talent = mamih close up.png seoran konten kreator hijabers yang ceria, energik dan meyakinkan mengenakan outfit kantoran
+
+- **📦 Produk & Spesifikasi:**
 ```
-Vertical 9:16, realistic handheld smartphone footage. Extreme close-up slides along the nearly invisible bezel edge of the 32-inch TV showing the screen goes almost edge to edge, then pulls back to a symmetric front view of the TV looking like a pure floating screen on the wall. Camera: macro lateral slide, smooth pull-back to centered front view. Gallery-like soft lighting, premium minimal mood. Near-silent room tone, faint fingertip trace. No music, no text, no visible faces. Super realistic: vertical 9:16 shot on a modern smartphone with natural handheld micro-shake, authentic material textures, realistic indoor home lighting with subtle sensor noise, natural motion blur, slightly imperfect casual framing like a real customer video, true-to-life colors, no cinematic color grading, no letterbox.
+produk: Samsung 32" HD TV HE501 Smart TV UA32HE501HKXXD
+Display
+-Screen Size: 32"
+-Resolution: 1366 x 768
+-Refresh Rate: 50 Hz
+-DLG: N/A
+-Anti Reflection: N/A
+Video
+-Picture Engine: Hyper Real
+-HDR (High Dynamic Range): HDR
+-HDR 10+: Support
+-Auto HDR Remastering: N/A
+-Contrast: Mega Contrast
+-Viewing Angle: N/A
+-Micro Dimming: Micro Dimming Pro
+-Contrast Enhancer: Contrast Enhancer
+-Motion Technology: N/A
+-Smart Calibration: N/A
+-AI Picture: N/A
+-Picture Upscale: N/A
+-AI Motion Enhancer: N/A
+-Supersize Picture Enhancer: N/A
+-HDR Brightness Optimizer: N/A
+-Color Booster: N/A
+-Filmmaker Mode: N/A
+-EyeComfort Mode: N/A
+Audio
+-Dolby Atmos: N/A
+-Object Tracking Sound: OTS Lite
+-Dolby Decoder: MS12 2ch
+-Q-Symphony: Yes
+-Audio Pre-selection Descriptor: N/A
+-Sound Output (RMS): 20 W
+-Speaker Type: 2ch
+-Active Voice Amplifier: N/A
+-Adaptive Sound: Adaptive Sound
+-360 Audio: N/A
+-AI Sound Controller: N/A
+Smart Service
+-Operating System: Tizen Smart TV
+-Bixby: Yes (Voice Ready)
+-Far-Field Voice Interaction: N/A
+-Built-in Voice Assistant: N/A
+-Works with AI Speaker: N/A
+-Samsung TV Plus: N/A
+-Web Browser: Yes
+-SmartThings Hub / Matter Hub / IoT-Sensor Functionality / Quick Remote: N/A
+-Samsung Health: N/A
+-Universal Guide: N/A
+Smart Feature
+-Multi Device Experience: Mobile to TV, Sound Mirroring, Wireless TV On
+-Multi-View: N/A
+-Apple AirPlay: Yes
+-Daily+: N/A
+-Now brief: N/A
+-Storage Share: N/A
+-Live Translate: N/A
+-Vision AI Companion: N/A
+-Generative Wallpaper: N/A
+-Karaoke Mic: N/A
+-Google Cast: N/A
+Game Feature
+-Auto Game Mode (ALLM): N/A
+-Game Motion Plus: N/A
+-VRR: N/A
+-Dynamic Black EQ: N/A
+-Surround Sound: N/A
+-Super Ultra Wide Game View: N/A
+-Game Bar: N/A
+-MiniMap Zoom: N/A
+-Hue Sync: N/A
+-FreeSync: N/A
+-G-SYNC: N/A
+-HGiG: N/A
+-Gaming Hub: N/A
+-AI Auto Game Mode: N/A
+-AI Gaming Optimizer: N/A
+Tuner/Broadcasting
+-Digital Broadcasting: DVB-T2 (*VN: DVB-T2C)
+-Analog Tuner: Yes
+-2 Tuner: N/A
+-CI (Common Interface): N/A
+-Data Broadcasting: N/A
+-TV Key: N/A
+Connectivity
+-Wi-Fi: Yes (Wi-Fi 5)
+-Bluetooth: Yes (5.3)
+-HDMI: 2
+-HDMI Maximum Input Rate: N/A
+-HDMI Audio Return Channel: eARC
+-One Connect Box: N/A
+-Anynet+ (HDMI-CEC): Yes
+-USB: 1 x USB-A
+-POGO (SlimFit Cam Only): N/A
+-Ethernet (LAN): 1
+-Audio Out (Mini Jack): N/A
+-Digital Audio Out (Optical): N/A
+-RF In (Terrestrial / Cable input / Satellite input): 1 / 1(Common Use for Terrestrial) / 0
+-Ex-Link ( RS-232C ): N/A
+-CI Slot: N/A
+Design
+-Design: Slim Look
+-Bezel Type: 3 Bezel-less
+-Front Color: Black
+-Stand Type: Flat Feet
+-Stand Color: Black
+Additional Feature
+-Auto Rotation: N/A
+-Art Mode: N/A
+-Art Store: N/A
+-Motion Detection: N/A
+-Knox Vault: N/A
+-Embeded POP: No
+-EPG: Yes
+-Extended PVR: N/A
+-IP Control: Yes
+-OSD Language: Local Languages
+-V-Chip: N/A
+Accessibility
+-Voice Guide: Chinese(China), English(UK), Korean(Korea)
+-Audio Description: Yes
+-High Contrast: Yes
+-Zoom Menu and Text: Yes
+-SeeColors: Yes
+-Colors Inversion: N/A
+-Grayscale: Yes
+-Auto Picture Off: N/A
+-Magnification: N/A
+-Relumino: N/A
+-Audio Subtitles: N/A
+-Audio Phone Number: N/A
+-Closed Caption (Subtitle): Yes
+-Multi-output Audio: Yes
+-Sign Language Zoom: Yes
+-Caption Position: N/A
+-Separate Closed Caption: N/A
+-Slow Button Repeat: Yes
+-Accessibility Remote: Yes
+-Learn TV Remote: Yes
+-Learn Menu Screen: Yes
+-Accessibility Shortcuts Edit: Yes
+-Auto Menu Sort: Yes
+-Sensory-friendly Mode: N/A
+Power & Eco Solution
+-Power Supply: AC100-240 V~ 50/60 Hz
+-Power Consumption (Max): 60W W
+-Power Consumption (Stand-by): N/A
+-Power Consumption (Energy Saving Mode): N/A
+-Power Consumption (Typical): N/A
+-Yearly Power Consumption (EU standard): N/A
+-Eco Sensor: N/A
+-Auto Power Saving: N/A
+-Energy Efficiency Class: N/A
+-Auto Power Off: Yes
+Dimension
+-Package Size (WxHxD): 790.0 x 506.0 x 123.0 mm
+-Set Size with Stand (WxHxD): 719.4 x 450.0 x 160.3 mm
+-Set Size without Stand (WxHxD): 719.4 x 430.7 x 82.7 mm
+-Stand (Basic) (WxD): 160.3 x 14.7 mm
+-Stand (Minimum) (WxD): N/A
+-VESA Spec: 200.0 x 200.0 mm
+Weight
+-Package Weight: 5.0 kg
+-Set Weight with Stand: 3.6 kg
+-Set Weight without Stand: 3.5 kg
+Accessory
+-Slim Fit Wall-mount Support: N/A
+-Studio Stand Support: N/A
+-Full Motion Slim Wall Mount Support (Y22): N/A
+-SlimFit Cam Support: N/A
+-Zigbee / Thread Module: N/A
+-User Manual: Yes
+-ANT-Cable: N/A
+-Power Cable: Yes
+-HDMI Cable: N/A
+-Slim Gender Cable: N/A
+Software Support
+-Security Update Period (At least 5 years): N/A
 ```
 
-- **🎙️ Voice Over:**
-Gaya suara: wanita, santai, tempo sedikit cepat, ramah — seperti teman sendiri yang merekomendasikan. Rekam sendiri atau pakai TTS di CapCut (jangan minta Veo membuat suara). Teks siap baca:
-"Bezel-less — dari depan, layar doang yang kelihatan. TV 32 Samsung cocok di meja maupun dinding. Promo 12.12, kuning. Tipis, elegan — cocok di meja maupun dinding."
-
-- **✏️ Display Text:**
-Hook (0–3 detik, teks besar tebal, tengah-atas, warna kontras): "DARI DEPAN, CUMA LAYAR"
-CTA (2 detik terakhir, panah ke bawah): "CEK HARGA 12.12 — KERANJANG KUNING ↓"
+- **✏️ Display Text (untuk CapCut):**
+Hook (0–2 detik, teks besar tebal, tengah-atas, warna kontras): "DARI DEPAN, CUMA LAYAR"
+CTA (3 detik terakhir, panah ke bawah): "CEK HARGA 12.12 — KERANJANG KUNING ↓"
 Catatan: tulis sebagai overlay di CapCut — jangan minta Veo menampilkan teks.
 
 - **🚫 Negative Prompt:**
@@ -1567,23 +5298,40 @@ Ukuran 540x850x560 mm — muat di sudut laundry atau dekat kamar mandi, gak maka
 ```
 
 ### Prompt 10 detik
-- **🧠 Konsep:** Showcase ukuran — angle: "Dimensi ramping — muat di sudut". Gaya: footage smartphone realistis (bukan avatar), tangan saja tanpa wajah, setting rumah Indonesia natural. Tujuan: menampilkan bukti produk berfungsi lalu mengarahkan ke keranjang kuning. Elemen AI hanya untuk mempercepat produksi — bentuk produk harus cocok dengan foto asli (pakai foto produk sebagai first frame di Flow).
+- **🎯 Fokus:** Fokus Muat Di Sudut Gak Makan Tempat
 
-- **⏱️ Durasi:** 10 detik · Beat: 0–3s hook visual + teks display muncul → 3–8s demo utama → 8–10s CTA singkat.
-Cara di Google Flow: generate clip 8 detik lalu Extend ±2 detik (atau sambung clip 6+4 di Scenebuilder). Aturan: satu gerakan kamera, satu aksi utama, mulai dan berakhir dengan clean.
+- **🎬 Petunjuk Visual:**
+• Petunjuk Visual Hook (0–2 detik): Rekam tangan menaruh mesin cuci di sudut ruang laundry; masih muat rapi.
 
-- **🎬 Visual (paste ke Flow):**
+- **🎙️ Voice Over (per segmen):**
+• 0–2 detik (Hook): "Ruang laundry sempit muat mesin cuci?"
+• 2–7 detik (Body): "540x850x560 mm — muat di sudut, gak makan tempat!"
+• 7–10 detik (CTA): "Promo 12.12 tinggal hari ini — checkout di keranjang kuning sekarang!"
+
+- **🧑 Talent:**
+talent = mamih close up.png seoran konten kreator hijabers yang ceria, energik dan meyakinkan mengenakan outfit kantoran
+
+- **📦 Produk & Spesifikasi:**
 ```
-Vertical 9:16, realistic handheld smartphone footage. The white washing machine tucked neatly into a tight corner of an Indonesian home; a hand uses a measuring tape along its side to show the compact footprint. Camera: wide corner shot, push-in to the measuring tape. Daylight, tidy practical mood. Tape measure zip, quiet room tone. No music, no readable text, no visible faces. Super realistic: vertical 9:16 shot on a modern smartphone with natural handheld micro-shake, authentic material textures, realistic indoor home lighting with subtle sensor noise, natural motion blur, slightly imperfect casual framing like a real customer video, true-to-life colors, no cinematic color grading, no letterbox.
+produk: Samsung Mesin Cuci WA80H 8kg
+Kapasitas & Fitur
+-Tipe: Top Load
+-Kapasitas: 8 kg
+-Kecepatan Putar: 700 rpm
+-Filter: Magic Filter
+-Perawatan Tabung: Eco Tub Clean
+-Cuci Cepat: Quick Wash
+-Cycle: 6 mode (Blanket, Jeans, Delicates, ...)
+-Kaca: Tempered Glass
+-Panel: Dual Cluster
+Dimensi
+-Ukuran (WxHxD): 540 x 850 x 560 mm
+-Berat: 31 kg
 ```
 
-- **🎙️ Voice Over:**
-Gaya suara: wanita, santai, tempo sedikit cepat, ramah — seperti teman sendiri yang merekomendasikan. Rekam sendiri atau pakai TTS di CapCut (jangan minta Veo membuat suara). Teks siap baca:
-"Ukuran 540x850x560 mm — muat di sudut laundry atau dekat kamar mandi, gak makan tempat. Samsung WA80H. Keranjang."
-
-- **✏️ Display Text:**
-Hook (0–3 detik, teks besar tebal, tengah-atas, warna kontras): "MUAT DI SUDUT"
-CTA (2 detik terakhir, panah ke bawah): "PROMO 12.12 — KLIK KERANJANG ↓"
+- **✏️ Display Text (untuk CapCut):**
+Hook (0–2 detik, teks besar tebal, tengah-atas, warna kontras): "MUAT DI SUDUT"
+CTA (3 detik terakhir, panah ke bawah): "PROMO 12.12 — KLIK KERANJANG ↓"
 Catatan: tulis sebagai overlay di CapCut — jangan minta Veo menampilkan teks.
 
 - **🚫 Negative Prompt:**
@@ -1593,23 +5341,41 @@ cartoon, anime, 3D CGI render, plastic mannequin look, oversaturated colors, art
 
 
 ### Prompt 15 detik
-- **🧠 Konsep:** Showcase ukuran — angle: "Dimensi ramping — muat di sudut". Gaya: footage smartphone realistis (bukan avatar), tangan saja tanpa wajah, setting rumah Indonesia natural. Tujuan: menampilkan bukti produk berfungsi lalu mengarahkan ke keranjang kuning. Elemen AI hanya untuk mempercepat produksi — bentuk produk harus cocok dengan foto asli (pakai foto produk sebagai first frame di Flow).
+- **🎯 Fokus:** Fokus Muat Di Sudut Gak Makan Tempat
 
-- **⏱️ Durasi:** 15 detik · Beat: 0–3s hook visual + teks display → 3–9s demo utama → 9–13s detail/bukti tambahan → 13–15s CTA.
-Cara di Google Flow: generate clip 8 detik lalu Extend dua kali (atau sambung clip 8+6 di Scenebuilder). Kalau generate terpisah, potong dan sambung setelah beat kedua — jeda antar clip dibuat natural.
+- **🎬 Petunjuk Visual:**
+• Petunjuk Visual Hook (0–2 detik): Rekam tangan menaruh mesin cuci di sudut ruang laundry; masih muat rapi.
+• Petunjuk Visual Body (2–12 detik): Kamera tilt dari atas; sisa ruang di sekitar mesin masih lega untuk jalan.
 
-- **🎬 Visual (paste ke Flow):**
+- **🎙️ Voice Over (per segmen):**
+• 0–2 detik (Hook): "Ruang laundry sempit muat mesin cuci?"
+• 2–12 detik (Body): "540x850x560 mm — muat di sudut laundry atau dekat kamar mandi. Gak makan tempat, tetap muat cucian 8 kilo!"
+• 12–15 detik (CTA): "Promo 12.12 tinggal hari ini — checkout di keranjang kuning sekarang!"
+
+- **🧑 Talent:**
+talent = mamih close up.png seoran konten kreator hijabers yang ceria, energik dan meyakinkan mengenakan outfit kantoran
+
+- **📦 Produk & Spesifikasi:**
 ```
-Vertical 9:16, realistic handheld smartphone footage. The white washing machine tucked neatly into a tight corner of an Indonesian home; a hand uses a measuring tape along its side, then easily walks past it in the remaining hallway space showing there is still room to move. Camera: wide corner shot, push-in to the tape, hold as someone passes by. Daylight, tidy practical mood. Tape zip, soft footsteps, quiet room tone. No music, no readable text, no visible faces. Super realistic: vertical 9:16 shot on a modern smartphone with natural handheld micro-shake, authentic material textures, realistic indoor home lighting with subtle sensor noise, natural motion blur, slightly imperfect casual framing like a real customer video, true-to-life colors, no cinematic color grading, no letterbox.
+produk: Samsung Mesin Cuci WA80H 8kg
+Kapasitas & Fitur
+-Tipe: Top Load
+-Kapasitas: 8 kg
+-Kecepatan Putar: 700 rpm
+-Filter: Magic Filter
+-Perawatan Tabung: Eco Tub Clean
+-Cuci Cepat: Quick Wash
+-Cycle: 6 mode (Blanket, Jeans, Delicates, ...)
+-Kaca: Tempered Glass
+-Panel: Dual Cluster
+Dimensi
+-Ukuran (WxHxD): 540 x 850 x 560 mm
+-Berat: 31 kg
 ```
 
-- **🎙️ Voice Over:**
-Gaya suara: wanita, santai, tempo sedikit cepat, ramah — seperti teman sendiri yang merekomendasikan. Rekam sendiri atau pakai TTS di CapCut (jangan minta Veo membuat suara). Teks siap baca:
-"Ukuran 540x850x560 mm — muat di sudut laundry atau dekat kamar mandi, gak makan tempat. Samsung WA80H. Keranjang. Muat di sudut laundry — gak makan tempat."
-
-- **✏️ Display Text:**
-Hook (0–3 detik, teks besar tebal, tengah-atas, warna kontras): "MUAT DI SUDUT"
-CTA (2 detik terakhir, panah ke bawah): "PROMO 12.12 — KLIK KERANJANG ↓"
+- **✏️ Display Text (untuk CapCut):**
+Hook (0–2 detik, teks besar tebal, tengah-atas, warna kontras): "MUAT DI SUDUT"
+CTA (3 detik terakhir, panah ke bawah): "PROMO 12.12 — KLIK KERANJANG ↓"
 Catatan: tulis sebagai overlay di CapCut — jangan minta Veo menampilkan teks.
 
 - **🚫 Negative Prompt:**
@@ -1629,23 +5395,34 @@ Buka bungkus, langsung tidur — gak perlu rangka, gak perlu nunggu. Kasur busa 
 ```
 
 ### Prompt 10 detik
-- **🧠 Konsep:** Unboxing & setup kilat — angle: "Buka bungkus langsung tidur". Gaya: footage smartphone realistis (bukan avatar), tangan saja tanpa wajah, setting rumah Indonesia natural. Tujuan: menampilkan bukti produk berfungsi lalu mengarahkan ke keranjang kuning. Elemen AI hanya untuk mempercepat produksi — bentuk produk harus cocok dengan foto asli (pakai foto produk sebagai first frame di Flow).
+- **🎯 Fokus:** Fokus Buka Bungkus Langsung Tidur
 
-- **⏱️ Durasi:** 10 detik · Beat: 0–3s hook visual + teks display muncul → 3–8s demo utama → 8–10s CTA singkat.
-Cara di Google Flow: generate clip 8 detik lalu Extend ±2 detik (atau sambung clip 6+4 di Scenebuilder). Aturan: satu gerakan kamera, satu aksi utama, mulai dan berakhir dengan clean.
+- **🎬 Petunjuk Visual:**
+• Petunjuk Visual Hook (0–2 detik): Rekam tangan membuka bungkus kasur dan langsung membaringkan bantal di atasnya.
 
-- **🎬 Visual (paste ke Flow):**
+- **🎙️ Voice Over (per segmen):**
+• 0–2 detik (Hook): "Butuh kasur dadakan malam ini?"
+• 2–7 detik (Body): "Buka bungkus, langsung tidur — gak perlu rangka, gak perlu nunggu!"
+• 7–10 detik (CTA): "Harga spesial 12.12 — tambah ke keranjang kuning sekarang!"
+
+- **🧑 Talent:**
+talent = mamih close up.png seoran konten kreator hijabers yang ceria, energik dan meyakinkan mengenakan outfit kantoran
+
+- **📦 Produk & Spesifikasi:**
 ```
-Vertical 9:16, realistic handheld smartphone footage. Hands tear open the plastic packaging of the foam mattress; it expands and settles onto the floor, ready in seconds. Camera: close-up on the tearing plastic, pull back as the mattress settles. Late afternoon warm light, instant-relief mood. Plastic tear, foam expanding whoosh, settling pat. No music, no text, no visible faces. Super realistic: vertical 9:16 shot on a modern smartphone with natural handheld micro-shake, authentic material textures, realistic indoor home lighting with subtle sensor noise, natural motion blur, slightly imperfect casual framing like a real customer video, true-to-life colors, no cinematic color grading, no letterbox.
+produk: Kasur Busa 180x140x10cm
+Spesifikasi
+-Ukuran: 180 x 140 x 10 cm
+-Tebal Busa: 10 cm
+-Kapasitas: muat 3 orang
+-Rangka: Tanpa rangka (langsung pakai)
+-Material: Busa padat, tanpa pegas
+-Pemakaian: Langsung pakai, tanpa perakitan
 ```
 
-- **🎙️ Voice Over:**
-Gaya suara: wanita, santai, tempo sedikit cepat, ramah — seperti teman sendiri yang merekomendasikan. Rekam sendiri atau pakai TTS di CapCut (jangan minta Veo membuat suara). Teks siap baca:
-"Buka bungkus, langsung tidur — gak perlu rangka, gak perlu nunggu. Kasur busa tebal 10 cm. Klik keranjang kuning."
-
-- **✏️ Display Text:**
-Hook (0–3 detik, teks besar tebal, tengah-atas, warna kontras): "BUKA, LANGSUNG TIDUR"
-CTA (2 detik terakhir, panah ke bawah): "TAMBAH KE KERANJANG — CEK SEKARANG ↓"
+- **✏️ Display Text (untuk CapCut):**
+Hook (0–2 detik, teks besar tebal, tengah-atas, warna kontras): "BUKA, LANGSUNG TIDUR"
+CTA (3 detik terakhir, panah ke bawah): "TAMBAH KE KERANJANG — CEK SEKARANG ↓"
 Catatan: tulis sebagai overlay di CapCut — jangan minta Veo menampilkan teks.
 
 - **🚫 Negative Prompt:**
@@ -1655,23 +5432,35 @@ cartoon, anime, 3D CGI render, plastic mannequin look, oversaturated colors, art
 
 
 ### Prompt 15 detik
-- **🧠 Konsep:** Unboxing & setup kilat — angle: "Buka bungkus langsung tidur". Gaya: footage smartphone realistis (bukan avatar), tangan saja tanpa wajah, setting rumah Indonesia natural. Tujuan: menampilkan bukti produk berfungsi lalu mengarahkan ke keranjang kuning. Elemen AI hanya untuk mempercepat produksi — bentuk produk harus cocok dengan foto asli (pakai foto produk sebagai first frame di Flow).
+- **🎯 Fokus:** Fokus Buka Bungkus Langsung Tidur
 
-- **⏱️ Durasi:** 15 detik · Beat: 0–3s hook visual + teks display → 3–9s demo utama → 9–13s detail/bukti tambahan → 13–15s CTA.
-Cara di Google Flow: generate clip 8 detik lalu Extend dua kali (atau sambung clip 8+6 di Scenebuilder). Kalau generate terpisah, potong dan sambung setelah beat kedua — jeda antar clip dibuat natural.
+- **🎬 Petunjuk Visual:**
+• Petunjuk Visual Hook (0–2 detik): Rekam tangan membuka bungkus kasur dan langsung membaringkan bantal di atasnya.
+• Petunjuk Visual Body (2–12 detik): Rekam tangan membaringkan kepala di kasur; langsung nyaman tanpa proses perakitan.
 
-- **🎬 Visual (paste ke Flow):**
+- **🎙️ Voice Over (per segmen):**
+• 0–2 detik (Hook): "Butuh kasur dadakan malam ini?"
+• 2–12 detik (Body): "Buka bungkus, langsung tidur — gak perlu rangka, gak perlu nunggu. Kasur busa tebal 10 senti, langsung empuk!"
+• 12–15 detik (CTA): "Harga spesial 12.12 — tambah ke keranjang kuning sekarang!"
+
+- **🧑 Talent:**
+talent = mamih close up.png seoran konten kreator hijabers yang ceria, energik dan meyakinkan mengenakan outfit kantoran
+
+- **📦 Produk & Spesifikasi:**
 ```
-Vertical 9:16, realistic handheld smartphone footage. Hands tear open the plastic packaging of the foam mattress; it expands and settles onto the floor, then a blanket is thrown over it and a hand pats the pillow twice — bed fully ready in seconds. Camera: close-up on tearing plastic, pull back as it settles, hold on the final pat. Late afternoon warm light, instant-relief mood. Plastic tear, foam whoosh, blanket snap, two pillow pats. No music, no text, no visible faces. Super realistic: vertical 9:16 shot on a modern smartphone with natural handheld micro-shake, authentic material textures, realistic indoor home lighting with subtle sensor noise, natural motion blur, slightly imperfect casual framing like a real customer video, true-to-life colors, no cinematic color grading, no letterbox.
+produk: Kasur Busa 180x140x10cm
+Spesifikasi
+-Ukuran: 180 x 140 x 10 cm
+-Tebal Busa: 10 cm
+-Kapasitas: muat 3 orang
+-Rangka: Tanpa rangka (langsung pakai)
+-Material: Busa padat, tanpa pegas
+-Pemakaian: Langsung pakai, tanpa perakitan
 ```
 
-- **🎙️ Voice Over:**
-Gaya suara: wanita, santai, tempo sedikit cepat, ramah — seperti teman sendiri yang merekomendasikan. Rekam sendiri atau pakai TTS di CapCut (jangan minta Veo membuat suara). Teks siap baca:
-"Buka bungkus, langsung tidur — gak perlu rangka, gak perlu nunggu. Kasur busa tebal 10 cm. Klik keranjang kuning. Gak perlu rangka, gak perlu nunggu — langsung tidur."
-
-- **✏️ Display Text:**
-Hook (0–3 detik, teks besar tebal, tengah-atas, warna kontras): "BUKA, LANGSUNG TIDUR"
-CTA (2 detik terakhir, panah ke bawah): "TAMBAH KE KERANJANG — CEK SEKARANG ↓"
+- **✏️ Display Text (untuk CapCut):**
+Hook (0–2 detik, teks besar tebal, tengah-atas, warna kontras): "BUKA, LANGSUNG TIDUR"
+CTA (3 detik terakhir, panah ke bawah): "TAMBAH KE KERANJANG — CEK SEKARANG ↓"
 Catatan: tulis sebagai overlay di CapCut — jangan minta Veo menampilkan teks.
 
 - **🚫 Negative Prompt:**
@@ -1691,23 +5480,204 @@ Colok, sambung Wi-Fi, langsung nonton — setup-nya cuma 2 menit. TV smart Samsu
 ```
 
 ### Prompt 10 detik
-- **🧠 Konsep:** Setup cepat 2 menit — angle: "Sambung Wi-Fi langsung nonton". Gaya: footage smartphone realistis (bukan avatar), tangan saja tanpa wajah, setting rumah Indonesia natural. Tujuan: menampilkan bukti produk berfungsi lalu mengarahkan ke keranjang kuning. Elemen AI hanya untuk mempercepat produksi — bentuk produk harus cocok dengan foto asli (pakai foto produk sebagai first frame di Flow).
+- **🎯 Fokus:** Fokus Setting Cuma 2 Menit
 
-- **⏱️ Durasi:** 10 detik · Beat: 0–3s hook visual + teks display muncul → 3–8s demo utama → 8–10s CTA singkat.
-Cara di Google Flow: generate clip 8 detik lalu Extend ±2 detik (atau sambung clip 6+4 di Scenebuilder). Aturan: satu gerakan kamera, satu aksi utama, mulai dan berakhir dengan clean.
+- **🎬 Petunjuk Visual:**
+• Petunjuk Visual Hook (0–2 detik): Rekam tangan mencolokkan TV, membuka menu Wi-Fi; YouTube langsung berjalan.
 
-- **🎬 Visual (paste ke Flow):**
+- **🎙️ Voice Over (per segmen):**
+• 0–2 detik (Hook): "Setting TV lama lama?"
+• 2–7 detik (Body): "Colok, sambung Wi-Fi, langsung nonton — setup-nya cuma 2 menit!"
+• 7–10 detik (CTA): "Stok terbatas, langsung checkout di keranjang kuning bawah!"
+
+- **🧑 Talent:**
+talent = mamih close up.png seoran konten kreator hijabers yang ceria, energik dan meyakinkan mengenakan outfit kantoran
+
+- **📦 Produk & Spesifikasi:**
 ```
-Vertical 9:16, realistic handheld smartphone footage. Quick setup sequence: hand plugs in the power cord, the TV shows a Wi-Fi connecting animation, and a streaming app home screen appears ready to play. Camera: three quick connected push-ins — cord, Wi-Fi screen, app screen — one smooth flow. Bright daytime room, easy simple mood. Plug click, connection chime, soft UI sounds. No music, no readable text, no visible faces. Super realistic: vertical 9:16 shot on a modern smartphone with natural handheld micro-shake, authentic material textures, realistic indoor home lighting with subtle sensor noise, natural motion blur, slightly imperfect casual framing like a real customer video, true-to-life colors, no cinematic color grading, no letterbox.
+produk: Samsung 32" HD TV HE501 Smart TV UA32HE501HKXXD
+Display
+-Screen Size: 32"
+-Resolution: 1366 x 768
+-Refresh Rate: 50 Hz
+-DLG: N/A
+-Anti Reflection: N/A
+Video
+-Picture Engine: Hyper Real
+-HDR (High Dynamic Range): HDR
+-HDR 10+: Support
+-Auto HDR Remastering: N/A
+-Contrast: Mega Contrast
+-Viewing Angle: N/A
+-Micro Dimming: Micro Dimming Pro
+-Contrast Enhancer: Contrast Enhancer
+-Motion Technology: N/A
+-Smart Calibration: N/A
+-AI Picture: N/A
+-Picture Upscale: N/A
+-AI Motion Enhancer: N/A
+-Supersize Picture Enhancer: N/A
+-HDR Brightness Optimizer: N/A
+-Color Booster: N/A
+-Filmmaker Mode: N/A
+-EyeComfort Mode: N/A
+Audio
+-Dolby Atmos: N/A
+-Object Tracking Sound: OTS Lite
+-Dolby Decoder: MS12 2ch
+-Q-Symphony: Yes
+-Audio Pre-selection Descriptor: N/A
+-Sound Output (RMS): 20 W
+-Speaker Type: 2ch
+-Active Voice Amplifier: N/A
+-Adaptive Sound: Adaptive Sound
+-360 Audio: N/A
+-AI Sound Controller: N/A
+Smart Service
+-Operating System: Tizen Smart TV
+-Bixby: Yes (Voice Ready)
+-Far-Field Voice Interaction: N/A
+-Built-in Voice Assistant: N/A
+-Works with AI Speaker: N/A
+-Samsung TV Plus: N/A
+-Web Browser: Yes
+-SmartThings Hub / Matter Hub / IoT-Sensor Functionality / Quick Remote: N/A
+-Samsung Health: N/A
+-Universal Guide: N/A
+Smart Feature
+-Multi Device Experience: Mobile to TV, Sound Mirroring, Wireless TV On
+-Multi-View: N/A
+-Apple AirPlay: Yes
+-Daily+: N/A
+-Now brief: N/A
+-Storage Share: N/A
+-Live Translate: N/A
+-Vision AI Companion: N/A
+-Generative Wallpaper: N/A
+-Karaoke Mic: N/A
+-Google Cast: N/A
+Game Feature
+-Auto Game Mode (ALLM): N/A
+-Game Motion Plus: N/A
+-VRR: N/A
+-Dynamic Black EQ: N/A
+-Surround Sound: N/A
+-Super Ultra Wide Game View: N/A
+-Game Bar: N/A
+-MiniMap Zoom: N/A
+-Hue Sync: N/A
+-FreeSync: N/A
+-G-SYNC: N/A
+-HGiG: N/A
+-Gaming Hub: N/A
+-AI Auto Game Mode: N/A
+-AI Gaming Optimizer: N/A
+Tuner/Broadcasting
+-Digital Broadcasting: DVB-T2 (*VN: DVB-T2C)
+-Analog Tuner: Yes
+-2 Tuner: N/A
+-CI (Common Interface): N/A
+-Data Broadcasting: N/A
+-TV Key: N/A
+Connectivity
+-Wi-Fi: Yes (Wi-Fi 5)
+-Bluetooth: Yes (5.3)
+-HDMI: 2
+-HDMI Maximum Input Rate: N/A
+-HDMI Audio Return Channel: eARC
+-One Connect Box: N/A
+-Anynet+ (HDMI-CEC): Yes
+-USB: 1 x USB-A
+-POGO (SlimFit Cam Only): N/A
+-Ethernet (LAN): 1
+-Audio Out (Mini Jack): N/A
+-Digital Audio Out (Optical): N/A
+-RF In (Terrestrial / Cable input / Satellite input): 1 / 1(Common Use for Terrestrial) / 0
+-Ex-Link ( RS-232C ): N/A
+-CI Slot: N/A
+Design
+-Design: Slim Look
+-Bezel Type: 3 Bezel-less
+-Front Color: Black
+-Stand Type: Flat Feet
+-Stand Color: Black
+Additional Feature
+-Auto Rotation: N/A
+-Art Mode: N/A
+-Art Store: N/A
+-Motion Detection: N/A
+-Knox Vault: N/A
+-Embeded POP: No
+-EPG: Yes
+-Extended PVR: N/A
+-IP Control: Yes
+-OSD Language: Local Languages
+-V-Chip: N/A
+Accessibility
+-Voice Guide: Chinese(China), English(UK), Korean(Korea)
+-Audio Description: Yes
+-High Contrast: Yes
+-Zoom Menu and Text: Yes
+-SeeColors: Yes
+-Colors Inversion: N/A
+-Grayscale: Yes
+-Auto Picture Off: N/A
+-Magnification: N/A
+-Relumino: N/A
+-Audio Subtitles: N/A
+-Audio Phone Number: N/A
+-Closed Caption (Subtitle): Yes
+-Multi-output Audio: Yes
+-Sign Language Zoom: Yes
+-Caption Position: N/A
+-Separate Closed Caption: N/A
+-Slow Button Repeat: Yes
+-Accessibility Remote: Yes
+-Learn TV Remote: Yes
+-Learn Menu Screen: Yes
+-Accessibility Shortcuts Edit: Yes
+-Auto Menu Sort: Yes
+-Sensory-friendly Mode: N/A
+Power & Eco Solution
+-Power Supply: AC100-240 V~ 50/60 Hz
+-Power Consumption (Max): 60W W
+-Power Consumption (Stand-by): N/A
+-Power Consumption (Energy Saving Mode): N/A
+-Power Consumption (Typical): N/A
+-Yearly Power Consumption (EU standard): N/A
+-Eco Sensor: N/A
+-Auto Power Saving: N/A
+-Energy Efficiency Class: N/A
+-Auto Power Off: Yes
+Dimension
+-Package Size (WxHxD): 790.0 x 506.0 x 123.0 mm
+-Set Size with Stand (WxHxD): 719.4 x 450.0 x 160.3 mm
+-Set Size without Stand (WxHxD): 719.4 x 430.7 x 82.7 mm
+-Stand (Basic) (WxD): 160.3 x 14.7 mm
+-Stand (Minimum) (WxD): N/A
+-VESA Spec: 200.0 x 200.0 mm
+Weight
+-Package Weight: 5.0 kg
+-Set Weight with Stand: 3.6 kg
+-Set Weight without Stand: 3.5 kg
+Accessory
+-Slim Fit Wall-mount Support: N/A
+-Studio Stand Support: N/A
+-Full Motion Slim Wall Mount Support (Y22): N/A
+-SlimFit Cam Support: N/A
+-Zigbee / Thread Module: N/A
+-User Manual: Yes
+-ANT-Cable: N/A
+-Power Cable: Yes
+-HDMI Cable: N/A
+-Slim Gender Cable: N/A
+Software Support
+-Security Update Period (At least 5 years): N/A
 ```
 
-- **🎙️ Voice Over:**
-Gaya suara: wanita, santai, tempo sedikit cepat, ramah — seperti teman sendiri yang merekomendasikan. Rekam sendiri atau pakai TTS di CapCut (jangan minta Veo membuat suara). Teks siap baca:
-"Colok, sambung Wi-Fi, langsung nonton — setup-nya cuma 2 menit. TV smart Samsung 32 inci. Promo 12.12 di kuning."
-
-- **✏️ Display Text:**
-Hook (0–3 detik, teks besar tebal, tengah-atas, warna kontras): "SETTING CUMA 2 MENIT"
-CTA (2 detik terakhir, panah ke bawah): "CEK HARGA 12.12 — KERANJANG KUNING ↓"
+- **✏️ Display Text (untuk CapCut):**
+Hook (0–2 detik, teks besar tebal, tengah-atas, warna kontras): "SETTING CUMA 2 MENIT"
+CTA (3 detik terakhir, panah ke bawah): "CEK HARGA 12.12 — KERANJANG KUNING ↓"
 Catatan: tulis sebagai overlay di CapCut — jangan minta Veo menampilkan teks.
 
 - **🚫 Negative Prompt:**
@@ -1717,23 +5687,205 @@ cartoon, anime, 3D CGI render, plastic mannequin look, oversaturated colors, art
 
 
 ### Prompt 15 detik
-- **🧠 Konsep:** Setup cepat 2 menit — angle: "Sambung Wi-Fi langsung nonton". Gaya: footage smartphone realistis (bukan avatar), tangan saja tanpa wajah, setting rumah Indonesia natural. Tujuan: menampilkan bukti produk berfungsi lalu mengarahkan ke keranjang kuning. Elemen AI hanya untuk mempercepat produksi — bentuk produk harus cocok dengan foto asli (pakai foto produk sebagai first frame di Flow).
+- **🎯 Fokus:** Fokus Setting Cuma 2 Menit
 
-- **⏱️ Durasi:** 15 detik · Beat: 0–3s hook visual + teks display → 3–9s demo utama → 9–13s detail/bukti tambahan → 13–15s CTA.
-Cara di Google Flow: generate clip 8 detik lalu Extend dua kali (atau sambung clip 8+6 di Scenebuilder). Kalau generate terpisah, potong dan sambung setelah beat kedua — jeda antar clip dibuat natural.
+- **🎬 Petunjuk Visual:**
+• Petunjuk Visual Hook (0–2 detik): Rekam tangan mencolokkan TV, membuka menu Wi-Fi; YouTube langsung berjalan.
+• Petunjuk Visual Body (2–12 detik): Rekam tangan memilih jaringan Wi-Fi di layar; terhubung otomatis dalam hitungan detik.
 
-- **🎬 Visual (paste ke Flow):**
+- **🎙️ Voice Over (per segmen):**
+• 0–2 detik (Hook): "Setting TV lama lama?"
+• 2–12 detik (Body): "Colok, sambung Wi-Fi, langsung nonton — setup-nya cuma 2 menit. YouTube, Netflix, browser langsung siap!"
+• 12–15 detik (CTA): "Stok terbatas, langsung checkout di keranjang kuning bawah!"
+
+- **🧑 Talent:**
+talent = mamih close up.png seoran konten kreator hijabers yang ceria, energik dan meyakinkan mengenakan outfit kantoran
+
+- **📦 Produk & Spesifikasi:**
 ```
-Vertical 9:16, realistic handheld smartphone footage. Quick setup sequence: hand plugs in the power cord, the TV shows a Wi-Fi connecting animation, a streaming app home screen appears, and finally a hand settles onto the sofa with the remote as the video starts playing. Camera: connected push-ins through each step, ending on the sofa shot from behind. Bright daytime room, easy simple mood. Plug click, connection chime, UI sounds, sofa cushion settle. No music, no readable text, no visible faces. Super realistic: vertical 9:16 shot on a modern smartphone with natural handheld micro-shake, authentic material textures, realistic indoor home lighting with subtle sensor noise, natural motion blur, slightly imperfect casual framing like a real customer video, true-to-life colors, no cinematic color grading, no letterbox.
+produk: Samsung 32" HD TV HE501 Smart TV UA32HE501HKXXD
+Display
+-Screen Size: 32"
+-Resolution: 1366 x 768
+-Refresh Rate: 50 Hz
+-DLG: N/A
+-Anti Reflection: N/A
+Video
+-Picture Engine: Hyper Real
+-HDR (High Dynamic Range): HDR
+-HDR 10+: Support
+-Auto HDR Remastering: N/A
+-Contrast: Mega Contrast
+-Viewing Angle: N/A
+-Micro Dimming: Micro Dimming Pro
+-Contrast Enhancer: Contrast Enhancer
+-Motion Technology: N/A
+-Smart Calibration: N/A
+-AI Picture: N/A
+-Picture Upscale: N/A
+-AI Motion Enhancer: N/A
+-Supersize Picture Enhancer: N/A
+-HDR Brightness Optimizer: N/A
+-Color Booster: N/A
+-Filmmaker Mode: N/A
+-EyeComfort Mode: N/A
+Audio
+-Dolby Atmos: N/A
+-Object Tracking Sound: OTS Lite
+-Dolby Decoder: MS12 2ch
+-Q-Symphony: Yes
+-Audio Pre-selection Descriptor: N/A
+-Sound Output (RMS): 20 W
+-Speaker Type: 2ch
+-Active Voice Amplifier: N/A
+-Adaptive Sound: Adaptive Sound
+-360 Audio: N/A
+-AI Sound Controller: N/A
+Smart Service
+-Operating System: Tizen Smart TV
+-Bixby: Yes (Voice Ready)
+-Far-Field Voice Interaction: N/A
+-Built-in Voice Assistant: N/A
+-Works with AI Speaker: N/A
+-Samsung TV Plus: N/A
+-Web Browser: Yes
+-SmartThings Hub / Matter Hub / IoT-Sensor Functionality / Quick Remote: N/A
+-Samsung Health: N/A
+-Universal Guide: N/A
+Smart Feature
+-Multi Device Experience: Mobile to TV, Sound Mirroring, Wireless TV On
+-Multi-View: N/A
+-Apple AirPlay: Yes
+-Daily+: N/A
+-Now brief: N/A
+-Storage Share: N/A
+-Live Translate: N/A
+-Vision AI Companion: N/A
+-Generative Wallpaper: N/A
+-Karaoke Mic: N/A
+-Google Cast: N/A
+Game Feature
+-Auto Game Mode (ALLM): N/A
+-Game Motion Plus: N/A
+-VRR: N/A
+-Dynamic Black EQ: N/A
+-Surround Sound: N/A
+-Super Ultra Wide Game View: N/A
+-Game Bar: N/A
+-MiniMap Zoom: N/A
+-Hue Sync: N/A
+-FreeSync: N/A
+-G-SYNC: N/A
+-HGiG: N/A
+-Gaming Hub: N/A
+-AI Auto Game Mode: N/A
+-AI Gaming Optimizer: N/A
+Tuner/Broadcasting
+-Digital Broadcasting: DVB-T2 (*VN: DVB-T2C)
+-Analog Tuner: Yes
+-2 Tuner: N/A
+-CI (Common Interface): N/A
+-Data Broadcasting: N/A
+-TV Key: N/A
+Connectivity
+-Wi-Fi: Yes (Wi-Fi 5)
+-Bluetooth: Yes (5.3)
+-HDMI: 2
+-HDMI Maximum Input Rate: N/A
+-HDMI Audio Return Channel: eARC
+-One Connect Box: N/A
+-Anynet+ (HDMI-CEC): Yes
+-USB: 1 x USB-A
+-POGO (SlimFit Cam Only): N/A
+-Ethernet (LAN): 1
+-Audio Out (Mini Jack): N/A
+-Digital Audio Out (Optical): N/A
+-RF In (Terrestrial / Cable input / Satellite input): 1 / 1(Common Use for Terrestrial) / 0
+-Ex-Link ( RS-232C ): N/A
+-CI Slot: N/A
+Design
+-Design: Slim Look
+-Bezel Type: 3 Bezel-less
+-Front Color: Black
+-Stand Type: Flat Feet
+-Stand Color: Black
+Additional Feature
+-Auto Rotation: N/A
+-Art Mode: N/A
+-Art Store: N/A
+-Motion Detection: N/A
+-Knox Vault: N/A
+-Embeded POP: No
+-EPG: Yes
+-Extended PVR: N/A
+-IP Control: Yes
+-OSD Language: Local Languages
+-V-Chip: N/A
+Accessibility
+-Voice Guide: Chinese(China), English(UK), Korean(Korea)
+-Audio Description: Yes
+-High Contrast: Yes
+-Zoom Menu and Text: Yes
+-SeeColors: Yes
+-Colors Inversion: N/A
+-Grayscale: Yes
+-Auto Picture Off: N/A
+-Magnification: N/A
+-Relumino: N/A
+-Audio Subtitles: N/A
+-Audio Phone Number: N/A
+-Closed Caption (Subtitle): Yes
+-Multi-output Audio: Yes
+-Sign Language Zoom: Yes
+-Caption Position: N/A
+-Separate Closed Caption: N/A
+-Slow Button Repeat: Yes
+-Accessibility Remote: Yes
+-Learn TV Remote: Yes
+-Learn Menu Screen: Yes
+-Accessibility Shortcuts Edit: Yes
+-Auto Menu Sort: Yes
+-Sensory-friendly Mode: N/A
+Power & Eco Solution
+-Power Supply: AC100-240 V~ 50/60 Hz
+-Power Consumption (Max): 60W W
+-Power Consumption (Stand-by): N/A
+-Power Consumption (Energy Saving Mode): N/A
+-Power Consumption (Typical): N/A
+-Yearly Power Consumption (EU standard): N/A
+-Eco Sensor: N/A
+-Auto Power Saving: N/A
+-Energy Efficiency Class: N/A
+-Auto Power Off: Yes
+Dimension
+-Package Size (WxHxD): 790.0 x 506.0 x 123.0 mm
+-Set Size with Stand (WxHxD): 719.4 x 450.0 x 160.3 mm
+-Set Size without Stand (WxHxD): 719.4 x 430.7 x 82.7 mm
+-Stand (Basic) (WxD): 160.3 x 14.7 mm
+-Stand (Minimum) (WxD): N/A
+-VESA Spec: 200.0 x 200.0 mm
+Weight
+-Package Weight: 5.0 kg
+-Set Weight with Stand: 3.6 kg
+-Set Weight without Stand: 3.5 kg
+Accessory
+-Slim Fit Wall-mount Support: N/A
+-Studio Stand Support: N/A
+-Full Motion Slim Wall Mount Support (Y22): N/A
+-SlimFit Cam Support: N/A
+-Zigbee / Thread Module: N/A
+-User Manual: Yes
+-ANT-Cable: N/A
+-Power Cable: Yes
+-HDMI Cable: N/A
+-Slim Gender Cable: N/A
+Software Support
+-Security Update Period (At least 5 years): N/A
 ```
 
-- **🎙️ Voice Over:**
-Gaya suara: wanita, santai, tempo sedikit cepat, ramah — seperti teman sendiri yang merekomendasikan. Rekam sendiri atau pakai TTS di CapCut (jangan minta Veo membuat suara). Teks siap baca:
-"Colok, sambung Wi-Fi, langsung nonton — setup-nya cuma 2 menit. TV smart Samsung 32 inci. Promo 12.12 di kuning. Colok, sambung Wi-Fi, langsung nonton — dua menit cukup."
-
-- **✏️ Display Text:**
-Hook (0–3 detik, teks besar tebal, tengah-atas, warna kontras): "SETTING CUMA 2 MENIT"
-CTA (2 detik terakhir, panah ke bawah): "CEK HARGA 12.12 — KERANJANG KUNING ↓"
+- **✏️ Display Text (untuk CapCut):**
+Hook (0–2 detik, teks besar tebal, tengah-atas, warna kontras): "SETTING CUMA 2 MENIT"
+CTA (3 detik terakhir, panah ke bawah): "CEK HARGA 12.12 — KERANJANG KUNING ↓"
 Catatan: tulis sebagai overlay di CapCut — jangan minta Veo menampilkan teks.
 
 - **🚫 Negative Prompt:**
@@ -1753,23 +5905,40 @@ Putaran 700 rpm — peras lebih kering, jemur jadi lebih singkat. Samsung WA80H 
 ```
 
 ### Prompt 10 detik
-- **🧠 Konsep:** Demo performa (700rpm) — angle: "700rpm — peras kering maksimal". Gaya: footage smartphone realistis (bukan avatar), tangan saja tanpa wajah, setting rumah Indonesia natural. Tujuan: menampilkan bukti produk berfungsi lalu mengarahkan ke keranjang kuning. Elemen AI hanya untuk mempercepat produksi — bentuk produk harus cocok dengan foto asli (pakai foto produk sebagai first frame di Flow).
+- **🎯 Fokus:** Fokus Peras Kering Jemur Singkat
 
-- **⏱️ Durasi:** 10 detik · Beat: 0–3s hook visual + teks display muncul → 3–8s demo utama → 8–10s CTA singkat.
-Cara di Google Flow: generate clip 8 detik lalu Extend ±2 detik (atau sambung clip 6+4 di Scenebuilder). Aturan: satu gerakan kamera, satu aksi utama, mulai dan berakhir dengan clean.
+- **🎬 Petunjuk Visual:**
+• Petunjuk Visual Hook (0–2 detik): Rekam tangan menekan tombol Start; tabung mesin cuci berputar cepat 700 rpm.
 
-- **🎬 Visual (paste ke Flow):**
+- **🎙️ Voice Over (per segmen):**
+• 0–2 detik (Hook): "Jemur lama karena cucian masih basah?"
+• 2–7 detik (Body): "Putaran 700 rpm — peras lebih kering, jemur jadi lebih singkat!"
+• 7–10 detik (CTA): "Promo 12.12 tinggal hari ini — checkout di keranjang kuning sekarang!"
+
+- **🧑 Talent:**
+talent = mamih close up.png seoran konten kreator hijabers yang ceria, energik dan meyakinkan mengenakan outfit kantoran
+
+- **📦 Produk & Spesifikasi:**
 ```
-Vertical 9:16, realistic handheld smartphone footage. Through the tempered glass window the drum spins fast in a powerful spin cycle, water pressing out of the clothes; the motion is steady and strong. Camera: close-up on the spinning drum through the glass, subtle push-in. Bright laundry room, powerful efficient mood. High-speed spin whir, water extraction sound. No music, no text, no visible faces. Super realistic: vertical 9:16 shot on a modern smartphone with natural handheld micro-shake, authentic material textures, realistic indoor home lighting with subtle sensor noise, natural motion blur, slightly imperfect casual framing like a real customer video, true-to-life colors, no cinematic color grading, no letterbox.
+produk: Samsung Mesin Cuci WA80H 8kg
+Kapasitas & Fitur
+-Tipe: Top Load
+-Kapasitas: 8 kg
+-Kecepatan Putar: 700 rpm
+-Filter: Magic Filter
+-Perawatan Tabung: Eco Tub Clean
+-Cuci Cepat: Quick Wash
+-Cycle: 6 mode (Blanket, Jeans, Delicates, ...)
+-Kaca: Tempered Glass
+-Panel: Dual Cluster
+Dimensi
+-Ukuran (WxHxD): 540 x 850 x 560 mm
+-Berat: 31 kg
 ```
 
-- **🎙️ Voice Over:**
-Gaya suara: wanita, santai, tempo sedikit cepat, ramah — seperti teman sendiri yang merekomendasikan. Rekam sendiri atau pakai TTS di CapCut (jangan minta Veo membuat suara). Teks siap baca:
-"Putaran 700 rpm — peras lebih kering, jemur jadi lebih singkat. Samsung WA80H top load 8kg. Cek 12.12 di kuning."
-
-- **✏️ Display Text:**
-Hook (0–3 detik, teks besar tebal, tengah-atas, warna kontras): "PERAS LEBIH KERING"
-CTA (2 detik terakhir, panah ke bawah): "PROMO 12.12 — KLIK KERANJANG ↓"
+- **✏️ Display Text (untuk CapCut):**
+Hook (0–2 detik, teks besar tebal, tengah-atas, warna kontras): "PERAS LEBIH KERING"
+CTA (3 detik terakhir, panah ke bawah): "PROMO 12.12 — KLIK KERANJANG ↓"
 Catatan: tulis sebagai overlay di CapCut — jangan minta Veo menampilkan teks.
 
 - **🚫 Negative Prompt:**
@@ -1779,23 +5948,41 @@ cartoon, anime, 3D CGI render, plastic mannequin look, oversaturated colors, art
 
 
 ### Prompt 15 detik
-- **🧠 Konsep:** Demo performa (700rpm) — angle: "700rpm — peras kering maksimal". Gaya: footage smartphone realistis (bukan avatar), tangan saja tanpa wajah, setting rumah Indonesia natural. Tujuan: menampilkan bukti produk berfungsi lalu mengarahkan ke keranjang kuning. Elemen AI hanya untuk mempercepat produksi — bentuk produk harus cocok dengan foto asli (pakai foto produk sebagai first frame di Flow).
+- **🎯 Fokus:** Fokus Peras Kering Jemur Singkat
 
-- **⏱️ Durasi:** 15 detik · Beat: 0–3s hook visual + teks display → 3–9s demo utama → 9–13s detail/bukti tambahan → 13–15s CTA.
-Cara di Google Flow: generate clip 8 detik lalu Extend dua kali (atau sambung clip 8+6 di Scenebuilder). Kalau generate terpisah, potong dan sambung setelah beat kedua — jeda antar clip dibuat natural.
+- **🎬 Petunjuk Visual:**
+• Petunjuk Visual Hook (0–2 detik): Rekam tangan menekan tombol Start; tabung mesin cuci berputar cepat 700 rpm.
+• Petunjuk Visual Body (2–12 detik): Rekam air terperas keluar; pakaian keluar dari mesin lebih kering.
 
-- **🎬 Visual (paste ke Flow):**
+- **🎙️ Voice Over (per segmen):**
+• 0–2 detik (Hook): "Jemur lama karena cucian masih basah?"
+• 2–12 detik (Body): "Putaran 700 rpm — peras lebih kering, jemur jadi lebih singkat. Cucian segera wangi, gak nunggu lama!"
+• 12–15 detik (CTA): "Promo 12.12 tinggal hari ini — checkout di keranjang kuning sekarang!"
+
+- **🧑 Talent:**
+talent = mamih close up.png seoran konten kreator hijabers yang ceria, energik dan meyakinkan mengenakan outfit kantoran
+
+- **📦 Produk & Spesifikasi:**
 ```
-Vertical 9:16, realistic handheld smartphone footage. Through the tempered glass window the drum spins fast in a powerful spin cycle, then the machine stops and a hand pulls out a load of almost-dry clothes that are hung on a hanger right away. Camera: close-up on the spinning drum, follow the lid opening and the clothes being lifted out. Bright laundry room, powerful efficient mood. Spin whir winding down, lid click, light damp fabric rustle. No music, no text, no visible faces. Super realistic: vertical 9:16 shot on a modern smartphone with natural handheld micro-shake, authentic material textures, realistic indoor home lighting with subtle sensor noise, natural motion blur, slightly imperfect casual framing like a real customer video, true-to-life colors, no cinematic color grading, no letterbox.
+produk: Samsung Mesin Cuci WA80H 8kg
+Kapasitas & Fitur
+-Tipe: Top Load
+-Kapasitas: 8 kg
+-Kecepatan Putar: 700 rpm
+-Filter: Magic Filter
+-Perawatan Tabung: Eco Tub Clean
+-Cuci Cepat: Quick Wash
+-Cycle: 6 mode (Blanket, Jeans, Delicates, ...)
+-Kaca: Tempered Glass
+-Panel: Dual Cluster
+Dimensi
+-Ukuran (WxHxD): 540 x 850 x 560 mm
+-Berat: 31 kg
 ```
 
-- **🎙️ Voice Over:**
-Gaya suara: wanita, santai, tempo sedikit cepat, ramah — seperti teman sendiri yang merekomendasikan. Rekam sendiri atau pakai TTS di CapCut (jangan minta Veo membuat suara). Teks siap baca:
-"Putaran 700 rpm — peras lebih kering, jemur jadi lebih singkat. Samsung WA80H top load 8kg. Cek 12.12 di kuning. Putaran 700 rpm — peras lebih kering, jemur jadi singkat."
-
-- **✏️ Display Text:**
-Hook (0–3 detik, teks besar tebal, tengah-atas, warna kontras): "PERAS LEBIH KERING"
-CTA (2 detik terakhir, panah ke bawah): "PROMO 12.12 — KLIK KERANJANG ↓"
+- **✏️ Display Text (untuk CapCut):**
+Hook (0–2 detik, teks besar tebal, tengah-atas, warna kontras): "PERAS LEBIH KERING"
+CTA (3 detik terakhir, panah ke bawah): "PROMO 12.12 — KLIK KERANJANG ↓"
 Catatan: tulis sebagai overlay di CapCut — jangan minta Veo menampilkan teks.
 
 - **🚫 Negative Prompt:**
@@ -1815,23 +6002,34 @@ Terakhir sebelum 12.12 — kasur busa tebal 10 cm, muat 3 orang, langsung pakai.
 ```
 
 ### Prompt 10 detik
-- **🧠 Konsep:** Showcase penutup campaign — angle: "PENUTUP: promo 12.12 kasur". Gaya: footage smartphone realistis (bukan avatar), tangan saja tanpa wajah, setting rumah Indonesia natural. Tujuan: menampilkan bukti produk berfungsi lalu mengarahkan ke keranjang kuning. Elemen AI hanya untuk mempercepat produksi — bentuk produk harus cocok dengan foto asli (pakai foto produk sebagai first frame di Flow).
+- **🎯 Fokus:** Fokus Penutup Promo 12.12
 
-- **⏱️ Durasi:** 10 detik · Beat: 0–3s hook visual + teks display muncul → 3–8s demo utama → 8–10s CTA singkat.
-Cara di Google Flow: generate clip 8 detik lalu Extend ±2 detik (atau sambung clip 6+4 di Scenebuilder). Aturan: satu gerakan kamera, satu aksi utama, mulai dan berakhir dengan clean.
+- **🎬 Petunjuk Visual:**
+• Petunjuk Visual Hook (0–2 detik): Rekam tangan menambahkan kasur ke keranjang belanja di layar HP; promo 12.12 terlihat.
 
-- **🎬 Visual (paste ke Flow):**
+- **🎙️ Voice Over (per segmen):**
+• 0–2 detik (Hook): "Promo 12.12 tinggal hitungan jam!"
+• 2–7 detik (Body): "Kasur busa 10 cm, muat 3 orang — harga promo tinggal di keranjang!"
+• 7–10 detik (CTA): "Terakhir sebelum 12.12 — checkout di keranjang kuning sekarang!"
+
+- **🧑 Talent:**
+talent = mamih close up.png seoran konten kreator hijabers yang ceria, energik dan meyakinkan mengenakan outfit kantoran
+
+- **📦 Produk & Spesifikasi:**
 ```
-Vertical 9:16, realistic handheld smartphone footage. The thick foam mattress is fully made up with neat pillows and a folded blanket; two hands smooth the final corner of the bedsheet in a satisfying finishing gesture. Camera: medium wide shot, slow push-in to the smoothing hands. Golden hour light through the window, final-ready-to-sell mood. Fabric smoothing sounds, gentle room ambience. No music, no text, no visible faces. Super realistic: vertical 9:16 shot on a modern smartphone with natural handheld micro-shake, authentic material textures, realistic indoor home lighting with subtle sensor noise, natural motion blur, slightly imperfect casual framing like a real customer video, true-to-life colors, no cinematic color grading, no letterbox.
+produk: Kasur Busa 180x140x10cm
+Spesifikasi
+-Ukuran: 180 x 140 x 10 cm
+-Tebal Busa: 10 cm
+-Kapasitas: muat 3 orang
+-Rangka: Tanpa rangka (langsung pakai)
+-Material: Busa padat, tanpa pegas
+-Pemakaian: Langsung pakai, tanpa perakitan
 ```
 
-- **🎙️ Voice Over:**
-Gaya suara: wanita, santai, tempo sedikit cepat, ramah — seperti teman sendiri yang merekomendasikan. Rekam sendiri atau pakai TTS di CapCut (jangan minta Veo membuat suara). Teks siap baca:
-"Terakhir sebelum 12.12 — kasur busa tebal 10 cm, muat 3 orang, langsung pakai. Harga promo tinggal di keranjang kuning."
-
-- **✏️ Display Text:**
-Hook (0–3 detik, teks besar tebal, tengah-atas, warna kontras): "PENUTUP SEBELUM 12.12"
-CTA (2 detik terakhir, panah ke bawah): "TERAKHIR SEBELUM 12.12 — KERANJANG ↓"
+- **✏️ Display Text (untuk CapCut):**
+Hook (0–2 detik, teks besar tebal, tengah-atas, warna kontras): "PENUTUP SEBELUM 12.12"
+CTA (3 detik terakhir, panah ke bawah): "TERAKHIR SEBELUM 12.12 — KERANJANG ↓"
 Catatan: tulis sebagai overlay di CapCut — jangan minta Veo menampilkan teks.
 
 - **🚫 Negative Prompt:**
@@ -1841,23 +6039,35 @@ cartoon, anime, 3D CGI render, plastic mannequin look, oversaturated colors, art
 
 
 ### Prompt 15 detik
-- **🧠 Konsep:** Showcase penutup campaign — angle: "PENUTUP: promo 12.12 kasur". Gaya: footage smartphone realistis (bukan avatar), tangan saja tanpa wajah, setting rumah Indonesia natural. Tujuan: menampilkan bukti produk berfungsi lalu mengarahkan ke keranjang kuning. Elemen AI hanya untuk mempercepat produksi — bentuk produk harus cocok dengan foto asli (pakai foto produk sebagai first frame di Flow).
+- **🎯 Fokus:** Fokus Penutup Promo 12.12
 
-- **⏱️ Durasi:** 15 detik · Beat: 0–3s hook visual + teks display → 3–9s demo utama → 9–13s detail/bukti tambahan → 13–15s CTA.
-Cara di Google Flow: generate clip 8 detik lalu Extend dua kali (atau sambung clip 8+6 di Scenebuilder). Kalau generate terpisah, potong dan sambung setelah beat kedua — jeda antar clip dibuat natural.
+- **🎬 Petunjuk Visual:**
+• Petunjuk Visual Hook (0–2 detik): Rekam tangan menambahkan kasur ke keranjang belanja di layar HP; promo 12.12 terlihat.
+• Petunjuk Visual Body (2–12 detik): Kamera tilt ke layar HP menampilkan promo; tangan menekan tombol checkout.
 
-- **🎬 Visual (paste ke Flow):**
+- **🎙️ Voice Over (per segmen):**
+• 0–2 detik (Hook): "Promo 12.12 tinggal hitungan jam!"
+• 2–12 detik (Body): "Kasur busa tebal 10 cm, muat 3 orang, langsung pakai. Harga promo 12.12 tinggal hari ini — jangan kelewatan!"
+• 12–15 detik (CTA): "Terakhir sebelum 12.12 — checkout di keranjang kuning sekarang!"
+
+- **🧑 Talent:**
+talent = mamih close up.png seoran konten kreator hijabers yang ceria, energik dan meyakinkan mengenakan outfit kantoran
+
+- **📦 Produk & Spesifikasi:**
 ```
-Vertical 9:16, realistic handheld smartphone footage. The thick foam mattress is fully made up with neat pillows and a folded blanket; two hands smooth the final corner of the bedsheet, then the camera pulls back to reveal the entire cozy bedroom scene as a hand gives a small wave toward the camera. Camera: medium wide shot, slow push-in to the smoothing hands, smooth pull-back to full room reveal. Golden hour light, final-ready-to-sell mood. Fabric smoothing, gentle ambience, soft wave swish. No music, no text, no visible faces. Super realistic: vertical 9:16 shot on a modern smartphone with natural handheld micro-shake, authentic material textures, realistic indoor home lighting with subtle sensor noise, natural motion blur, slightly imperfect casual framing like a real customer video, true-to-life colors, no cinematic color grading, no letterbox.
+produk: Kasur Busa 180x140x10cm
+Spesifikasi
+-Ukuran: 180 x 140 x 10 cm
+-Tebal Busa: 10 cm
+-Kapasitas: muat 3 orang
+-Rangka: Tanpa rangka (langsung pakai)
+-Material: Busa padat, tanpa pegas
+-Pemakaian: Langsung pakai, tanpa perakitan
 ```
 
-- **🎙️ Voice Over:**
-Gaya suara: wanita, santai, tempo sedikit cepat, ramah — seperti teman sendiri yang merekomendasikan. Rekam sendiri atau pakai TTS di CapCut (jangan minta Veo membuat suara). Teks siap baca:
-"Terakhir sebelum 12.12 — kasur busa tebal 10 cm, muat 3 orang, langsung pakai. Harga promo tinggal di keranjang kuning. Jangan kelewatan, stok menipis menjelang hari H."
-
-- **✏️ Display Text:**
-Hook (0–3 detik, teks besar tebal, tengah-atas, warna kontras): "PENUTUP SEBELUM 12.12"
-CTA (2 detik terakhir, panah ke bawah): "TERAKHIR SEBELUM 12.12 — KERANJANG ↓"
+- **✏️ Display Text (untuk CapCut):**
+Hook (0–2 detik, teks besar tebal, tengah-atas, warna kontras): "PENUTUP SEBELUM 12.12"
+CTA (3 detik terakhir, panah ke bawah): "TERAKHIR SEBELUM 12.12 — KERANJANG ↓"
 Catatan: tulis sebagai overlay di CapCut — jangan minta Veo menampilkan teks.
 
 - **🚫 Negative Prompt:**
