@@ -1853,7 +1853,7 @@ Vertical 9:16, realistic handheld smartphone footage. The thick foam mattress is
 
 - **🎙️ Voice Over:**
 Gaya suara: wanita, santai, tempo sedikit cepat, ramah — seperti teman sendiri yang merekomendasikan. Rekam sendiri atau pakai TTS di CapCut (jangan minta Veo membuat suara). Teks siap baca:
-"Terakhir sebelum 12.12 — kasur busa tebal 10 cm, muat 3 orang, langsung pakai. Harga promo tinggal di keranjang kuning. Harga promo tinggal di keranjang kuning — jangan kelewatan."
+"Terakhir sebelum 12.12 — kasur busa tebal 10 cm, muat 3 orang, langsung pakai. Harga promo tinggal di keranjang kuning. Jangan kelewatan, stok menipis menjelang hari H."
 
 - **✏️ Display Text:**
 Hook (0–3 detik, teks besar tebal, tengah-atas, warna kontras): "PENUTUP SEBELUM 12.12"
