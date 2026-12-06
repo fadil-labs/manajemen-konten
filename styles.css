@@ -317,6 +317,46 @@ main { padding: 14px; max-width: 1000px; margin: 0 auto; }
 .info-box p { margin-bottom: 8px; }
 .info-box b { color: var(--text); }
 
+/* PROMPT DETAILS */
+.prompt-box {
+  background: var(--card2);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  margin-top: 8px;
+  overflow: hidden;
+}
+.prompt-box summary {
+  cursor: pointer;
+  padding: 10px 12px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--accent2);
+  user-select: none;
+  list-style: none;
+}
+.prompt-box summary::before { content: "▸ "; }
+.prompt-box[open] summary::before { content: "▾ "; }
+.prompt-box summary::-webkit-details-marker { display: none; }
+.pfields { display: flex; flex-direction: column; gap: 8px; padding: 0 12px 10px; }
+.pfield { border: 1px solid #262b35; border-radius: 9px; padding: 9px 11px; background: #14171d; }
+.pfield-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.pfield-head span { font-size: 12.5px; font-weight: 700; color: var(--blue); }
+.pfield-body {
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: #c6ccd8;
+  word-break: break-word;
+  white-space: normal;
+}
+.btn.mini { padding: 4px 9px; font-size: 11.5px; border-radius: 7px; }
+.prompt-box > .btn.copy { margin: 0 12px 12px; }
+
 /* TOAST */
 .toast {
   position: fixed;

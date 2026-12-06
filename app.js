@@ -79,6 +79,39 @@
   }
 
   /* ---------- STUDIO ---------- */
+  const PROMPT_LABELS = {
+    konsep: '🧠 Konsep Konten AI',
+    durasi: '⏱️ Petunjuk Durasi',
+    visual: '🎬 Petunjuk Visual (paste ke Google Flow)',
+    voiceover: '🎙️ Petunjuk Voice Over',
+    displayText: '✏️ Petunjuk Display Text',
+    negative: '🚫 Negative Prompt',
+  };
+
+  function fullPrompt(p) {
+    return Object.entries(PROMPT_LABELS)
+      .map(([k, label]) => `${label}:\n${p[k]}`)
+      .join('\n\n———\n\n');
+  }
+
+  function promptDetails(item, key, title) {
+    const p = item[key];
+    const fields = Object.entries(PROMPT_LABELS).map(([k, label]) => `
+      <div class="pfield">
+        <div class="pfield-head">
+          <span>${label}</span>
+          <button class="btn copy mini" data-copy="field" data-id="${item.id}" data-key="${key}" data-field="${k}">📋 Salin</button>
+        </div>
+        <div class="pfield-body">${escapeHtml(p[k]).replace(/\n/g, '<br>')}</div>
+      </div>`).join('');
+    return `
+      <details class="prompt-box">
+        <summary>${title}</summary>
+        <div class="pfields">${fields}</div>
+        <button class="btn copy" data-copy="${key}full" data-id="${item.id}">📋 Salin semua bagian sekaligus</button>
+      </details>`;
+  }
+
   function itemCard(item) {
     const st = statusOf(item.id);
     const stInfo = STATUS[st];
@@ -100,9 +133,9 @@
         </div>
         <div class="btn-row">
           <button class="btn copy" data-copy="caption" data-id="${item.id}">📋 Salin Caption</button>
-          <button class="btn copy" data-copy="p10" data-id="${item.id}">🤖 Prompt 10s</button>
-          <button class="btn copy" data-copy="p15" data-id="${item.id}">🤖 Prompt 15s</button>
         </div>
+        ${promptDetails(item, 'prompt10', '🤖 Prompt 10 Detik — lengkap (6 bagian)')}
+        ${promptDetails(item, 'prompt15', '🤖 Prompt 15 Detik — lengkap (6 bagian)')}
       </div>`;
   }
 
@@ -250,8 +283,12 @@
       if (!item) return;
       const kind = btn.dataset.copy;
       if (kind === 'caption') copyText(fullCaption(item), 'Caption #' + item.id + ' tersalin!');
-      if (kind === 'p10') copyText(item.prompt10, 'Prompt 10 detik #' + item.id + ' tersalin!');
-      if (kind === 'p15') copyText(item.prompt15, 'Prompt 15 detik #' + item.id + ' tersalin!');
+      if (kind === 'p10' || kind === 'prompt10full') copyText(fullPrompt(item.prompt10), 'Prompt 10 detik #' + item.id + ' (6 bagian) tersalin!');
+      if (kind === 'p15' || kind === 'prompt15full') copyText(fullPrompt(item.prompt15), 'Prompt 15 detik #' + item.id + ' (6 bagian) tersalin!');
+      if (kind === 'field') {
+        const p = item[btn.dataset.key];
+        copyText(p[btn.dataset.field], PROMPT_LABELS[btn.dataset.field].replace(/^\S+\s/, '') + ' #' + item.id + ' tersalin!');
+      }
     });
 
     document.body.addEventListener('change', (e) => {
