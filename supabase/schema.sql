@@ -217,6 +217,56 @@ create policy katalog_ocr_tulis on katalog_ocr for insert to anon
   with check (coalesce(current_setting('request.headers', true)::json ->> 'x-tulis', '') = '03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4');
 
 -- ============================================================================
+-- ALUR PRODUK (migrasi produk_alur_pipeline)
+-- Menyimpan bukti per produk: link afiliasi, harga & komisi riil dari layar,
+-- dan tahap pipeline. Tanpa baris di sini, produk tetap "peluang" saja.
+-- ============================================================================
+create table if not exists produk_alur (
+  kunci           text primary key,          -- r01..r18 (kunci riset)
+  tahap           text not null default 'peluang'
+                  check (tahap in ('peluang','dicek','dikatalogkan','siap','tayang')),
+  link_produk     text,
+  harga_riil      numeric,
+  komisi_riil     numeric,
+  komisi_pct_riil numeric,
+  jumlah_pesaing  integer,
+  seller_iklan    boolean,
+  catatan         text,
+  dicek_pada      timestamptz,
+  updated_at      timestamptz not null default now()
+);
+
+create index if not exists idx_produk_alur_tahap on produk_alur (tahap);
+
+-- setiap update menyegarkan updated_at, tanpa perlu diisi aplikasi
+create or replace function public.tandai_ubah_alur()
+returns trigger language plpgsql as $$
+begin
+  new.updated_at := now();
+  return new;
+end;
+$$;
+
+drop trigger if exists trg_produk_alur_ubah on produk_alur;
+create trigger trg_produk_alur_ubah
+  before update on produk_alur
+  for each row execute function public.tandai_ubah_alur();
+
+alter table produk_alur enable row level security;
+
+drop policy if exists produk_alur_baca on produk_alur;
+create policy produk_alur_baca on produk_alur for select to anon using (true);
+drop policy if exists produk_alur_tulis on produk_alur;
+create policy produk_alur_tulis on produk_alur for insert to anon
+  with check (coalesce(current_setting('request.headers', true)::json ->> 'x-tulis', '') = '03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4');
+drop policy if exists produk_alur_ubah on produk_alur;
+create policy produk_alur_ubah on produk_alur for update to anon
+  using (coalesce(current_setting('request.headers', true)::json ->> 'x-tulis', '') = '03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4');
+
+grant select on produk_alur to anon;
+
+-- ============================================================================
+;
 -- GANTI PIN: satu panggilan, semua policy ikut berubah
 --   echo -n "kontenops:PINBARU" | sha256sum
 --   select public.ganti_hash_tulis('<hash 64 karakter>');
@@ -236,7 +286,7 @@ begin
 
   foreach tabel in array array[
     'produk','reward_harian','gmv_harian','aliran_pendapatan',
-    'konten','verifikasi_produk','prompt_video','katalog_ocr'
+    'konten','verifikasi_produk','prompt_video','katalog_ocr','produk_alur'
   ]
   loop
     execute format(

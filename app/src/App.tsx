@@ -31,7 +31,7 @@ type Page = 'ringkasan' | 'pendapatan' | 'riset' | 'katalog' | 'studio' | 'jadwa
 const nav: { id: Page; label: string; icon: string; badge?: string }[] = [
   { id: 'ringkasan', label: 'Ringkasan', icon: 'grid' },
   { id: 'pendapatan', label: 'Pendapatan', icon: 'wallet' },
-  { id: 'riset', label: 'Riset Produk', icon: 'search', badge: `${peluangBerskor2.filter((p) => p.tier !== 'pelengkap').length}` },
+  { id: 'riset', label: 'Riset Produk', icon: 'search', badge: `${peluangBerskor2.filter((p) => p.tier === 'inti').length} inti` },
   { id: 'katalog', label: 'Katalog & Tarif', icon: 'tag', badge: `${katalog.length}` },
   { id: 'studio', label: 'Studio Video', icon: 'film', badge: `${promptVideo.length}` },
   { id: 'jadwal', label: 'Jadwal Upload', icon: 'calendar', badge: '4/hari' },
@@ -102,8 +102,15 @@ export default function App() {
   const [dbPanel, setDbPanel] = useState(false)
 
   useEffect(() => {
-    const hash = window.location.hash.replace('#', '') as Page
-    if (nav.some((n) => n.id === hash)) setPage(hash)
+    const baca = () => {
+      const hash = window.location.hash.replace('#', '') as Page
+      if (nav.some((n) => n.id === hash)) setPage(hash)
+    }
+    baca()
+    // halaman lain mengubah hash untuk pindah menu (mis. Alur → Katalog),
+    // jadi perubahan hash harus didengarkan, bukan hanya dibaca sekali.
+    window.addEventListener('hashchange', baca)
+    return () => window.removeEventListener('hashchange', baca)
   }, [])
 
   const go = (p: Page) => {
@@ -240,7 +247,7 @@ export default function App() {
           {page === 'riset' && <RisetProduk onStudio={bukaStudio} />}
           {page === 'katalog' && <Katalog />}
           {page === 'studio' && <StudioVideo focusSku={focusSku} />}
-          {page === 'jadwal' && <Jadwal />}
+          {page === 'jadwal' && <Jadwal onStudio={bukaStudio} />}
           {page === 'input' && <InputData />}
           {page === 'konten' && <Konten />}
         </main>

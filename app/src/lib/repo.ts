@@ -369,3 +369,50 @@ export async function tandaiTayang(baris: {
 // ------------------------------------------------------------- mesin cuci
 /** data kontradiksi (juara tayangan, nol GMV) — tidak ikut tabel GMV normal */
 export const mesinCuci = mcuciSeed
+
+// ------------------------------------------------------------ alur produk
+/**
+ * Alur produk: menyimpan link affiliate + tarif hasil verifikasi manual per
+ * peluang riset (r01..r18). Tanpa tabel ini, hasil riset hanya bisa dibaca —
+ * tidak bisa dikerjakan.
+ */
+export interface AlurRow {
+  kunci: string
+  tahap?: string | null
+  link_produk?: string | null
+  harga_riil?: number | null
+  komisi_riil?: number | null
+  komisi_pct_riil?: number | null
+  jumlah_pesaing?: number | null
+  seller_iklan?: boolean | null
+  catatan?: string | null
+  dicek_pada?: string | null
+}
+
+export async function muatAlurProduk(): Promise<AlurRow[]> {
+  const c = db()
+  if (!c) return []
+  const { data, error } = await c
+    .from('produk_alur')
+    .select('kunci,tahap,link_produk,harga_riil,komisi_riil,komisi_pct_riil,jumlah_pesaing,seller_iklan,catatan,dicek_pada')
+    .limit(200)
+  if (error) {
+    // tabel belum dimigrasi → jangan gagalkan seluruh aplikasi
+    if (/does not exist|42P01|schema cache/i.test(error.message)) return []
+    throw error
+  }
+  return (data ?? []) as AlurRow[]
+}
+
+export async function simpanAlurProduk(baris: AlurRow) {
+  const { c, opsi } = await klienTulis()
+  const { error } = await c.from('produk_alur').upsert(
+    {
+      ...baris,
+      updated_at: new Date().toISOString(),
+    } as never,
+    { onConflict: 'kunci', ...opsi } as never,
+  )
+  if (error) throw error
+  return true
+}

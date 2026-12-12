@@ -9,7 +9,16 @@ import {
   type RewardHarian,
 } from '../data/seed'
 import { dbAktif, pesanError } from './db'
-import { muatAliran, muatGmv, muatKonten, muatReward, type KontenRow, type SumberData } from './repo'
+import {
+  muatAliran,
+  muatAlurProduk,
+  muatGmv,
+  muatKonten,
+  muatReward,
+  type AlurRow,
+  type KontenRow,
+  type SumberData,
+} from './repo'
 
 export type StatusDb = 'lokal' | 'memuat' | 'siap' | 'gagal'
 
@@ -140,4 +149,39 @@ export function turunan(reward: RewardHarian[], gmv: GmvProduk[]) {
     gmvPer1000: (totalGmv / totalTayangan) * 1000,
     tayanganPerUnit: totalUnit ? totalTayangan / totalUnit : 0,
   }
+}
+
+/**
+ * Alur produk (link affiliate + tarif verifikasi).
+ *
+ * Dipisah dari DataProvider utama karena tabelnya boleh belum ada (migrasi
+ * belum dijalankan) — aplikasi harus tetap jalan dengan data turunan saja.
+ */
+export function useAlur() {
+  const [baris, setBaris] = useState<AlurRow[]>([])
+  const [memuat, setMemuat] = useState(true)
+  const [galat, setGalat] = useState<string | null>(null)
+
+  const muat = useCallback(async () => {
+    if (!dbAktif()) {
+      setMemuat(false)
+      return
+    }
+    setMemuat(true)
+    try {
+      const d = await muatAlurProduk()
+      setBaris(d)
+      setGalat(null)
+    } catch (e) {
+      setGalat(pesanError(e))
+    } finally {
+      setMemuat(false)
+    }
+  }, [])
+
+  useEffect(() => {
+    void muat()
+  }, [muat])
+
+  return { baris, memuat, galat, muatUlang: muat }
 }

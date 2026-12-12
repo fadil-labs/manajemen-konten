@@ -14,12 +14,19 @@ import { minggu, produkRencana, alokasiSlot, ditunda, SLOT_MINGGUAN, cekRealisti
 import { promptVideo, promptUntuk, skuKeId } from '../data/prompts'
 import { rp, rpShort, nf } from '../lib/format'
 import { Badge, Panel, Td, Th } from '../components/ui'
+import { bangunAlur, ringkasAlur, langkahPakai, katalogTanpaPeluang, type AlurProduk } from '../data/alurProduk'
+import { useAlur } from '../lib/data'
+import { simpanAlurProduk } from '../lib/repo'
+import { pesanError } from '../lib/db'
+import { sesiTulis } from '../lib/tulis'
+import { TahapBar, TahapChip, LangkahList, FormVerifikasi, TarifRingkas, ProgresTahap } from '../components/AlurProduk'
 
 const pesaingTone: Record<Pesaing, 'ok' | 'warn' | 'bad'> = { sedikit: 'ok', sedang: 'warn', banyak: 'bad' }
 
-type Tab = 'peluang' | 'kandidat' | 'rencana' | 'sumber'
+type Tab = 'alur' | 'peluang' | 'kandidat' | 'rencana' | 'sumber'
 
 const tabLabel: { id: Tab; label: string; sub: string }[] = [
+  { id: 'alur', label: 'Alur kerja', sub: '6 langkah + progres per produk' },
   { id: 'peluang', label: 'Peluang baru', sub: `${peluangBerskor2.length} produk · riset 12 Des` },
   { id: 'kandidat', label: 'Kandidat lama', sub: `${kandidatBerskor.length} produk` },
   { id: 'rencana', label: 'Rencana 4 pekan', sub: '15 Des – 11 Jan' },
@@ -40,10 +47,9 @@ const statusMeta = {
 
 export default function RisetProduk({
   onStudio,
-  tabAwal = 'peluang',
+  tabAwal = 'alur',
 }: {
   onStudio: (sku: string) => void
-  /** dipakai untuk uji render; di app selalu default 'peluang' */
   tabAwal?: Tab
 }) {
   const [tab, setTab] = useState<Tab>(tabAwal)
@@ -78,6 +84,7 @@ export default function RisetProduk({
         ))}
       </div>
 
+      {tab === 'alur' && <TabAlur onStudio={onStudio} onTab={(t) => setTab(t)} />}
       {tab === 'peluang' && <TabPeluang onStudio={onStudio} />}
       {tab === 'kandidat' && <TabKandidat onStudio={onStudio} />}
       {tab === 'rencana' && <TabRencana onStudio={onStudio} />}
@@ -724,6 +731,264 @@ function TabSumber() {
           angkanya berbeda, angka Andalah yang benar — bukan angka di halaman ini.
         </p>
       </div>
+    </div>
+  )
+}
+
+/* ==================================================================== ALUR */
+
+function TabAlur({
+  onStudio,
+  onTab,
+}: {
+  onStudio: (sku: string) => void
+  onTab: (t: 'peluang' | 'kandidat' | 'rencana') => void
+}) {
+  const { baris, memuat, galat, muatUlang } = useAlur()
+  const [buka, setBuka] = useState<string | null>(null)
+  const [verif, setVerif] = useState<string | null>(null)
+  const [pesan, setPesan] = useState<{ t: 'ok' | 'err'; m: string } | null>(null)
+
+  const alur = useMemo(
+    () =>
+      bangunAlur(
+        baris.map((b) => ({
+          kunci: b.kunci,
+          tahap: (b.tahap as AlurProduk['tahap']) ?? undefined,
+          linkProduk: b.link_produk ?? null,
+          hargaRiil: b.harga_riil ?? null,
+          komisiRiil: b.komisi_riil ?? null,
+          komisiPctRiil: b.komisi_pct_riil ?? null,
+          jumlahPesaing: b.jumlah_pesaing ?? null,
+          sellerIklan: b.seller_iklan ?? null,
+          dicekPada: b.dicek_pada ?? null,
+        })),
+        [],
+      ),
+    [baris],
+  )
+  const ringkas = ringkasAlur(alur)
+  const tanpaPeluang = katalogTanpaPeluang()
+  const bisaTulis = sesiTulis()
+
+  const simpanVerifikasi = async (
+    a: AlurProduk,
+    d: { linkProduk: string; harga: number; komisi: number; pesaing?: number; catatan?: string },
+  ) => {
+    if (!bisaTulis) throw new Error('Butuh PIN untuk menyimpan (menu Sambung database).')
+    const pct = Number(((d.komisi / d.harga) * 100).toFixed(2))
+    await simpanAlurProduk({
+      kunci: a.kunci,
+      tahap: a.tahap === 'peluang' ? 'dicek' : a.tahap,
+      link_produk: d.linkProduk,
+      harga_riil: d.harga,
+      komisi_riil: d.komisi,
+      komisi_pct_riil: pct,
+      jumlah_pesaing: d.pesaing ?? null,
+      catatan: d.catatan ?? null,
+      dicek_pada: new Date().toISOString(),
+    })
+    await muatUlang()
+    setVerif(null)
+    setPesan({ t: 'ok', m: `${a.nama.slice(0, 30)} diverifikasi · tarif ${pct}% = ${rp(d.komisi)}` })
+  }
+
+  const ke = (tujuan: NonNullable<AlurProduk['langkah'][number]['ke']>, arg?: string, kunci?: string) => {
+    if (tujuan === 'verifikasi' && kunci) {
+      setVerif(kunci)
+      setBuka(kunci)
+      return
+    }
+    if (tujuan === 'studio' && arg) {
+      onStudio(arg)
+      return
+    }
+    if (tujuan === 'katalog') {
+      window.location.hash = 'katalog'
+      return
+    }
+    if (tujuan === 'jadwal') {
+      window.location.hash = 'jadwal'
+    }
+  }
+
+  return (
+    <div className="space-y-4">
+      {pesan && (
+        <div
+          className={`flex items-center gap-2 rounded-xl border px-3 py-2 text-[11.5px] ${
+            pesan.t === 'ok'
+              ? 'border-brand/25 bg-brand/[0.07] text-brand'
+              : 'border-rose/30 bg-rose/[0.07] text-rose'
+          }`}
+        >
+          <span>{pesan.t === 'ok' ? '✓' : '!'}</span>
+          <span className="flex-1">{pesan.m}</span>
+          <button className="text-mute2 hover:text-slate-200" onClick={() => setPesan(null)}>
+            ✕
+          </button>
+        </div>
+      )}
+
+      {/* panduan */}
+      <Panel
+        title="Enam langkah dari peluang sampai tayang"
+        sub="Setiap tahap punya satu bukti wajib — tombol berikutnya tidak muncul sebelum buktinya ada"
+        right={<Badge tone={memuat ? 'mute' : galat ? 'bad' : 'ok'}>{memuat ? 'memuat…' : galat ? 'db gagal' : 'siap'}</Badge>}
+      >
+        <div className="grid gap-2 md:grid-cols-2 xl:grid-cols-3">
+          {langkahPakai.map((l) => (
+            <div key={l.no} className="rounded-xl border border-white/[0.07] bg-ink-900/40 px-3 py-2.5">
+              <div className="flex items-center gap-2">
+                <span className="num grid h-5 w-5 place-items-center rounded bg-brand/12 text-[10px] font-bold text-brand">
+                  {l.no}
+                </span>
+                <span className="text-[11.5px] font-semibold text-slate-100">{l.judul}</span>
+              </div>
+              <div className="mt-1 text-[10px] text-brand-2">{l.di}</div>
+              <div className="text-[10.5px] leading-snug text-mute">{l.hasil}</div>
+              <div className="mt-1 text-[9.5px] leading-snug text-mute2">{l.catatan}</div>
+              <button
+                className="btn-ghost mt-2 !px-0 !py-0 !text-[10px] !text-brand-2"
+                onClick={() => {
+                  if (l.ke.tab && l.ke.tab !== 'alur') {
+                    onTab(l.ke.tab)
+                    window.scrollTo({ top: 0, behavior: 'smooth' })
+                    return
+                  }
+                  if (l.ke.halaman === 'studio') {
+                    const siap = alur.find((a) => a.sku && a.promptIds.length && a.tahap !== 'tayang')
+                    if (siap?.sku) onStudio(siap.sku)
+                    else setPesan({ t: 'err', m: 'Belum ada produk siap. Verifikasi dulu di tab Alur kerja.' })
+                    return
+                  }
+                  window.location.hash = l.ke.halaman!
+                }}
+              >
+                buka {l.ke.tab ? 'tab' : l.ke.halaman === 'studio' ? 'Studio' : l.ke.halaman} →
+              </button>
+            </div>
+          ))}
+        </div>
+        <div className="mt-3 rounded-lg border border-white/[0.06] bg-ink-950/40 px-3 py-2 text-[10.5px] leading-relaxed text-mute2">
+          Tidak ada langkah yang boleh dilompati. Konsekuensinya: produk yang link & tarifnya belum Anda buka
+          <span className="text-slate-200"> tidak akan pernah </span>muncul di Jadwal Upload — karena tidak mungkin
+          dibuat konten dari produk yang belum punya harga.
+        </div>
+      </Panel>
+
+      <Panel title="Progres per tahap" sub="Angka ini jujur: yang belum dikerjakan akan tetap di kolom kiri">
+        <ProgresTahap alur={alur} />
+        <div className="mt-3 flex flex-wrap items-center gap-2 text-[11px]">
+          <span className="text-mute">
+            <span className="num font-bold text-slate-100">{ringkas.selesai}</span> dari {ringkas.total} produk sudah tayang
+          </span>
+          <span className="text-mute2">·</span>
+          <span className="text-amber">
+            {ringkas.intiTertinggal.length} produk tier inti belum tayang
+          </span>
+          {galat && (
+            <>
+              <span className="text-mute2">·</span>
+              <span className="text-rose">{pesanError(galat)}</span>
+            </>
+          )}
+        </div>
+      </Panel>
+
+      {/* daftar produk */}
+      <div className="space-y-2">
+        {alur.map((a) => {
+          const terbuka = buka === a.kunci
+          return (
+            <div key={a.kunci} className="panel overflow-hidden">
+              <button
+                onClick={() => setBuka(terbuka ? null : a.kunci)}
+                className="w-full px-4 py-3 text-left transition-colors hover:bg-white/[0.022]"
+              >
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="num text-[13px] font-bold text-brand">{a.skor}</span>
+                  <span className="text-[12px] font-semibold text-slate-100">{a.nama}</span>
+                  <TahapChip tahap={a.tahap} />
+                  {a.kejanggalan?.map((k) => (
+                    <Badge key={k} tone="bad">
+                      {k}
+                    </Badge>
+                  ))}
+                  <span className="ml-auto text-[10px] text-mute2">{terbuka ? '▲' : '▼'}</span>
+                </div>
+                <div className="mt-1.5">
+                  <TahapBar tahap={a.tahap} />
+                </div>
+                <div className="mt-1.5">
+                  <TarifRingkas alur={a} />
+                </div>
+              </button>
+
+              {terbuka && (
+                <div className="space-y-3 border-t border-white/[0.06] px-4 py-3">
+                  <LangkahList alur={a} onKe={ke} />
+
+                  {verif === a.kunci && (
+                    <FormVerifikasi
+                      alur={a}
+                      simpan={(d) => simpanVerifikasi(a, d)}
+                      onSelesai={() => setPesan({ t: 'ok', m: 'Verifikasi tersimpan.' })}
+                    />
+                  )}
+
+                  <div className="flex flex-wrap gap-2 border-t border-white/[0.06] pt-2.5">
+                    {a.sku && (
+                      <button className="btn !px-2.5 !py-1 !text-[10.5px]" onClick={() => onStudio(a.sku!)}>
+                        Buka {a.promptIds.length} prompt →
+                      </button>
+                    )}
+                    <button
+                      className="btn !px-2.5 !py-1 !text-[10.5px]"
+                      onClick={() => {
+                        window.location.hash = 'katalog'
+                      }}
+                    >
+                      Buka katalog
+                    </button>
+                    <button
+                      className="btn !px-2.5 !py-1 !text-[10.5px]"
+                      onClick={() => {
+                        window.location.hash = 'jadwal'
+                      }}
+                    >
+                      Ambil slot di jadwal
+                    </button>
+                    {!a.linkProduk && (
+                      <span className="self-center text-[10px] text-amber">
+                        Link produk belum ada — isi lewat “Verifikasi”
+                      </span>
+                    )}
+                  </div>
+                </div>
+              )}
+            </div>
+          )
+        })}
+      </div>
+
+      <Panel
+        title={`Audit: ${tanpaPeluang.length} produk katalog tanpa peluang riset`}
+        sub="Bukan kesalahan — tapi tidak akan masuk jadwal wajib sampai dimasukkan ke riset"
+      >
+        <div className="flex flex-wrap gap-1.5">
+          {tanpaPeluang.map((k) => (
+            <span key={k.no} className="chip bg-white/[0.04] text-[10px] text-mute ring-1 ring-white/10">
+              #{k.no} {k.nama.slice(0, 26)} · {k.komisiPct}%
+            </span>
+          ))}
+        </div>
+        <p className="mt-2 text-[10.5px] leading-relaxed text-mute2">
+          Produk ini sudah punya tarif riil (dari screenshot) tapi belum terhubung ke peluang mana pun. Kalau Anda mau
+          memakainya di jadwal, tambahkan sebagai peluang baru di <span className="font-mono">risetPasar.ts</span> dan
+          pasangkan SKU-nya di <span className="font-mono">alurProduk.ts</span>.
+        </p>
+      </Panel>
     </div>
   )
 }
