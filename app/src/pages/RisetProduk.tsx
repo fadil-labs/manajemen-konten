@@ -224,7 +224,8 @@ function TabPeluang({ onStudio }: { onStudio: (sku: string) => void }) {
                       {rpShort(p.hargaMin)}–{rpShort(p.hargaMax)}
                     </span>
                     <span>
-                      komisi {p.komisiMinPct}–{p.komisiMaxPct}%
+                      komisi{' '}
+                      {p.komisiMinPct === p.komisiMaxPct ? `${p.komisiMinPct}%` : `${p.komisiMinPct}–${p.komisiMaxPct}%`}
                     </span>
                     <span className="text-brand">
                       {rp(p.komisiNominal)}/penjualan

@@ -177,3 +177,28 @@ punya sebulan penuh. Data bolong lebih baik daripada data karangan.
    Aplikasi nanti hanya mempercepat dan menganalisis apa yang sudah Anda mulai.
 4. **Jangan kejar otomasi.** Dengan 12–20 baris/hari, 2–3 menit manual mengalahkan 2 minggu membangun integrasi
    yang rapuh dan berisiko.
+
+---
+
+## 9. Tambahan 12 Des 2026 — jalur input keempat: riset pasar
+
+Setelah tarif riil masuk lewat Jalur 1 (screenshot "Produk show"), muncul kebutuhan baru:
+**mengisi daftar peluang yang belum dimiliki akun**. Ini jalur terpisah dan tidak menggantikan tiga jalur di atas.
+
+| Sumber data | Cara masuk | Tingkat keyakinan |
+|---|---|---|
+| Tarif riil produk sendiri | Jalur 1 (screenshot) → `src/data/katalog.ts` | **Terverifikasi** |
+| Benchmark pasar (komisi kategori, pertumbuhan kategori) | Riset manual → `src/data/risetPasar.ts`, tiap baris wajib punya `sumber` | **Benchmark** |
+| Produk kandidat baru (belum ada tarif) | `src/data/kandidat.ts` (k18–k25) | **Perlu dicek** |
+| Hasil penjualan nyata | Jalur 2 (tempel dari dashboard) | **Terverifikasi setelah tayang** |
+
+**Aturan yang dipakai di aplikasi:**
+1. Setiap peluang di `risetPasar.ts` punya `status` (`terverifikasi` / `benchmark` / `perlu-cek`) yang tampil sebagai
+   badge di UI. Angka benchmark tidak boleh tampil seolah tarif akun.
+2. Kalau sebuah peluang punya nomor baris `riil` yang menunjuk ke `katalog.ts`, komisi yang dipakai untuk skor
+   dihitung dari **rata-rata komisi rupiah riil** (`komisiAcuan()`), bukan dari titik tengah rentang pasar.
+3. Tidak ada GMV per produk di data riset. Skor sengaja tidak memakai GMV karena tidak ada sumber publik yang bisa
+   diverifikasi untuk pasar Indonesia — lihat `docs/08` §8.
+
+**Konsekuensi ke jalur input:** tidak ada. Jalur 1–3 tetap satu-satunya cara memasukkan angka riil.
+Riset hanya menentukan **produk apa yang layak dikejar lebih dulu**, bukan menggantikan pencatatan harian.

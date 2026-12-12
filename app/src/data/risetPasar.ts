@@ -563,9 +563,9 @@ export const temuanRiset: TemuanRiset[] = [
   },
   {
     judul: 'Kasur & kamar adalah kekuatan yang bisa diperlebar',
-    angka: '4 dari 18 peluang · nominal Rp54rb–251rb',
+    angka: '6 varian · Rp34rb–251rb per penjualan',
     isi:
-      'Empat varian kasur di tarif riil Anda punya rentang 5,44%–14,07%. Kategori kamar tumbuh paling cepat (CAGR 4,95%, Mordor) karena kamar jadi ruang kerja. Kalau Anda menambah 3 produk kamar (lemari plastik susun, penjepit seprai, rak sudut), satu video kamar bisa memuat 4 keranjang sekaligus — jumlah komisi per video naik tanpa menambah jam kerja.',
+      'Enam varian kasur di tarif riil Anda punya rentang 5,44%–14,11% (tertinggi Rp251.500, Inoac 180×200). Kategori kamar tumbuh paling cepat (CAGR 4,95%, Mordor) karena kamar jadi ruang kerja. Kalau Anda menambah 3 produk kamar (lemari plastik susun, penjepit seprai, rak sudut), satu video kamar bisa memuat 4 keranjang sekaligus — jumlah komisi per video naik tanpa menambah jam kerja.',
     nada: 'baik',
   },
   {
