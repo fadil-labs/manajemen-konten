@@ -3,13 +3,21 @@
 Aplikasi **KontenOps** + kumpulan riset untuk operasi konten TikTok Affiliate
 (12 akun · 18 brand · 29 SKU · 1.068 konten · reward terukur Rp 1,57 jt/30 hari).
 
-## Aplikasi (jalankan dulu ini)
+## Buka aplikasinya
+
+**Online:** https://manajemen-konten-two.vercel.app
+
+**Lokal:**
 
 ```bash
 cd app
 npm install
 npm run dev     # http://localhost:5173
 ```
+
+Data tersimpan di **Supabase** (project `kontenops`). Halaman bisa dibaca siapa pun,
+tapi menyimpan butuh PIN — **PIN awal `1234`**, segera ganti di halaman Input Data.
+Detail: `supabase/README.md`.
 
 **6 halaman:**
 
@@ -18,11 +26,13 @@ npm run dev     # http://localhost:5173
 | **Ringkasan** | Kontradiksi tayangan vs pendapatan, kurva reward baseline vs event, peluang teratas, keputusan yang menunggu |
 | **Pendapatan** | Reward 7/30/60 hari, peta 10 aliran (1 aktif), GMV per produk, jalur ke Rp 10 jt/bln, koreksi angka |
 | **Riset Produk** | 17 kandidat dengan filter komisi/harga/pesaing, skor peluang 0–100, margin per order, metode & verifikasi |
-| **Studio Video** | **10 prompt siap pakai** (10s & 15s): durasi, visual hook, petunjuk visual, display text, VO + prompt AI bahasa Inggris |
-| **Input Data** | Parser tempel clipboard **yang berfungsi**, form manual, reward harian, indikator kelengkapan |
+| **Studio Video** | **21 prompt siap pakai untuk 17 produk** (10s & 15s): durasi, visual hook, petunjuk visual, display text, VO + prompt AI bahasa Inggris |
+| **Input Data** | Parser tempel clipboard, form manual, reward harian — **tersimpan permanen ke Supabase**, indikator kelengkapan |
 | **Arsip Konten** | 1.068 konten, pelajaran dari arsip, produk dengan bukti pendapatan |
 
-Teknis: React 18 + TypeScript + Tailwind v4 + Vite. `npm run build` bersih (240 kB JS / 74 kB gzip).
+Teknis: React 18 + TypeScript + Tailwind v4 + Vite + Supabase. `npm run build` bersih
+(±141 kB app + 141 kB React + 232 kB Supabase, total 146 kB gzip). Tanpa koneksi database,
+aplikasi otomatis memakai data lampiran — tidak pernah kosong.
 
 ## Dokumen riset
 
@@ -36,6 +46,8 @@ Teknis: React 18 + TypeScript + Tailwind v4 + Vite. `npm run build` bersih (240 
 | `docs/06-strategi-data-input.md` | Batasan data & strategi input-first |
 | `docs/07-otomasi-data.md` | **Jawaban: bisakah data diambil otomatis?** (tidak — dan kenapa) |
 | `mockup/index.html` | Mockup statis awal (arsip) |
+| `supabase/schema.sql` | Skema yang terpasang: 7 tabel, RLS baca/tulis, 2 view, fungsi ganti PIN |
+| `supabase/README.md` | Catatan Supabase + Vercel: kredensial, keamanan, cara deploy |
 
 ## Tiga temuan utama
 

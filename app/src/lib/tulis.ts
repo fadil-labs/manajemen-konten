@@ -11,6 +11,12 @@
  * Catatan jujur: ini menahan iseng, bukan penyerang serius. Kalau nanti butuh
  * keamanan sebenarnya, aktifkan Supabase Auth + policy `to authenticated`,
  * lalu hapus gerbang ini. Jangan taruh rahasia sebenarnya di sini.
+ *
+ * PENTING — ganti PIN harus di dua tempat:
+ *  1. di sini (browser menyimpan hash baru), dan
+ *  2. di Supabase: `select public.ganti_hash_tulis('<hash_baru>');`
+ * Bila hanya (1), penyimpanan akan ditolak RLS dengan pesan izin.
+ * Lihat supabase/README.md.
  */
 const KUNCI_SIMPAN = 'kontenops.tulis.v1'
 const KUNCI_AKTIF = 'kontenops.tulis.aktif'
