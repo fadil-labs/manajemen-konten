@@ -39,6 +39,17 @@ export const kandidat: Kandidat[] = [
   { id: 'k15', kategori: 'Dapur', nama: 'SOSEKI Soy Milk Maker 1.0L', harga: 675400, komisiPct: 8, pesaing: 'sedikit', iklan: 'rendah', terbukti: true, catatan: 'GAGAL kriteria harga (di bawah Rp 700 rb). Margin negatif setelah biaya produksi.' },
   { id: 'k16', kategori: 'Kasur', nama: 'Kasur Busa Inoac D23 120x200', harga: 985000, komisiPct: 10, pesaing: 'banyak', iklan: 'sedang', terbukti: true, catatan: '848 suka (juara like) tapi komisi kecil & pesaing padat.' },
   { id: 'k17', kategori: 'TV & Audio', nama: 'COOCAA 32" HD Smart TV', harga: 1700000, komisiPct: 6, pesaing: 'sedang', iklan: 'rendah', terbukti: true, catatan: 'Sudah menghasilkan Rp 1,7 jt dengan iklan seller rendah.' },
+
+  // --- ditambahkan 12 Des 2026 dari riset pasar (lihat data/risetPasar.ts).
+  // Angka komisi = benchmark publik, bukan tarif akun. Cek ulang di app sebelum pakai.
+  { id: 'k18', kategori: 'Ruang Tamu', nama: 'DOOMIS Sofa 3 Seater', harga: 1430000, komisiPct: 15.5, pesaing: 'sedikit', iklan: 'rendah', catatan: 'Tarif tertinggi di tarif riil akun (15,50%) tapi belum punya konten. Aset ada, konten nol.' },
+  { id: 'k19', kategori: 'Kursi', nama: 'Kursi Kerja Ergonomis (VeloMax / sejenis)', harga: 870000, komisiPct: 8.55, pesaing: 'sedang', iklan: 'sedang', catatan: 'Masuk akal untuk bundle dengan meja GTGaming; pesaing mulai padat.' },
+  { id: 'k20', kategori: 'Dapur', nama: 'Rak Piring NAIBA 5 Susun', harga: 598000, komisiPct: 8.67, pesaing: 'sedikit', iklan: 'rendah', catatan: 'Pembelian wajib rumah baru (FLPP >270rb unit). Konten hitung waktu paling kuat.' },
+  { id: 'k21', kategori: 'Kebersihan', nama: 'Mesin Cuci Mini Portabel PANDAGOMA', harga: 308650, komisiPct: 15.37, pesaing: 'sedikit', iklan: 'rendah', catatan: 'Tarif tinggi tapi harga kecil → nominal Rp47rb. Perlu volume besar.' },
+  { id: 'k22', kategori: 'Penyimpanan', nama: 'Lemari Plastik Susun 4 Tingkat', harga: 420000, komisiPct: 11, pesaing: 'banyak', iklan: 'sedang', catatan: 'Benchmark publik. Paling mudah direkam, tapi retur plastik tipis tinggi.' },
+  { id: 'k23', kategori: 'Penyimpanan', nama: 'Rak Susun 4 Tingkat Beroda', harga: 120000, komisiPct: 15, pesaing: 'banyak', iklan: 'sedang', catatan: 'Benchmark. Komisi Rp18rb/unit → pelengkap keranjang, bukan konten utama.' },
+  { id: 'k24', kategori: 'Kebersihan', nama: 'Vacuum Kasur UV Portabel', harga: 430000, komisiPct: 9, pesaing: 'sedang', iklan: 'rendah', catatan: 'Benchmark. Pasangan langsung konten kasur; hindari klaim medis.' },
+  { id: 'k25', kategori: 'Dekorasi', nama: 'Lampu LED Sensor Gerak Kabinet', harga: 88000, komisiPct: 12, pesaing: 'banyak', iklan: 'rendah', catatan: 'Benchmark. Komisi Rp10rb/unit. Alat penarik audiens, bukan pendapatan.' },
 ]
 
 const pesaingBobot: Record<Pesaing, number> = { sedikit: 1.0, sedang: 0.55, banyak: 0.25 }

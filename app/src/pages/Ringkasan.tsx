@@ -192,7 +192,7 @@ export default function Ringkasan({
             sub="Lolos kriteria: komisi ≥5% · harga > Rp 700 rb · pesaing sedikit · seller beriklan"
             right={
               <button className="btn !py-1 !text-[11px]" onClick={() => onGo('riset')}>
-                Lihat 17 kandidat →
+                Lihat 25 kandidat →
               </button>
             }
             pad={false}

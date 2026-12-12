@@ -1,29 +1,51 @@
 import { useMemo, useState } from 'react'
 import { kandidatBerskor, type Pesaing } from '../data/kandidat'
-import { rp, rpShort } from '../lib/format'
+import {
+  peluangBerskor2,
+  statistikPeluang,
+  temuanRiset,
+  asumsi,
+  sumberRiset,
+  penjualanUntukTarget,
+  type Tier,
+} from '../data/risetPasar'
+import { minggu, produkRencana, alokasiSlot, ditunda, SLOT_MINGGUAN, cekRealistis } from '../data/rencanaRiset'
+import { promptVideo, promptUntuk, skuKeId } from '../data/prompts'
+import { rp, rpShort, nf } from '../lib/format'
 import { Badge, Panel, Td, Th } from '../components/ui'
-import { promptUntuk } from '../data/prompts'
 
 const pesaingTone: Record<Pesaing, 'ok' | 'warn' | 'bad'> = { sedikit: 'ok', sedang: 'warn', banyak: 'bad' }
 
-export default function RisetProduk({ onStudio }: { onStudio: (sku: string) => void }) {
-  const [minKomisi, setMinKomisi] = useState(5)
-  const [minHarga, setMinHarga] = useState(700000)
-  const [maksPesaing, setMaksPesaing] = useState<'semua' | 'sedang' | 'sedikit'>('semua')
-  const [sort, setSort] = useState<'skor' | 'komisi' | 'harga'>('skor')
+type Tab = 'peluang' | 'kandidat' | 'rencana' | 'sumber'
 
-  const hasil = useMemo(() => {
-    const urutPesaing: Record<Pesaing, number> = { sedikit: 0, sedang: 1, banyak: 2 }
-    const batas = maksPesaing === 'semua' ? 2 : maksPesaing === 'sedang' ? 1 : 0
-    return kandidatBerskor
-      .filter((k) => k.komisiPct >= minKomisi && k.harga >= minHarga && urutPesaing[k.pesaing] <= batas)
-      .sort((a, b) =>
-        sort === 'skor' ? b.skor - a.skor : sort === 'komisi' ? b.komisiRp - a.komisiRp : b.harga - a.harga,
-      )
-  }, [minKomisi, minHarga, maksPesaing, sort])
+const tabLabel: { id: Tab; label: string; sub: string }[] = [
+  { id: 'peluang', label: 'Peluang baru', sub: `${peluangBerskor2.length} produk · riset 12 Des` },
+  { id: 'kandidat', label: 'Kandidat lama', sub: `${kandidatBerskor.length} produk` },
+  { id: 'rencana', label: 'Rencana 4 pekan', sub: '15 Des – 11 Jan' },
+  { id: 'sumber', label: 'Sumber & metode', sub: `${sumberRiset.length} rujukan` },
+]
 
-  const totalKomisi = hasil.reduce((s, k) => s + k.komisiRp, 0)
-  const lolosSemua = kandidatBerskor.filter((k) => k.lolosKriteria && k.margin > 0).length
+const tierMeta: Record<Tier, { label: string; tone: 'ok' | 'info' | 'mute'; hint: string }> = {
+  inti: { label: 'inti', tone: 'ok', hint: 'konten utama, dapat slot' },
+  pendukung: { label: 'pendukung', tone: 'info', hint: 'uji 2 konten' },
+  pelengkap: { label: 'pelengkap', tone: 'mute', hint: 'isi keranjang saja' },
+}
+
+const statusMeta = {
+  terverifikasi: { label: 'tarif riil', tone: 'ok' as const },
+  benchmark: { label: 'benchmark', tone: 'warn' as const },
+  'perlu-cek': { label: 'perlu dicek', tone: 'bad' as const },
+}
+
+export default function RisetProduk({
+  onStudio,
+  tabAwal = 'peluang',
+}: {
+  onStudio: (sku: string) => void
+  /** dipakai untuk uji render; di app selalu default 'peluang' */
+  tabAwal?: Tab
+}) {
+  const [tab, setTab] = useState<Tab>(tabAwal)
 
   return (
     <div className="space-y-4">
@@ -31,17 +53,277 @@ export default function RisetProduk({ onStudio }: { onStudio: (sku: string) => v
         <div>
           <h1 className="text-[22px] font-semibold tracking-tight">Riset Produk</h1>
           <p className="mt-0.5 text-[12.5px] text-mute">
-            Kriteria Anda: komisi ≥5% · harga &gt; Rp 700 rb · pesaing sedikit · seller sedang beriklan
+            18 peluang satu niche (home &amp; living) · 16 prompt baru · rencana 4 pekan
           </p>
         </div>
-        <div className="ml-auto flex items-center gap-2">
-          <Badge tone="bad">⚠ komisi = benchmark kategori</Badge>
+        <div className="ml-auto flex flex-wrap items-center gap-2">
+          <Badge tone="info">riset 12 Des 2026</Badge>
+          <Badge tone="warn">angka pasar, bukan tarif akun</Badge>
         </div>
       </div>
 
+      <div className="flex flex-wrap gap-1.5 rounded-xl border border-white/[0.07] bg-ink-900/50 p-1">
+        {tabLabel.map((t) => (
+          <button
+            key={t.id}
+            onClick={() => setTab(t.id)}
+            className={`rounded-lg px-3 py-2 text-left transition ${
+              tab === t.id ? 'bg-brand/[0.12] text-brand ring-1 ring-brand/25' : 'text-mute hover:bg-white/[0.04]'
+            }`}
+          >
+            <div className="text-[12px] font-semibold">{t.label}</div>
+            <div className="text-[10px] opacity-70">{t.sub}</div>
+          </button>
+        ))}
+      </div>
+
+      {tab === 'peluang' && <TabPeluang onStudio={onStudio} />}
+      {tab === 'kandidat' && <TabKandidat onStudio={onStudio} />}
+      {tab === 'rencana' && <TabRencana onStudio={onStudio} />}
+      {tab === 'sumber' && <TabSumber />}
+    </div>
+  )
+}
+
+/* ================================================================== PELUANG */
+
+function TabPeluang({ onStudio }: { onStudio: (sku: string) => void }) {
+  const [filterTier, setFilterTier] = useState<'semua' | Tier>('semua')
+  const [filterKategori, setFilterKategori] = useState<string>('semua')
+  const [buka, setBuka] = useState<string | null>(null)
+  const s = statistikPeluang()
+
+  const daftar = useMemo(
+    () =>
+      peluangBerskor2.filter(
+        (p) =>
+          (filterTier === 'semua' || p.tier === filterTier) &&
+          (filterKategori === 'semua' || p.kategori === filterKategori),
+      ),
+    [filterTier, filterKategori],
+  )
+
+  return (
+    <div className="space-y-4">
+      {/* KPI */}
+      <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
+        {[
+          { l: 'Peluang dianalisis', v: `${s.n}`, sub: `${s.terverifikasi} tarif riil · ${s.benchmark} benchmark` },
+          { l: 'Komisi nominal median', v: rpShort(s.median).replace('Rp ', 'Rp'), sub: `rata-rata ${rpShort(s.rata)}` },
+          {
+            l: 'Lolos ambang ekonomi',
+            v: `${s.layak}`,
+            sub: `≥ Rp${nf(asumsi.biayaProduksiPerKonten)} per penjualan`,
+          },
+          { l: 'Tidak layak diprioritaskan', v: `${s.rugi}`, sub: 'komisi < biaya produksi konten' },
+        ].map((x) => (
+          <div key={x.l} className="panel p-3.5">
+            <div className="label">{x.l}</div>
+            <div className="num mt-1.5 text-[20px] font-bold text-brand">{x.v}</div>
+            <div className="mt-0.5 text-[10.5px] leading-snug text-mute2">{x.sub}</div>
+          </div>
+        ))}
+      </div>
+
+      {/* temuan */}
+      <Panel
+        title="Enam temuan yang mengubah cara memilih produk"
+        sub="Klik untuk membaca angka dan alasannya — semua dari sumber di tab Sumber"
+      >
+        <div className="grid gap-3 md:grid-cols-2">
+          {temuanRiset.map((t) => (
+            <div
+              key={t.judul}
+              className={`rounded-xl border p-3 ${
+                t.nada === 'baik'
+                  ? 'border-brand/25 bg-brand/[0.05]'
+                  : t.nada === 'awas'
+                    ? 'border-amber/25 bg-amber/[0.05]'
+                    : 'border-white/[0.08] bg-ink-900/50'
+              }`}
+            >
+              <div className="flex items-start gap-2">
+                <span
+                  className={`mt-[3px] text-[10px] font-bold ${
+                    t.nada === 'baik' ? 'text-brand' : t.nada === 'awas' ? 'text-amber' : 'text-mute2'
+                  }`}
+                >
+                  {t.nada === 'baik' ? '▲' : t.nada === 'awas' ? '!' : '·'}
+                </span>
+                <div className="min-w-0">
+                  <div className="text-[12px] font-semibold leading-snug text-slate-100">{t.judul}</div>
+                  <div className="num mt-0.5 text-[10.5px] font-semibold text-brand-2">{t.angka}</div>
+                  <p className="mt-1.5 text-[11px] leading-relaxed text-mute">{t.isi}</p>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </Panel>
+
       {/* filter */}
       <Panel pad>
-        <div className="grid gap-4 md:grid-cols-4">
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="label mr-1">Tier</span>
+          {(['semua', 'inti', 'pendukung', 'pelengkap'] as const).map((t) => (
+            <button
+              key={t}
+              onClick={() => setFilterTier(t)}
+              className={`chip ring-1 ${
+                filterTier === t ? 'bg-brand/12 text-brand ring-brand/25' : 'text-mute ring-white/10'
+              }`}
+            >
+              {t}
+            </button>
+          ))}
+          <span className="label ml-3 mr-1">Kategori</span>
+          <select
+            className="input !w-auto !py-1 !text-[11.5px]"
+            value={filterKategori}
+            onChange={(e) => setFilterKategori(e.target.value)}
+          >
+            <option value="semua">semua</option>
+            {s.perKategori.map(([k]) => (
+              <option key={k} value={k}>
+                {k}
+              </option>
+            ))}
+          </select>
+          <span className="ml-auto text-[11.5px] text-mute">
+            {daftar.length} dari {s.n} peluang
+          </span>
+        </div>
+      </Panel>
+
+      {/* daftar */}
+      <div className="space-y-2">
+        {daftar.map((p) => {
+          const sku = Object.entries(skuKeId).find(([, id]) => id === p.id)?.[0] ?? ''
+          const prompts = sku ? promptUntuk(sku) : []
+          const terbuka = buka === p.id
+          return (
+            <div key={p.id} className="panel overflow-hidden">
+              <button
+                onClick={() => setBuka(terbuka ? null : p.id)}
+                className="flex w-full items-start gap-3 px-4 py-3 text-left transition-colors hover:bg-white/[0.022]"
+              >
+                <div className="w-10 shrink-0 pt-0.5 text-center">
+                  <div className="num text-[16px] font-bold leading-none text-brand">{p.skor}</div>
+                  <div className="mt-0.5 text-[9px] text-mute2">skor</div>
+                </div>
+                <div className="min-w-0 flex-1">
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <span className="text-[12.5px] font-semibold text-slate-100">{p.nama}</span>
+                    <Badge tone={statusMeta[p.status].tone}>{statusMeta[p.status].label}</Badge>
+                    <Badge tone={tierMeta[p.tier].tone}>{tierMeta[p.tier].label}</Badge>
+                  </div>
+                  <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[10.5px] text-mute2">
+                    <span>{p.kategori}</span>
+                    <span>
+                      {rpShort(p.hargaMin)}–{rpShort(p.hargaMax)}
+                    </span>
+                    <span>
+                      komisi {p.komisiMinPct}–{p.komisiMaxPct}%
+                    </span>
+                    <span className="text-brand">
+                      {rp(p.komisiNominal)}/penjualan
+                    </span>
+                    {prompts.length > 0 && <span className="text-brand-2">{prompts.length} prompt</span>}
+                  </div>
+                </div>
+                <div className="shrink-0 pt-1 text-[10px] text-mute2">{terbuka ? '▲' : '▼'}</div>
+              </button>
+
+              {terbuka && (
+                <div className="border-t border-white/[0.06] px-4 py-3">
+                  <div className="grid gap-3 md:grid-cols-2">
+                    <div>
+                      <div className="label mb-1">Bukti permintaan</div>
+                      <p className="text-[11.5px] leading-relaxed text-mute">{p.bukti}</p>
+                    </div>
+                    <div>
+                      <div className="label mb-1">Kenapa cocok dengan niche Anda</div>
+                      <p className="text-[11.5px] leading-relaxed text-mute">{p.kaitanNiche}</p>
+                    </div>
+                    <div>
+                      <div className="label mb-1">Risiko</div>
+                      <p className="text-[11.5px] leading-relaxed text-amber/90">{p.risiko}</p>
+                    </div>
+                    <div>
+                      <div className="label mb-1">Format konten yang disarankan</div>
+                      <p className="text-[11.5px] leading-relaxed text-mute">{p.formatKonten}</p>
+                    </div>
+                  </div>
+                  <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-white/[0.06] pt-3">
+                    <span className="chip bg-brand/10 text-brand ring-1 ring-brand/20">
+                      {penjualanUntukTarget(p)} penjualan = Rp 1 jt
+                    </span>
+                    <span className="text-[10.5px] text-mute2">
+                      {tierMeta[p.tier].hint} · sumber: {p.sumber}
+                    </span>
+                    {prompts.length > 0 && (
+                      <button
+                        className="btn ml-auto !px-2.5 !py-1 !text-[10.5px]"
+                        onClick={() => onStudio(p.id)}
+                      >
+                        Buka {prompts.length} prompt di Studio →
+                      </button>
+                    )}
+                  </div>
+                </div>
+              )}
+            </div>
+          )
+        })}
+      </div>
+
+      <AlertJurusan />
+    </div>
+  )
+}
+
+function AlertJurusan() {
+  return (
+    <div className="rounded-xl border border-amber/25 bg-amber/[0.06] px-4 py-3">
+      <div className="text-[11.5px] font-semibold text-amber">Cara membaca skor ini</div>
+      <p className="mt-1 text-[11px] leading-relaxed text-mute">
+        Skor 0–100 = 40% komisi nominal · 25% kecocokan niche · 20% kekuatan bukti · 15% kemudahan produksi
+        konten, dikali penalti kalau komisi per penjualan di bawah {rp(asumsi.biayaProduksiPerKonten)} (estimasi
+        biaya produksi satu konten). Skor tinggi <span className="font-semibold text-slate-200">tidak</span> berarti
+        produk itu pasti laku — artinya produk itu paling murah diuji dengan data yang ada sekarang.
+      </p>
+    </div>
+  )
+}
+
+/* ================================================================= KANDIDAT */
+
+function TabKandidat({ onStudio }: { onStudio: (sku: string) => void }) {
+  const [minKomisi, setMinKomisi] = useState(5)
+  const [minHarga, setMinHarga] = useState(700000)
+  const [sort, setSort] = useState<'skor' | 'komisi' | 'harga'>('skor')
+
+  const hasil = useMemo(
+    () =>
+      kandidatBerskor
+        .filter((k) => k.komisiPct >= minKomisi && k.harga >= minHarga)
+        .sort((a, b) => (sort === 'skor' ? b.skor - a.skor : sort === 'komisi' ? b.komisiRp - a.komisiRp : b.harga - a.harga)),
+    [minKomisi, minHarga, sort],
+  )
+
+  return (
+    <div className="space-y-4">
+      <div className="rounded-xl border border-rose/25 bg-rose/[0.06] px-4 py-3">
+        <div className="text-[11.5px] font-semibold text-rose">Daftar lama — sebagian angkanya benchmark</div>
+        <p className="mt-1 text-[11px] leading-relaxed text-mute">
+          Daftar ini dibuat sebelum tarif riil masuk. Kolom komisi di sini adalah benchmark kategori, bukan tarif
+          produk. Kalau sudah ada di tab Peluang, pakai angka di sana. Daftar ini tetap disimpan supaya riwayat
+          riset tidak hilang.
+        </p>
+      </div>
+
+      <Panel pad>
+        <div className="grid gap-4 md:grid-cols-3">
           <label className="block">
             <div className="label mb-1.5">Komisi minimal</div>
             <div className="flex items-center gap-2">
@@ -59,28 +341,12 @@ export default function RisetProduk({ onStudio }: { onStudio: (sku: string) => v
           </label>
           <label className="block">
             <div className="label mb-1.5">Harga minimal</div>
-            <select
-              className="input"
-              value={minHarga}
-              onChange={(e) => setMinHarga(parseInt(e.target.value))}
-            >
+            <select className="input" value={minHarga} onChange={(e) => setMinHarga(parseInt(e.target.value))}>
               {[500000, 700000, 1000000, 1500000, 2000000].map((v) => (
                 <option key={v} value={v}>
                   {rp(v)}
                 </option>
               ))}
-            </select>
-          </label>
-          <label className="block">
-            <div className="label mb-1.5">Tingkat pesaing</div>
-            <select
-              className="input"
-              value={maksPesaing}
-              onChange={(e) => setMaksPesaing(e.target.value as typeof maksPesaing)}
-            >
-              <option value="semua">Semua tingkat</option>
-              <option value="sedang">Maks sedang</option>
-              <option value="sedikit">Hanya sedikit</option>
             </select>
           </label>
           <label className="block">
@@ -92,25 +358,11 @@ export default function RisetProduk({ onStudio }: { onStudio: (sku: string) => v
             </select>
           </label>
         </div>
-        <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-white/[0.06] pt-3 text-[11.5px]">
-          <span className="text-mute">
-            <span className="num font-bold text-slate-100">{hasil.length}</span> kandidat cocok
-          </span>
-          <span className="text-mute2">·</span>
-          <span className="text-mute">
-            Potensi komisi gabungan <span className="num font-semibold text-brand">{rpShort(totalKomisi)}</span>
-          </span>
-          <span className="text-mute2">·</span>
-          <span className="text-mute">
-            Lolos semua kriteria + margin positif: <span className="num font-semibold text-brand">{lolosSemua}</span>
-          </span>
-        </div>
       </Panel>
 
-      {/* tabel */}
-      <Panel pad={false} title="Kandidat produk" sub="Skor 0–100 = 44% nilai komisi · 22% sedikit pesaing · 24% seller beriklan · 10% harga">
+      <Panel pad={false} title={`${hasil.length} kandidat lama`} sub="Skor 0–100 = 44% nilai komisi · 22% sedikit pesaing · 24% seller beriklan · 10% harga">
         <div className="scroll-x">
-          <table className="w-full min-w-[900px]">
+          <table className="w-full min-w-[880px]">
             <thead>
               <tr>
                 <Th>#</Th>
@@ -119,8 +371,6 @@ export default function RisetProduk({ onStudio }: { onStudio: (sku: string) => v
                 <Th right>Komisi</Th>
                 <Th right>Komisi/order</Th>
                 <Th>Pesaing</Th>
-                <Th>Iklan</Th>
-                <Th right>Margin</Th>
                 <Th right>Skor</Th>
                 <Th>Aksi</Th>
               </tr>
@@ -132,55 +382,25 @@ export default function RisetProduk({ onStudio }: { onStudio: (sku: string) => v
                   <tr key={k.id} className="group transition-colors hover:bg-white/[0.022]">
                     <Td className="!w-8 !text-[11px] text-mute2">{i + 1}</Td>
                     <Td>
-                      <div className="flex items-center gap-2">
-                        <div className="min-w-0">
-                          <div className="flex items-center gap-1.5">
-                            <span className="truncate text-[12.5px] font-medium">{k.nama}</span>
-                            {k.terbukti && <Badge tone="info">terbukti</Badge>}
-                          </div>
-                          <div className="mt-0.5 text-[10.5px] text-mute2">
-                            {k.kategori} · {k.catatan.length > 62 ? k.catatan.slice(0, 62) + '…' : k.catatan}
-                          </div>
-                        </div>
+                      <div className="flex items-center gap-1.5">
+                        <span className="truncate text-[12.5px] font-medium">{k.nama}</span>
+                        {k.terbukti && <Badge tone="info">terbukti</Badge>}
+                      </div>
+                      <div className="mt-0.5 text-[10.5px] text-mute2">
+                        {k.kategori} · {k.catatan.length > 58 ? k.catatan.slice(0, 58) + '…' : k.catatan}
                       </div>
                     </Td>
                     <Td right>{rpShort(k.harga)}</Td>
                     <Td right className={k.komisiPct < 5 ? '!text-rose' : ''}>
                       {k.komisiPct}%
                     </Td>
-                    <Td right className="!text-brand">{rp(k.komisiRp)}</Td>
+                    <Td right className="!text-brand">
+                      {rp(k.komisiRp)}
+                    </Td>
                     <Td>
                       <Badge tone={pesaingTone[k.pesaing]}>{k.pesaing}</Badge>
                     </Td>
-                    <Td>
-                      {k.iklan === 'tinggi' ? (
-                        <Badge tone="ok">tinggi</Badge>
-                      ) : k.iklan === 'sedang' ? (
-                        <Badge tone="warn">sedang</Badge>
-                      ) : (
-                        <Badge tone="mute">rendah</Badge>
-                      )}
-                    </Td>
-                    <Td right className={k.margin <= 0 ? '!text-rose' : '!text-mute'}>
-                      {rpShort(k.margin)}
-                    </Td>
-                    <Td right>
-                      <div className="flex items-center justify-end gap-2">
-                        <div className="h-[5px] w-12 overflow-hidden rounded-full bg-ink-700">
-                          <div
-                            className={`h-full rounded-full ${
-                              k.skor >= 80
-                                ? 'bg-gradient-to-r from-brand-2 to-brand'
-                                : k.skor >= 55
-                                  ? 'bg-gradient-to-r from-amber to-brand'
-                                  : 'bg-rose/70'
-                            }`}
-                            style={{ width: `${k.skor}%` }}
-                          />
-                        </div>
-                        <span className="num w-6 text-[12px] font-bold">{k.skor}</span>
-                      </div>
-                    </Td>
+                    <Td right>{k.skor}</Td>
                     <Td>
                       <button
                         className={`btn !px-2 !py-1 !text-[10.5px] ${p.length ? '' : 'opacity-40'}`}
@@ -196,65 +416,293 @@ export default function RisetProduk({ onStudio }: { onStudio: (sku: string) => v
             </tbody>
           </table>
         </div>
-        {hasil.length === 0 && (
-          <div className="px-4 py-10 text-center text-[12.5px] text-mute">
-            Tidak ada kandidat dengan kombinasi ini. Coba turunkan komisi minimal atau longgarkan pesaing.
+      </Panel>
+    </div>
+  )
+}
+
+/* ================================================================== RENCANA */
+
+function TabRencana({ onStudio }: { onStudio: (sku: string) => void }) {
+  const rencana = useMemo(() => produkRencana(), [])
+  const komisiRata = Math.round(rencana.reduce((a, b) => a + b.komisiNominal, 0) / rencana.length)
+  const cek = cekRealistis(komisiRata)
+  const cekKonservatif = cekRealistis(komisiRata, 0.01, 20)
+  const promptRisetCount = promptVideo.length
+
+  return (
+    <div className="space-y-4">
+      {/* kapasitas */}
+      <Panel
+        title="Kapasitas nyata: 4 slot/hari, bukan 4 × 12 akun"
+        sub={`${SLOT_MINGGUAN} slot/pekan setelah dikurangi 20% hari libur & realisasi · ${promptRisetCount} prompt siap pakai`}
+      >
+        <div className="grid gap-3 md:grid-cols-3">
+          <div className="rounded-xl border border-white/[0.08] bg-ink-900/50 p-3">
+            <div className="label">Komisi rata-rata per penjualan</div>
+            <div className="num mt-1 text-[18px] font-bold text-brand">{rp(komisiRata)}</div>
+            <p className="mt-1 text-[10.5px] leading-snug text-mute2">dari {rencana.length} peluang, ditimbang skor</p>
           </div>
-        )}
+          <div className="rounded-xl border border-white/[0.08] bg-ink-900/50 p-3">
+            <div className="label">Perkiraan komisi/bulan</div>
+            <div className="num mt-1 text-[18px] font-bold text-brand">{rp(cek.komisiPerBulan)}</div>
+            <p className="mt-1 text-[10.5px] leading-snug text-mute2">
+              skenario dasar: {cek.kontenPerBulan} konten × 60 klik × 3% konversi
+            </p>
+          </div>
+          <div
+            className={`rounded-xl border p-3 ${
+              cekKonservatif.targetRp1jtTercapai
+                ? 'border-brand/30 bg-brand/[0.06]'
+                : 'border-amber/30 bg-amber/[0.06]'
+            }`}
+          >
+            <div className="label">Kalau konversi cuma 1%</div>
+            <div className={`num mt-1 text-[18px] font-bold ${cekKonservatif.targetRp1jtTercapai ? 'text-brand' : 'text-rose'}`}>
+              {cekKonservatif.targetRp1jtTercapai ? 'masih tercapai' : 'belum tercapai'}
+            </div>
+            <p className="mt-1 text-[10.5px] leading-snug text-mute2">
+              20 klik/konten · 1% jadi beli → {rp(cekKonservatif.komisiPerBulan)}/bulan. Masih lewat target,
+              asal 70% slotnya produk inti — bukan organizer.
+            </p>
+          </div>
+        </div>
+        <div className="mt-3 grid gap-2 text-[10.5px] text-mute2 md:grid-cols-2">
+          <p>
+            Asumsi: {asumsi.klikPerTayangan * 100}% klik per tayangan · {asumsi.tayanganRataPerKonten} tayangan per
+            konten · {asumsi.konversiKlikKeBeli * 100}% klik jadi beli · biaya produksi{' '}
+            {rp(asumsi.biayaProduksiPerKonten)} per konten.
+          </p>
+          <p>
+            Kalau konversi Anda 1% (bukan 3%), angka di atas turun jadi sepertiga. Itu sebabnya pekan 1 dipakai untuk
+            mengukur, bukan mengejar.
+          </p>
+        </div>
       </Panel>
 
-      {/* penjelasan metode */}
-      <div className="grid gap-4 md:grid-cols-3">
-        <Panel title="Bagaimana daftar ini dibuat" sub="Transparan — bisa Anda audit">
+      {/* alokasi tier */}
+      <Panel title="Alokasi slot per tier" sub="Satu tempat untuk mengubah strategi — sisanya menyesuaikan">
+        <div className="space-y-2.5">
+          {alokasiSlot.map((a) => {
+            const isi = rencana.filter((r) => r.tier === a.tier)
+            return (
+              <div key={a.tier}>
+                <div className="flex items-center gap-2 text-[11.5px]">
+                  <Badge tone={tierMeta[a.tier].tone}>{tierMeta[a.tier].label}</Badge>
+                  <span className="num font-semibold text-slate-200">{Math.round(a.porsi * 100)}% slot</span>
+                  <span className="text-mute2">·</span>
+                  <span className="text-mute">{isi.length} produk</span>
+                  <span className="ml-auto text-[10.5px] text-mute2">{a.alasan}</span>
+                </div>
+                <div className="mt-1 h-[6px] overflow-hidden rounded-full bg-ink-700">
+                  <div
+                    className={`h-full rounded-full ${
+                      a.tier === 'inti' ? 'bg-gradient-to-r from-brand to-brand-2' : a.tier === 'pendukung' ? 'bg-brand-2/70' : 'bg-mute/40'
+                    }`}
+                    style={{ width: `${a.porsi * 100}%` }}
+                  />
+                </div>
+              </div>
+            )
+          })}
+        </div>
+      </Panel>
+
+      {/* timeline 4 pekan */}
+      <div className="grid gap-3 xl:grid-cols-2">
+        {minggu.map((m) => (
+          <div key={m.pekan} className="panel p-4">
+            <div className="flex items-start gap-2">
+              <div
+                className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-[11px] font-bold ${
+                  m.warna === 'brand'
+                    ? 'bg-brand/15 text-brand'
+                    : m.warna === 'brand-2'
+                      ? 'bg-brand-2/15 text-brand-2'
+                      : m.warna === 'amber'
+                        ? 'bg-amber/15 text-amber'
+                        : 'bg-violet/15 text-violet'
+                }`}
+              >
+                {m.pekan}
+              </div>
+              <div className="min-w-0">
+                <div className="text-[12.5px] font-semibold text-slate-100">{m.label}</div>
+                <div className="text-[10.5px] text-mute2">{m.tanggal}</div>
+              </div>
+            </div>
+            <p className="mt-2.5 text-[11.5px] leading-relaxed text-mute">{m.fokus}</p>
+            <div className="mt-2.5 grid gap-1.5 text-[10.5px]">
+              <div className="flex gap-1.5">
+                <span className="shrink-0 font-semibold text-brand-2">Target</span>
+                <span className="text-mute">{m.target}</span>
+              </div>
+              <div className="flex gap-1.5">
+                <span className="shrink-0 font-semibold text-amber">Indikator</span>
+                <span className="text-mute">{m.indikator}</span>
+              </div>
+            </div>
+            <p className="mt-2 rounded-lg bg-white/[0.03] px-2.5 py-2 text-[10.5px] leading-relaxed text-mute2">
+              {m.catatan}
+            </p>
+          </div>
+        ))}
+      </div>
+
+      {/* tabel alokasi produk */}
+      <Panel
+        pad={false}
+        title="Jatah slot per produk"
+        sub={`${SLOT_MINGGUAN} slot/pekan dibagi menurut skor & tier — bukan dibagi rata`}
+      >
+        <div className="scroll-x">
+          <table className="w-full min-w-[820px]">
+            <thead>
+              <tr>
+                <Th>Produk</Th>
+                <Th>Kategori</Th>
+                <Th right>Komisi/order</Th>
+                <Th right>Slot/pekan</Th>
+                <Th>Prompt</Th>
+                <Th>Aksi</Th>
+              </tr>
+            </thead>
+            <tbody>
+              {rencana.map((r) => (
+                <tr key={r.id} className="group transition-colors hover:bg-white/[0.022]">
+                  <Td>
+                    <div className="flex items-center gap-1.5">
+                      <span className="num text-[10px] text-mute2">{r.skor}</span>
+                      <span className="truncate text-[12px] font-medium">{r.nama}</span>
+                      <Badge tone={tierMeta[r.tier].tone}>{tierMeta[r.tier].label}</Badge>
+                    </div>
+                    <div className="mt-0.5 text-[10.5px] text-mute2">{r.aksi}</div>
+                  </Td>
+                  <Td className="!text-[11px] !text-mute">{r.kategori}</Td>
+                  <Td right className="!text-brand">
+                    {rp(r.komisiNominal)}
+                  </Td>
+                  <Td right>{r.slotMingguan}</Td>
+                  <Td>
+                    {r.promptId.length ? (
+                      <div className="flex flex-wrap gap-1">
+                        {r.promptId.map((id) => (
+                          <span key={id} className="chip bg-brand/10 text-[9.5px] text-brand ring-1 ring-brand/20">
+                            {id}
+                          </span>
+                        ))}
+                      </div>
+                    ) : (
+                      <span className="text-[10.5px] text-mute2">belum ada</span>
+                    )}
+                  </Td>
+                  <Td>
+                    <button className="btn !px-2 !py-1 !text-[10.5px]" onClick={() => onStudio(r.id)}>
+                      Studio →
+                    </button>
+                  </Td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </Panel>
+
+      {/* ditunda */}
+      <Panel title="Sengaja tidak diprioritaskan" sub="Keputusan ini sama pentingnya dengan daftar yang dikejar">
+        <div className="space-y-2">
+          {ditunda.map((d) => (
+            <div key={d.nama} className="flex gap-2 rounded-lg border border-white/[0.06] bg-ink-900/40 px-3 py-2">
+              <span className="mt-[2px] text-[10px] text-rose">✕</span>
+              <div>
+                <div className="text-[11.5px] font-semibold text-slate-200">{d.nama}</div>
+                <div className="text-[10.5px] leading-snug text-mute">{d.alasan}</div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </Panel>
+    </div>
+  )
+}
+
+/* =================================================================== SUMBER */
+
+function TabSumber() {
+  return (
+    <div className="space-y-4">
+      <Panel title="Rujukan yang dipakai" sub="Semua diakses 12 Des 2026 — bisa Anda buka sendiri untuk mengecek">
+        <div className="space-y-2">
+          {sumberRiset.map((s) => (
+            <div key={s.judul} className="rounded-lg border border-white/[0.06] bg-ink-900/40 px-3 py-2.5">
+              <div className="flex flex-wrap items-baseline gap-2">
+                <span className="text-[11.5px] font-semibold text-slate-100">{s.judul}</span>
+                <span className="text-[10px] text-brand-2">{s.penerbit}</span>
+                <span className="text-[10px] text-mute2">{s.tanggal}</span>
+              </div>
+              <p className="mt-1 text-[10.5px] leading-relaxed text-mute">{s.isi}</p>
+            </div>
+          ))}
+        </div>
+      </Panel>
+
+      <div className="grid gap-4 md:grid-cols-2">
+        <Panel title="Yang TIDAK bisa saya pastikan" sub="Biar tidak dianggap lebih akurat dari kenyataan">
           <ul className="space-y-2 text-[11.5px] leading-relaxed text-mute">
             <li>
-              <span className="font-semibold text-slate-200">1. Basis:</span> produk yang sudah terbukti menghasilkan di akun Anda
-              (lampiran GMV) + kategori yang sudah Anda punya kontennya (TV, kasur, kursi, dapur, lemari).
+              <span className="text-rose">✕</span> Angka penjualan (GMV) per produk di pasar Indonesia — platform
+              tidak mempublikasikannya, dan data pihak ketiga tidak bisa saya verifikasi.
             </li>
             <li>
-              <span className="font-semibold text-slate-200">2. Komisi:</span> benchmark kategori — Elektronik 3–8%,
-              Home &amp; Living 8–15%. <span className="text-rose">Bukan angka resmi per produk.</span>
+              <span className="text-rose">✕</span> Tarif komisi final tiap produk. Tarif diatur seller per produk
+              (1–80%); yang ada di sini adalah rentang pasar.
             </li>
             <li>
-              <span className="font-semibold text-slate-200">3. Pesaing &amp; iklan:</span> penilaian kualitatif dari pola
-              konten yang ada di FYP, bukan angka terukur.
+              <span className="text-rose">✕</span> Laju konversi akun Anda. Belum ada data klik keranjang yang cukup
+              untuk menghitungnya.
+            </li>
+            <li>
+              <span className="text-amber">!</span> Kategori home living masuk 5 niche teratas menurut agensi
+              (Kalodata/MEA), tapi itu peringkat kategori — bukan bukti produk tunggal akan laku.
             </li>
           </ul>
         </Panel>
-        <Panel title="Cara verifikasi 3 menit" sub="Sebelum memproduksi konten">
+
+        <Panel title="Cara mengubah angka di halaman ini" sub="Supaya Anda tidak bergantung pada saya">
           <ol className="space-y-2 text-[11.5px] leading-relaxed text-mute">
-            <li>1. Buka TikTok → cari nama produk.</li>
-            <li>2. Di halaman produk, lihat <span className="font-semibold text-slate-200">Komisi</span> — catat persentasenya.</li>
-            <li>3. Gulir hasil pencarian video — hitung berapa kreator mempromosikannya (pesaing).</li>
-            <li>4. Perhatikan label <span className="font-semibold text-slate-200">"Iklan"</span> — muncul di banyak video? berarti seller sedang beriklan.</li>
-            <li>5. Ganti angka di panel ini bila berbeda.</li>
+            <li>
+              <span className="font-semibold text-slate-200">1.</span> Tarif produk: buka{' '}
+              <span className="font-mono text-[10.5px] text-brand-2">src/data/katalog.ts</span> — di situ angka riil
+              dari screenshot Anda.
+            </li>
+            <li>
+              <span className="font-semibold text-slate-200">2.</span> Peluang &amp; bobot skor:{' '}
+              <span className="font-mono text-[10.5px] text-brand-2">src/data/risetPasar.ts</span> — ubah{' '}
+              <span className="font-mono text-[10.5px]">asumsi.biayaProduksiPerKonten</span> kalau biaya produksi
+              Anda berbeda.
+            </li>
+            <li>
+              <span className="font-semibold text-slate-200">3.</span> Jadwal &amp; alokasi:{' '}
+              <span className="font-mono text-[10.5px] text-brand-2">src/data/rencanaRiset.ts</span>.
+            </li>
+            <li>
+              <span className="font-semibold text-slate-200">4.</span> Prompt:{' '}
+              <span className="font-mono text-[10.5px] text-brand-2">src/data/promptsRiset.ts</span> → muncul otomatis
+              di Studio Video.
+            </li>
           </ol>
-        </Panel>
-        <Panel title="Aturan main yang saya sarankan" sub="Supaya riset ini tidak jadi jebakan">
-          <ul className="space-y-2 text-[11.5px] leading-relaxed text-mute">
-            <li>
-              <span className="text-brand">✓</span> Pilih maksimal <span className="font-semibold text-slate-200">3 produk baru per minggu</span> —
-              jangan 17 sekaligus.
-            </li>
-            <li>
-              <span className="text-brand">✓</span> Uji 2 konten per produk. Kalau tidak ada klik dalam 7 hari, hentikan.
-            </li>
-            <li>
-              <span className="text-amber">⚠</span> Komisi 12% × Rp 1,35 jt = Rp 162 rb — tetapi kalau tidak ada yang
-              membeli, nilainya nol.
-            </li>
-            <li>
-              <span className="text-rose">✕</span> Jangan kejar komisi tertinggi saja. Produk Rp 5,2 jt dengan komisi 5,5%
-              memberi Rp 286 rb — <span className="font-semibold text-slate-200">lebih besar</span> dari komisi 12% pada produk Rp 1,35 jt.
-            </li>
-          </ul>
         </Panel>
       </div>
 
-      <p className="text-[10.5px] leading-relaxed text-mute2">
-        Catatan: kolom "Pesaing" dan "Iklan" adalah penilaian indikatif. TikTok tidak menyediakan data jumlah kreator
-        pesaing atau belanja iklan seller — jadi kedua kolom ini harus diperbarui manual saat Anda mengecek produk.
-      </p>
+      <div className="rounded-xl border border-white/[0.08] bg-ink-900/40 px-4 py-3">
+        <div className="text-[11.5px] font-semibold text-slate-200">Batas kejujuran data</div>
+        <p className="mt-1 text-[11px] leading-relaxed text-mute">
+          Dari {peluangBerskor2.length} peluang: {statistikPeluang().terverifikasi} memakai tarif riil dari akun Anda,{' '}
+          {statistikPeluang().benchmark} memakai benchmark publik, dan {statistikPeluang().perluCek} masih perlu
+          dibuka sama sekali. Setiap baris menyebut sumbernya. Kalau Anda membuka produk di Affiliate Center dan
+          angkanya berbeda, angka Andalah yang benar — bukan angka di halaman ini.
+        </p>
+      </div>
     </div>
   )
 }

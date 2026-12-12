@@ -11,7 +11,7 @@ import {
   totalUnit,
 } from './data/seed'
 import { useData } from './lib/data'
-import { kandidat } from './data/kandidat'
+import { peluangBerskor2 } from './data/risetPasar'
 import { katalog } from './data/katalog'
 import { promptVideo } from './data/prompts'
 import { nf, rp, rpShort } from './lib/format'
@@ -31,7 +31,7 @@ type Page = 'ringkasan' | 'pendapatan' | 'riset' | 'katalog' | 'studio' | 'jadwa
 const nav: { id: Page; label: string; icon: string; badge?: string }[] = [
   { id: 'ringkasan', label: 'Ringkasan', icon: 'grid' },
   { id: 'pendapatan', label: 'Pendapatan', icon: 'wallet' },
-  { id: 'riset', label: 'Riset Produk', icon: 'search', badge: `${kandidat.filter((k) => k.komisiPct >= 5 && k.harga > 700000).length}` },
+  { id: 'riset', label: 'Riset Produk', icon: 'search', badge: `${peluangBerskor2.filter((p) => p.tier !== 'pelengkap').length}` },
   { id: 'katalog', label: 'Katalog & Tarif', icon: 'tag', badge: `${katalog.length}` },
   { id: 'studio', label: 'Studio Video', icon: 'film', badge: `${promptVideo.length}` },
   { id: 'jadwal', label: 'Jadwal Upload', icon: 'calendar', badge: '4/hari' },

@@ -1,4 +1,5 @@
 import { promptTambahan } from './promptsTambahan'
+import { promptRiset, skuRisetBaru } from './promptsRiset'
 
 export type Durasi = 10 | 15
 
@@ -229,10 +230,11 @@ export const skuKeId: Record<string, string> = {
   'SOSEKI-SOY-10': 'k15',
   'KSR-INOAC-D23': 'k16',
   'TV-CC-32': 'k17',
+  ...skuRisetBaru,
 }
 
-/** seluruh prompt: 10 inti (k01–k06) + 11 tambahan (k07–k17) */
-export const promptVideo: PromptVideo[] = [...promptInti, ...promptTambahan]
+/** seluruh prompt: 10 inti + 11 tambahan + 12 dari riset pasar = 33 */
+export const promptVideo: PromptVideo[] = [...promptInti, ...promptTambahan, ...promptRiset]
 
 /** cari prompt berdasarkan id kandidat ATAU sku produk */
 export function promptUntuk(kunci: string): PromptVideo[] {
