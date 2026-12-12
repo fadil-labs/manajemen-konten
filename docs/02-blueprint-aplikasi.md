@@ -11,7 +11,9 @@ Fokus: **rencana → eksekusi → hasil → keputusan**, dengan penjualan sebaga
 2. **Impor, jangan ketik.** Statistik masuk lewat CSV/API; planner tidak pernah minta Anda menyalin angka.
 3. **Bandingkan yang layak dibandingkan.** Skor dinormalisasi per akun, format, dan umur konten.
 4. **Setiap layar harus bisa menjawab satu keputusan** ("perbanyak apa?", "hentikan apa?", "akun mana?", "jam berapa?").
-5. **Multi-akun & multi-brand sejak awal** — 12 akun dan 18 brand Anda adalah aset utama, bukan detail teknis.
+5. **Pendapatan sebagai metrik pertama, bukan tayangan.** Setiap layar menampilkan GMV per 1.000 tayangan,
+   bukan hanya reach. Data menunjukkan tayangan tinggi bisa bernilai Rp 0.
+6. **Multi-akun & multi-brand sejak awal** — 12 akun dan 18 brand Anda adalah aset utama, bukan detail teknis.
 
 ---
 
@@ -31,7 +33,7 @@ Fokus: **rencana → eksekusi → hasil → keputusan**, dengan penjualan sebaga
 ├──────────────────────────────────────────────────────────────────────┤
 │ 6. RISET            Rekomendasi angle/hook/jam/akun + winning library │
 ├──────────────────────────────────────────────────────────────────────┤
-│ 7. PENJUALAN        Atribusi konten→order, omzet per konten/akun      │
+│ 7. PENJUALAN        Impor GMV teratribusi · GMV/1.000 tayangan        │
 ├──────────────────────────────────────────────────────────────────────┤
 │ A. LAPORAN          Ekspor PDF/Excel mingguan & bulanan               │
 │ B. PENGATURAN       Tim & role, target, integrasi, audit log          │
@@ -43,7 +45,9 @@ Fokus: **rencana → eksekusi → hasil → keputusan**, dengan penjualan sebaga
 ## 3. Detail tiap modul
 
 ### 3.1 Dashboard
-- **Kartu KPI**: konten terbit hari ini vs target, tayangan 7/28 hari, komentar, klik, order, omzet, **omzet per konten**.
+- **Kartu KPI**: **GMV hari ini + GMV per 1.000 tayangan** (metrik utama), konten terbit vs target, tayangan 7/28 hari,
+  komentar, unit terjual, AOV.
+- **Kartu "Kebocoran"**: SKU dengan tayangan besar tetapi GMV nol/kecil (contoh nyata: 82% tayangan → Rp 0).
 - **Target vs realisasi** per akun (bar) — langsung memperlihatkan gap seperti di sheet Anda (target 30, realisasi 0–12).
 - **Alert otomatis**: konten telat tayang; konten 0 tayangan setelah 24 jam; akun tidak upload 2 hari;
   SKU >70% tayangan (risiko konsentrasi — kasus Samsung 82%); konten komentar 0 berturut-turut.
@@ -97,12 +101,16 @@ Bukan AI hype — ini aturan yang bisa dijelaskan:
   `PROMO GANTUNG 12.12…`) + template caption + checklist CTA.
 - **Riset eksternal**: pantau kata kunci/kompetitor secara manual dulu (input link), otomatisasi belakangan.
 
-### 3.7 Penjualan (atribusi)
-- Impor order (kanal, tanggal, SKU, qty, omzet).
-- **Atribusi**: kredit order ke konten berdasarkan jendela (mis. 7 hari setelah tayang, SKU sama) — metode default
-  *last-touch SKU*; alternatif *view-through sederhana*. Semua asumsi ditampilkan terbuka.
-- **Omzet per konten / per akun / per jam kerja** — inilah angka yang menggantikan "jumlah upload" sebagai target.
-- **Cohort konten**: konten yang tayang bulan X, berapa omzet yang dihasilkan sampai hari ini.
+### 3.7 Penjualan & GMV Teratribusi  *(berubah setelah lampiran 5)*
+- **Impor GMV teratribusi** dari platform (harian, per produk, per konten) — **jangan bangun model atribusi sendiri**.
+  Platform sudah menghitungnya; aplikasi cukup menyimpan, membelah, dan membandingkan.
+- **Kartu utama: GMV per 1.000 tayangan** per SKU, per akun, per format. Baseline terukur: **≈ Rp 71.819**.
+- **Matriks Produk vs Konten** (inti modul): setiap SKU dipetakan ke kuadran —
+  *tayangan tinggi + GMV tinggi* (pertahankan), *tayangan tinggi + GMV nol* (**realokasi** — kasus Samsung WABOH42),
+  *tayangan rendah + GMV tinggi* (**perbesar** — kasus 3 unit TV), *rendah di keduanya* (pensiun).
+- **AOV & elastisitas**: unit terjual, AOV, dan respons unit terhadap penambahan konten.
+- **Peringatan otomatis**: SKU dengan porsi tayangan >X% tapi GMV <Y% → muncul di dashboard sebagai kebocoran.
+- Kalau ekspor GMV per konten tidak tersedia, atribusi per konten **opsional** (lihat §7 MVP).
 
 ### A. Laporan
 - Laporan mingguan otomatis (PDF/Excel): ringkasan, top/bottom 10, rekomendasi, action items.
@@ -149,7 +157,7 @@ Cepat, tetapi tidak bisa menegakkan aturan data dan tidak nyaman untuk tim >3 or
 | 2 | Planner + kalender + role | Tim bisa merencanakan & update status tanpa spreadsheet |
 | 3 | Impor statistik + skor konten | Dashboard pertama; skor & ranking otomatis |
 | 4 | Riset + rekomendasi + winning library | Daftar "perbanyak/hentikan/uji" mingguan |
-| 5 | Penjualan + atribusi | Omzet per konten & akun |
+| 5 | GMV teratribusi + matriks produk | GMV per 1.000 tayangan; kuadran tayangan vs pendapatan |
 | 6 | Laporan + hardening + pelatihan | Laporan mingguan otomatis, tim mandiri |
 
 Setelah 6 minggu: evaluasi 4 minggu baseline → putuskan otomasi API marketplace & AI caption.
@@ -158,7 +166,8 @@ Setelah 6 minggu: evaluasi 4 minggu baseline → putuskan otomasi API marketplac
 
 ## 7. Ruang lingkup MVP vs nanti
 
-**MVP (wajib):** dashboard, master data, planner, arsip konten, impor CSV statistik, skor, rekomendasi dasar, export laporan.
+**MVP (wajib):** dashboard (termasuk GMV per 1.000 tayangan), master data, planner, arsip konten,
+impor CSV statistik + **impor GMV teratribusi**, skor, matriks produk vs pendapatan, rekomendasi realokasi, export laporan.
 **Fase 2:** atribusi penjualan lanjutan, perbandingan multi-kanal, notifikasi WhatsApp/Telegram.
 **Fase 3:** integrasi API marketplace, AI untuk draft hook & caption dari winning library, prediksi performa.
 
@@ -183,6 +192,8 @@ akuntansi. Fokus dulu pada keputusan konten → penjualan.
 
 1. **100% konten** tercatat sebagai baris data, bukan sel gabungan.
 2. **Laporan mingguan keluar tanpa kerja manual** (<5 menit).
-3. **Tayangan dari SKU teratas turun ke <50%** total (diversifikasi nyata).
-4. **Comment rate naik ≥3×** dari baseline 0,39%.
+3. **Tayangan dari SKU teratas turun ke <50%** total (diversifikasi nyata), **dan** porsi SKU bertayangan-tinggi-tapi-GMV-nol
+   turun di bawah 20% tayangan.
+4. **GMV per 1.000 tayangan naik ≥50%** dari baseline Rp 71.819 (target: ≥ Rp 108 rb), tanpa menambah jumlah konten.
+5. **Comment rate naik ≥3×** dari baseline 0,39%.
 5. Setiap keputusan "perbanyak/hentikan" punya **jejak angka**, bukan perasaan.

@@ -129,42 +129,35 @@ create table if not exists konten_metrik (
 );
 create index if not exists idx_metrik_konten on konten_metrik(konten_id);
 
--- ---------- PENJUALAN ----------
-create table if not exists pesanan (
-  id            uuid primary key default gen_random_uuid(),
-  platform      platform_t not null,
-  external_id   text not null,
-  waktu         timestamptz not null,
-  akun_id       uuid references akun(id) on delete set null,
-  status        text,                        -- selesai, batal, retur
-  omzet         numeric(14,2) not null default 0,
-  created_at    timestamptz not null default now(),
-  unique (platform, external_id)
+-- ---------- PENJUALAN: GMV TERATRIBUSI (dari platform) ----------
+-- Catatan desain: platform SUDAH menghitung atribusi. Kita tidak membangun model sendiri,
+-- kita menyimpan angka otoritatif agar bisa dibelah per akun/konten/periode.
+create table if not exists gmv_produk_harian (
+  id           bigserial primary key,
+  tanggal      date not null,
+  produk_id    uuid references produk(id) on delete set null,
+  nama_mentah  text,                       -- nama persis dari export (jaga-jaga belum ter-map)
+  platform     platform_t not null default 'tiktok',
+  gmv          numeric(14,2) not null default 0,
+  unit         integer not null default 0,
+  sumber       text not null default 'import',  -- import | manual
+  created_at   timestamptz not null default now(),
+  unique (tanggal, produk_id, platform)
 );
+create index if not exists idx_gmv_tanggal on gmv_produk_harian(tanggal desc);
 
-create table if not exists pesanan_item (
-  id          bigserial primary key,
-  pesanan_id  uuid not null references pesanan(id) on delete cascade,
-  produk_id   uuid references produk(id) on delete set null,
-  qty         integer not null default 1,
-  harga       numeric(14,2) not null default 0,
-  subtotal    numeric(14,2) generated always as (qty * harga) stored
+-- GMV per konten (opsional; dipakai kalau export tersedia)
+create table if not exists gmv_konten (
+  id         bigserial primary key,
+  tanggal    date not null,
+  konten_id  uuid not null references konten(id) on delete cascade,
+  gmv        numeric(14,2) not null default 0,
+  unit       integer not null default 0,
+  unique (tanggal, konten_id)
 );
-create index if not exists idx_item_pesanan on pesanan_item(pesanan_id);
-create index if not exists idx_item_produk  on pesanan_item(produk_id);
+create index if not exists idx_gmv_konten_konten on gmv_konten(konten_id);
 
--- atribusi konten -> order (bisa >1 kandidat; simpan skor & metode)
-create table if not exists atribusi (
-  id          bigserial primary key,
-  pesanan_id  uuid not null references pesanan(id) on delete cascade,
-  konten_id   uuid not null references konten(id) on delete cascade,
-  metode      text not null default 'last_touch_sku',  -- last_touch_sku | view_through
-  skor        numeric(5,4) not null default 1,
-  omzet_terkait numeric(14,2) not null default 0,
-  unique (pesanan_id, konten_id, metode)
-);
-
--- ---------- RISET & REKOMENDASI ----------
+-- ---------- RISET & REKOMENDASI ------------ ---------- RISET & REKOMENDASI ----------
 create table if not exists rekomendasi (
   id           bigserial primary key,
   tanggal      date not null default current_date,
@@ -261,22 +254,63 @@ from dasar d
 left join median_akun ma on ma.akun_id = d.akun_id and ma.format = d.format;
 
 -- ============================================================
--- VIEW: konsentrasi SKU (alert "82% tayangan dari 1 SKU")
+-- VIEW: tayangan vs pendapatan (mendeteksi "82% tayangan, Rp 0 GMV")
 -- ============================================================
-create or replace view v_konsentrasi_sku as
-with per_sku as (
-  select coalesce(p.sku,'(tanpa sku)') as sku,
-         sum(m.tayangan) as total_tayangan
+create or replace view v_tayangan_vs_gmv as
+with tay as (
+  select k.produk_id, sum(m.tayangan) as tayangan
   from konten k
   join konten_metrik m on m.konten_id = k.id and m.umur_hari = 28
-  left join produk p on p.id = k.produk_id
+  where k.status = 'tayang'
   group by 1
+),
+jual as (
+  select produk_id, sum(gmv) as gmv_30h, sum(unit) as unit_30h
+  from gmv_produk_harian
+  where tanggal >= current_date - interval '30 days'
+  group by 1
+),
+dasar as (
+  select p.id,
+         p.sku,
+         p.nama,
+         coalesce(t.tayangan, 0) as tayangan_28h,
+         coalesce(j.gmv_30h, 0)  as gmv_30h,
+         coalesce(j.unit_30h, 0) as unit_30h
+  from produk p
+  left join tay  t on t.produk_id = p.id
+  left join jual j on j.produk_id = p.id
+),
+persen as (
+  select d.*,
+         round(d.gmv_30h / nullif(d.tayangan_28h, 0) * 1000)              as gmv_per_1000_tayangan,
+         round(100 * d.tayangan_28h / nullif(sum(d.tayangan_28h) over (), 0), 2) as pct_tayangan,
+         round(100 * d.gmv_30h      / nullif(sum(d.gmv_30h)      over (), 0), 2) as pct_gmv
+  from dasar d
 )
-select sku,
-       total_tayangan,
-       round(100 * total_tayangan / nullif(sum(total_tayangan) over (), 0), 2) as pct
-from per_sku
-order by total_tayangan desc;
+select sku, nama, tayangan_28h, gmv_30h, unit_30h,
+       gmv_per_1000_tayangan, pct_tayangan, pct_gmv,
+       case
+         when tayangan_28h > 0 and gmv_30h = 0            then 'kebocoran'
+         when pct_tayangan > 20 and coalesce(pct_gmv,0) < 10 then 'realokasi'
+         when gmv_30h > 0 and coalesce(pct_tayangan,0) < 10  then 'perbesar'
+         when gmv_30h = 0 and tayangan_28h = 0            then 'pensiun'
+         else 'normal'
+       end as kuadran
+from persen
+order by gmv_30h desc, tayangan_28h desc;
+
+-- ringkasan KPI pendapatan
+create or replace view v_kpi_pendapatan as
+select
+  (select coalesce(sum(gmv),0)  from gmv_produk_harian where tanggal = current_date)      as gmv_hari_ini,
+  (select coalesce(sum(gmv),0)  from gmv_produk_harian
+     where tanggal >= current_date - interval '30 days')                                   as gmv_30h,
+  (select coalesce(sum(unit),0) from gmv_produk_harian
+     where tanggal >= current_date - interval '30 days')                                   as unit_30h,
+  (select coalesce(sum(m.tayangan),0)
+     from konten_metrik m join konten k on k.id = m.konten_id
+    where m.umur_hari = 28 and k.status='tayang')                                          as tayangan_28h;
 
 -- ============================================================
 -- VIEW: heatmap jam tayang
