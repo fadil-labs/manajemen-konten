@@ -69,9 +69,30 @@ Form ringkas: tanggal · produk (dropdown dengan pencarian) · GMV · unit. **En
 Untuk 5 baris, ini lebih cepat daripada menyalin.
 
 ### Jalur 3 — OCR screenshot *(bantuan, bukan kebenaran)*
-Unggah screenshot → teks diekstrak → **wajib dikoreksi sebelum disimpan**.
-Berguna untuk tangkapan layar HP yang Anda kirim ke diri sendiri, atau halaman yang sulit disalin.
-**Jangan jadikan satu-satunya jalur** — angka Rp dan titik ribuan rawan salah baca.
+Unggah/letakkan/Ctrl+V screenshot → teks diekstrak di browser (Tesseract WASM, tanpa unggah ke server)
+→ **wajib dikoreksi sebelum disimpan**.
+
+**Cara kerjanya (terpasang di aplikasi):**
+1. Gambar diperbesar ke lebar ~3000 px, kontras ditekan, warna biru tombol "Sambungkan" dipertahankan.
+2. Tesseract bahasa Indonesia membaca tiap baris tabel → diambil nama, harga, dan estimasi komisi.
+3. Nama dicocokkan ke **produk yang benar-benar ada di database** (bukan daftar kata kunci tetap),
+   bobot lebih besar untuk angka/model number, dan harga ±12% ikut menambah keyakinan.
+4. Hasil masuk tab **Katalog OCR**: nama/harga/komisi bisa diedit, produk bisa dipilih manual,
+   lalu disimpan ke tabel `katalog_ocr` sebagai riwayat tarif.
+
+**Batas nyata (hasil uji 12 Des 2026, tabel sintetis 6 baris "Produk show"):**
+
+| Lebar screenshot | Harga terbaca | Keyakinan |
+|---|---|---|
+| 550 px | 0 / 12 | 25% |
+| 800 px | 3 / 12 | 30% |
+| 1000 px | 11 / 12 | 64% |
+| 1100 px | 12 / 12 | 76% |
+| 1920 px | 12 / 12 | 86% |
+
+Artinya: screenshot dari PC (biasanya ≥1280 px) aman; tangkapan layar HP yang diperkecil
+sering di bawah ambang dan aplikasi memberi tahu bahwa tidak ada baris terbaca, bukan menampilkan angka palsu.
+**Jangan jadikan satu-satunya jalur** — angka Rp dan titik ribuan tetap rawan salah baca.
 
 > **Yang sengaja TIDAK dipakai:** bot/ekstensi yang login otomatis ke akun Anda untuk mengambil data.
 > Itu berisiko melanggar ketentuan platform dan bisa membahayakan akun yang menjadi sumber penghasilan Anda.

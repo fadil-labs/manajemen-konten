@@ -23,6 +23,9 @@ export default defineConfig({
         manualChunks: {
           react: ['react', 'react-dom'],
           supabase: ['@supabase/supabase-js'],
+          // tesseract hanya diunduh saat pengguna menjalankan OCR (impor dinamis
+          // di lib/ocr.ts) — jangan biarkan masuk bundel utama
+          ocr: ['tesseract.js'],
         },
       },
     },

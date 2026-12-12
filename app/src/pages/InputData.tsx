@@ -1,12 +1,14 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { rp } from '../lib/format'
 import { useData } from '../lib/data'
-import { simpanGmv, simpanReward } from '../lib/repo'
+import { muatKatalogOcr, muatProdukRingkas, simpanGmv, simpanKatalogOcr, simpanReward, type BarisTabel, type KatalogOcrRow } from '../lib/repo'
 import { dbAktif, pesanError } from '../lib/db'
 import { Badge, Panel, Td, Th } from '../components/ui'
 import SambungDb from '../components/SambungDb'
 import GerbangTulis, { StatusTulis } from '../components/GerbangTulis'
+import { ocrGambar, uraiOcr, type ProdukRingkas } from '../lib/ocr'
 import { sesiTulis } from '../lib/tulis'
+import { tanggalLokal } from '../lib/jadwal'
 
 interface Baris {
   mentah: string
@@ -82,7 +84,7 @@ export default function InputData() {
   const [teks, setTeks] = useState('')
   const [hasil, setHasil] = useState<Baris[]>([])
   const [tersimpan, setTersimpan] = useState<string[]>([])
-  const [tab, setTab] = useState<'tempel' | 'manual' | 'reward'>('tempel')
+  const [tab, setTab] = useState<'tempel' | 'manual' | 'reward' | 'katalog'>('tempel')
 
   const [manual, setManual] = useState({ produk: 'TV-XM-55', gmv: '', unit: '1' })
   const [reward, setReward] = useState({ tanggal: '2026-12-12', jumlah: '', jenis: 'biasa' })
@@ -90,11 +92,142 @@ export default function InputData() {
   const [simpanStatus, setSimpanStatus] = useState<{ t: 'ok' | 'err' | 'proses'; m: string } | null>(null)
   const [dbPanel, setDbPanel] = useState(false)
   const [bolehTulis, setBolehTulis] = useState(() => sesiTulis())
+  const [ocrProgres, setOcrProgres] = useState<{ pesan: string; persen: number } | null>(null)
+  const [ocrHasil, setOcrHasil] = useState<BarisTabel[]>([])
+  const [ocrYakin, setOcrYakin] = useState(0)
+  const [riwayatOcr, setRiwayatOcr] = useState<KatalogOcrRow[]>([])
+  const [produkDb, setProdukDb] = useState<ProdukRingkas[]>([])
+  const [ocrInfo, setOcrInfo] = useState<string | null>(null)
+  const [seret, setSeret] = useState(false)
+  const inputGambar = useRef<HTMLInputElement>(null)
 
   const terisi = useMemo(() => new Set(reward30.map((d) => d.d)).size, [reward30])
-  const hariIni = new Date().toISOString().slice(0, 10)
+  const hariIni = tanggalLokal()
+
+  // Ctrl+V: kalau clipboard berisi gambar (hasil Snipping Tool / Shift+Win+S),
+  // langsung jalankan OCR tanpa harus menyimpan berkas dulu
+  useEffect(() => {
+    const tangkap = (e: ClipboardEvent) => {
+      const item = [...(e.clipboardData?.items ?? [])].find((i) => i.type.startsWith('image/'))
+      if (!item) return
+      const berkas = item.getAsFile()
+      if (!berkas) return
+      e.preventDefault()
+      void jalankanOcr(berkas)
+    }
+    window.addEventListener('paste', tangkap)
+    return () => window.removeEventListener('paste', tangkap)
+  })
+
+  // produk database untuk mencocokkan OCR (fallback: produk yang tampil di halaman ini)
+  useEffect(() => {
+    let batal = false
+    void (async () => {
+      try {
+        const p = await muatProdukRingkas()
+        if (!batal && p.length) setProdukDb(p)
+      } catch {
+        /* offline: pakai fallback di bawah */
+      }
+    })()
+    return () => {
+      batal = true
+    }
+  }, [])
+
+  const produkAcuan = useMemo<ProdukRingkas[]>(
+    () =>
+      produkDb.length
+        ? produkDb
+        : gmvProduk.map((p) => ({
+            id: p.id ?? p.sku,
+            sku: p.sku,
+            nama: p.nama,
+            harga: 0,
+            komisiPct: p.komisiPct,
+          })),
+    [produkDb, gmvProduk],
+  )
+
 
   const jalankan = (isi: string) => setHasil(urai(isi))
+
+  const jalankanOcr = async (berkas: File) => {
+    if (!berkas.type.startsWith('image/')) {
+      setSimpanStatus({ t: 'err', m: 'Berkas harus berupa gambar (PNG/JPG).' })
+      return
+    }
+    setSimpanStatus(null)
+    setOcrHasil([])
+    setOcrYakin(0)
+    setOcrInfo(null)
+    setOcrProgres({ pesan: 'Menyiapkan gambar…', persen: 2 })
+    try {
+      const hasil = await ocrGambar(berkas, (pesan, persen) => setOcrProgres({ pesan, persen: persen ?? 0 }))
+      const baris = uraiOcr(hasil.teks, produkAcuan)
+      setOcrHasil(baris)
+      setOcrYakin(hasil.yakin)
+      const tertaut = baris.filter((b) => b.produkId).length
+      setOcrInfo(
+        baris.length
+          ? `${baris.length} baris terbaca (${tertaut} otomatis tertaut ke produk) · keyakinan OCR ${hasil.yakin}% · gambar ${hasil.skala}× — periksa harga di tab Katalog OCR`
+          : 'Tidak ada baris harga yang terbaca. Coba screenshot lebih besar/tajam, atau tempel tabelnya manual.',
+      )
+      // teks mentah tetap disimpan di kotak tempel untuk diperiksa, tapi
+      // alur utamanya pindah ke tab katalog (harga & komisi, bukan GMV)
+      setTeks(hasil.teks)
+      setTab('katalog')
+    } catch (e) {
+      setSimpanStatus({ t: 'err', m: `OCR gagal: ${e instanceof Error ? e.message : String(e)}` })
+    } finally {
+      setOcrProgres(null)
+    }
+  }
+
+  const ubahBaris = (i: number, patch: Partial<BarisTabel>) =>
+    setOcrHasil((b) => b.map((x, j) => (j === i ? { ...x, ...patch } : x)))
+
+  const pilihProduk = (i: number, produkId: string) => {
+    const p = produkAcuan.find((x) => x.id === produkId)
+    setOcrHasil((b) =>
+      b.map((x, j) =>
+        j === i
+          ? { ...x, produkId: p?.id, sku: p?.sku, skor: p ? 1 : undefined }
+          : x,
+      ),
+    )
+  }
+
+  const muatRiwayat = async () => {
+    try {
+      setRiwayatOcr(await muatKatalogOcr())
+    } catch (e) {
+      setSimpanStatus({ t: 'err', m: `Riwayat gagal dimuat: ${pesanError(e)}` })
+    }
+  }
+
+  const simpanOcr = async () => {
+    const siap = ocrHasil.filter((h) => h.harga && h.harga > 0)
+    if (!siap.length) {
+      setSimpanStatus({ t: 'err', m: 'Tidak ada baris dengan harga terbaca.' })
+      return
+    }
+    if (!dbAktif()) {
+      setSimpanStatus({ t: 'err', m: 'Database belum terhubung — hasil OCR belum bisa disimpan permanen.' })
+      return
+    }
+    setSimpanStatus({ t: 'proses', m: `Menyimpan ${siap.length} baris riset…` })
+    try {
+      const n = await simpanKatalogOcr(siap, { yakin: ocrYakin })
+      await muatRiwayat()
+      setSimpanStatus({
+        t: 'ok',
+        m: `${n} baris tarif tersimpan ke tabel riset katalog_ocr · ${siap.filter((x) => x.produkId).length} tertaut ke produk database.`,
+      })
+    } catch (e) {
+      setSimpanStatus({ t: 'err', m: pesanError(e) })
+    }
+  }
 
   const simpan = async () => {
     const siap = hasil.filter((h) => h.gmv && h.gmv > 0)
@@ -216,17 +349,115 @@ export default function InputData() {
         </div>
       )}
 
+      <div className="grid gap-4 md:grid-cols-3">
+        <div className="md:col-span-2">
+        <Panel
+          title="OCR screenshot"
+          sub="Jalan di browser · gambar tidak diunggah ke mana pun"
+          right={ocrProgres ? <Badge tone="info">{ocrProgres.persen}%</Badge> : undefined}
+        >
+          <input
+            ref={inputGambar}
+            type="file"
+            accept="image/png,image/jpeg,image/webp"
+            className="hidden"
+            onChange={(e) => {
+              const f = e.target.files?.[0]
+              if (f) void jalankanOcr(f)
+              e.target.value = ''
+            }}
+          />
+          <div
+            role="button"
+            tabIndex={0}
+            onClick={() => inputGambar.current?.click()}
+            onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && inputGambar.current?.click()}
+            onDragOver={(e) => {
+              e.preventDefault()
+              setSeret(true)
+            }}
+            onDragLeave={() => setSeret(false)}
+            onDrop={(e) => {
+              e.preventDefault()
+              setSeret(false)
+              const f = e.dataTransfer.files?.[0]
+              if (f) void jalankanOcr(f)
+            }}
+            className={`cursor-pointer rounded-xl border-2 border-dashed px-3 py-6 text-center transition ${
+              seret ? 'border-brand/50 bg-brand/[0.07]' : 'border-white/12 hover:border-brand/35 hover:bg-white/[0.02]'
+            }`}
+          >
+            <div className="text-[18px] opacity-50">⬆</div>
+            <div className="mt-1 text-[11px] text-slate-300">
+              {ocrProgres ? ocrProgres.pesan : 'Letakkan screenshot di sini'}
+            </div>
+            <div className="mt-0.5 text-[10px] text-mute2">
+              {ocrProgres ? 'jangan tutup halaman' : 'atau klik untuk pilih file · PNG/JPG'}
+            </div>
+          </div>
+          {ocrProgres && (
+            <div className="mt-2 h-[4px] overflow-hidden rounded-full bg-ink-700">
+              <div
+                className="h-full rounded-full bg-gradient-to-r from-brand-2 to-brand transition-all"
+                style={{ width: `${ocrProgres.persen}%` }}
+              />
+            </div>
+          )}
+          {ocrInfo && (
+            <p className="mt-2 rounded-lg border border-brand/20 bg-brand/[0.05] px-2.5 py-2 text-[10.5px] leading-relaxed text-brand/90">
+              {ocrInfo}
+            </p>
+          )}
+          {ocrHasil && ocrHasil.length > 0 && (
+            <div className="mt-2 space-y-1">
+              {ocrHasil.slice(0, 4).map((h, i) => (
+                <div key={i} className="flex items-center gap-2 text-[10.5px]">
+                  <span className={`h-1.5 w-1.5 shrink-0 rounded-full ${h.sku ? 'bg-brand' : 'bg-amber'}`} />
+                  <span className="min-w-0 flex-1 truncate text-mute">{h.nama}</span>
+                  <span className="num shrink-0 text-slate-300">{h.harga ? rp(h.harga) : '—'}</span>
+                </div>
+              ))}
+              {ocrHasil.length > 4 && (
+                <div className="text-[10px] text-mute2">+{ocrHasil.length - 4} baris lain — lihat tab Katalog OCR</div>
+              )}
+            </div>
+          )}
+          <p className="mt-2 text-[10.5px] leading-relaxed text-amber/80">
+            ⚠ Angka Rp &amp; titik ribuan rawan salah baca. {ocrHasil && ocrHasil.length === 0
+              ? 'Tidak ada baris terbaca — coba screenshot yang lebih besar atau lebih tajam.'
+              : 'Hasil OCR selalu masuk mode koreksi sebelum disimpan.'}
+          </p>
+        </Panel>
+        </div>
+        <Panel title="Cara pakai OCR" sub="Satu menit, tanpa pasang apa pun">
+          <ol className="space-y-1.5 text-[11.3px] leading-relaxed text-mute">
+            <li>1. Di TikTok Affiliate (PC) buka <span className="text-slate-200">Produk → Produk show</span>.</li>
+            <li>2. Screenshot tabelnya — satu gambar per layar, boleh di-scroll.</li>
+            <li>3. Letakkan gambar di panel kiri, atau Ctrl+V kalau sudah disalin.</li>
+            <li>4. Periksa harga di tab <span className="text-slate-200">Katalog OCR</span>, lalu simpan.</li>
+          </ol>
+          <p className="mt-2 rounded-lg border border-white/[0.08] bg-white/[0.02] px-2.5 py-2 text-[10.5px] leading-relaxed text-mute2">
+            Akurasi bergantung ukuran gambar. Uji kami: lebar ≥1000 px terbaca hampir semua baris,
+            di bawah 900 px sering meleset. Perbesar zoom browser sebelum screenshot bila perlu.
+          </p>
+        </Panel>
+      </div>
+
       <div className="flex gap-1.5 rounded-xl border border-white/[0.08] bg-ink-900/70 p-1">
         {(
           [
             ['tempel', '⌘ Tempel tabel', 'utama'],
             ['manual', '✎ Form manual', ''],
             ['reward', '₨ Reward harian', ''],
+            ['katalog', '▦ Katalog OCR', 'baru'],
           ] as const
         ).map(([v, l, tag]) => (
           <button
             key={v}
-            onClick={() => setTab(v)}
+            onClick={() => {
+              setTab(v)
+              if (v === 'katalog' && !riwayatOcr.length) void muatRiwayat()
+            }}
             className={`flex flex-1 items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-[11.5px] font-semibold transition ${
               tab === v ? 'bg-ink-700 text-slate-100' : 'text-mute hover:text-slate-200'
             }`}
@@ -326,6 +557,162 @@ export default function InputData() {
                   <button className="btn !text-[11.5px]">+ SKU baru</button>
                 </div>
               </>
+            )}
+          </Panel>
+        </div>
+      )}
+
+      {tab === 'katalog' && (
+        <div className="space-y-4">
+          <Panel
+            title="Koreksi hasil OCR"
+            sub="Angka Rp wajib Anda periksa · kolom Produk menentukan penautan"
+            right={
+              ocrHasil.length > 0
+                ? <Badge tone={ocrHasil.filter((h) => h.produkId).length === ocrHasil.length ? 'ok' : 'warn'}>
+                    {ocrHasil.filter((h) => h.produkId).length}/{ocrHasil.length} tertaut
+                  </Badge>
+                : undefined
+            }
+            pad={false}
+          >
+            {ocrHasil.length === 0 ? (
+              <div className="px-4 py-10 text-center text-[12px] text-mute">
+                Belum ada hasil. Letakkan screenshot tabel “Produk show” pada panel{' '}
+                <span className="font-semibold text-slate-200">OCR screenshot</span> di atas.
+                <div className="mt-1 text-[11px] text-mute2">
+                  Setelah terbaca, hasilnya muncul di sini untuk dikoreksi sebelum disimpan.
+                </div>
+              </div>
+            ) : (
+              <>
+                <div className="scroll-x">
+                  <table className="w-full min-w-[680px]">
+                    <thead>
+                      <tr>
+                        <Th>Nama terbaca</Th>
+                        <Th right>Harga</Th>
+                        <Th right>Komisi</Th>
+                        <Th right>Tarif</Th>
+                        <Th>Produk di database</Th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {ocrHasil.map((h, i) => {
+                        const pct = h.harga && h.komisi ? (h.komisi / h.harga) * 100 : null
+                        return (
+                          <tr key={i} className="hover:bg-white/[0.02]">
+                            <Td>
+                              <input
+                                className="input !px-2 !py-1 !text-[11px]"
+                                value={h.nama}
+                                onChange={(e) => ubahBaris(i, { nama: e.target.value })}
+                              />
+                            </Td>
+                            <Td right>
+                              <input
+                                className="input num !w-[96px] !px-2 !py-1 !text-right !text-[11px]"
+                                inputMode="numeric"
+                                value={h.harga ?? ''}
+                                onChange={(e) => ubahBaris(i, { harga: parseRupiah(e.target.value) })}
+                              />
+                            </Td>
+                            <Td right>
+                              <input
+                                className="input num !w-[86px] !px-2 !py-1 !text-right !text-[11px]"
+                                inputMode="numeric"
+                                value={h.komisi ?? ''}
+                                onChange={(e) => ubahBaris(i, { komisi: parseRupiah(e.target.value) })}
+                              />
+                            </Td>
+                            <Td right>
+                              <span className={`num text-[11px] font-semibold ${!pct ? 'text-mute2' : pct >= 10 ? 'text-brand' : pct >= 5 ? 'text-amber' : 'text-rose'}`}>
+                                {pct ? `${pct.toFixed(2)}%` : '—'}
+                              </span>
+                            </Td>
+                            <Td>
+                              <select
+                                className="input !w-[170px] !px-2 !py-1 !text-[10.5px]"
+                                value={h.produkId ?? ''}
+                                onChange={(e) => pilihProduk(i, e.target.value)}
+                              >
+                                <option value="">— tidak ditautkan —</option>
+                                {produkAcuan.map((p) => (
+                                  <option key={p.id} value={p.id}>
+                                    {p.sku} · {p.nama.slice(0, 28)}
+                                  </option>
+                                ))}
+                              </select>
+                            </Td>
+                          </tr>
+                        )
+                      })}
+                    </tbody>
+                  </table>
+                </div>
+                <div className="flex flex-wrap items-center gap-2 border-t border-white/[0.06] px-4 py-3">
+                  <span className="text-[10.5px] text-mute2">
+                    {ocrHasil.filter((h) => h.harga).length} baris berharga · keyakinan OCR {ocrYakin}%
+                  </span>
+                  <button
+                    className="btn btn-primary ml-auto !text-[11.5px]"
+                    onClick={() => void simpanOcr()}
+                    disabled={!bolehTulis || !dbAktif()}
+                    title={!dbAktif() ? 'Hubungkan database dulu' : !bolehTulis ? 'Buka kunci untuk menyimpan' : undefined}
+                  >
+                    {bolehTulis ? `Simpan ${ocrHasil.filter((h) => h.harga).length} baris ke riset` : 'Buka kunci untuk menyimpan'}
+                  </button>
+                  <button className="btn !text-[11.5px]" onClick={() => { setOcrHasil([]); setOcrInfo(null) }}>
+                    Kosongkan
+                  </button>
+                </div>
+              </>
+            )}
+          </Panel>
+
+          <Panel
+            title="Riwayat tarif terbaca"
+            sub="Tersimpan di tabel katalog_ocr · bisa dibandingkan antar screenshot"
+            right={
+              <button className="btn !px-2 !py-1 !text-[10.5px]" onClick={() => void muatRiwayat()}>
+                Muat ulang
+              </button>
+            }
+            pad={false}
+          >
+            {riwayatOcr.length === 0 ? (
+              <div className="px-4 py-8 text-center text-[11.5px] text-mute2">
+                Belum ada riwayat. Simpan hasil OCR pertama untuk mulai mencatat tarif.
+              </div>
+            ) : (
+              <div className="scroll-x">
+                <table className="w-full min-w-[560px]">
+                  <thead>
+                    <tr>
+                      <Th>Nama</Th>
+                      <Th right>Harga</Th>
+                      <Th right>Komisi</Th>
+                      <Th right>Tarif</Th>
+                      <Th>Produk</Th>
+                      <Th right>Dicek</Th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {riwayatOcr.map((r) => (
+                      <tr key={r.id} className="hover:bg-white/[0.02]">
+                        <Td><div className="max-w-[220px] truncate text-[11.5px]">{r.nama}</div></Td>
+                        <Td right>{r.harga ? rp(r.harga) : '—'}</Td>
+                        <Td right>{r.komisi ? rp(r.komisi) : '—'}</Td>
+                        <Td right className="!text-brand">{r.tarifPct ? `${r.tarifPct}%` : '—'}</Td>
+                        <Td>{r.sku ? <Badge tone="ok">{r.sku}</Badge> : <Badge tone="warn">lepas</Badge>}</Td>
+                        <Td right className="!text-[10px] !text-mute2">
+                          {new Date(r.dicekPada).toLocaleDateString('id-ID', { day: 'numeric', month: 'short' })}
+                        </Td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
             )}
           </Panel>
         </div>
@@ -581,16 +968,6 @@ export default function InputData() {
             <li>· <span className="font-semibold text-slate-200">Bulanan:</span> unduh PDF laporan untuk arsip.</li>
             <li>· <span className="font-semibold text-slate-200">Hasil 3 bulan:</span> deret waktu milik Anda sendiri.</li>
           </ul>
-        </Panel>
-        <Panel title="OCR screenshot" sub="Bantuan, bukan kebenaran">
-          <div className="rounded-xl border-2 border-dashed border-white/10 px-3 py-6 text-center">
-            <div className="text-[18px] opacity-40">⬆</div>
-            <div className="mt-1 text-[11px] text-mute2">Letakkan gambar di sini</div>
-            <div className="mt-0.5 text-[10px] text-mute2">atau pilih file</div>
-          </div>
-          <p className="mt-2 text-[10.5px] leading-relaxed text-amber/80">
-            ⚠ Angka Rp &amp; titik ribuan rawan salah baca. Hasil OCR selalu masuk mode koreksi.
-          </p>
         </Panel>
       </div>
 

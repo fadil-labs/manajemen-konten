@@ -68,6 +68,24 @@ create table if not exists verifikasi_produk (
   dicek_pada     timestamptz not null default now()
 );
 
+-- ------------------------------------------------------------- KATALOG OCR
+-- Riwayat tarif yang terbaca dari screenshot "Produk show".
+-- Ini BUKAN GMV: isinya harga jual + estimasi komisi yang terlihat di layar.
+-- produk_id ditautkan bila nama hasil OCR cocok dengan produk di atas.
+create table if not exists katalog_ocr (
+  id          bigserial primary key,
+  nama        text not null,
+  harga       numeric(14,2) not null default 0,
+  komisi      numeric(14,2) not null default 0,
+  produk_id   text references produk(id) on delete set null,
+  sku         text,
+  tarif_pct   numeric(6,2),
+  yakin       integer,
+  sumber      text not null default 'ocr-screenshot',
+  dicek_pada  timestamptz not null default now()
+);
+create index if not exists katalog_ocr_dicek on katalog_ocr (dicek_pada desc);
+
 -- ------------------------------------------------------------ PROMPT VIDEO
 -- Disimpan untuk ekspor/backup. Prompt bawaan aplikasi hidup di
 -- app/src/data/prompts.ts + promptsTambahan.ts (21 prompt, 17 produk).
@@ -121,6 +139,7 @@ alter table produk              enable row level security;
 alter table reward_harian       enable row level security;
 alter table gmv_harian          enable row level security;
 alter table verifikasi_produk   enable row level security;
+alter table katalog_ocr         enable row level security;
 alter table prompt_video        enable row level security;
 alter table konten              enable row level security;
 alter table aliran_pendapatan   enable row level security;
@@ -129,6 +148,7 @@ grant select, insert, update on
   produk, reward_harian, gmv_harian, verifikasi_produk,
   prompt_video, konten, aliran_pendapatan
 to anon;
+grant select, insert on katalog_ocr to anon;
 grant usage, select on all sequences in schema public to anon;
 
 -- Hash PIN awal ("1234"). Ganti nilai ini di SEMUA policy bila PIN berubah.
@@ -142,6 +162,7 @@ drop policy if exists verif_baca   on verifikasi_produk;
 drop policy if exists prompt_baca  on prompt_video;
 drop policy if exists konten_baca  on konten;
 drop policy if exists aliran_baca  on aliran_pendapatan;
+drop policy if exists katalog_ocr_baca on katalog_ocr;
 
 create policy produk_baca on produk            for select to anon using (true);
 create policy reward_baca on reward_harian     for select to anon using (true);
@@ -150,6 +171,7 @@ create policy verif_baca  on verifikasi_produk for select to anon using (true);
 create policy prompt_baca on prompt_video      for select to anon using (true);
 create policy konten_baca on konten            for select to anon using (true);
 create policy aliran_baca on aliran_pendapatan for select to anon using (true);
+create policy katalog_ocr_baca on katalog_ocr         for select to anon using (true);
 
 -- ---------- tulis (wajib header x-tulis) ----------
 drop policy if exists produk_tulis on produk;
@@ -163,6 +185,7 @@ drop policy if exists aliran_ubah  on aliran_pendapatan;
 drop policy if exists konten_tulis on konten;
 drop policy if exists verif_tulis  on verifikasi_produk;
 drop policy if exists prompt_tulis on prompt_video;
+drop policy if exists katalog_ocr_tulis on katalog_ocr;
 
 create policy produk_tulis on produk for insert to anon
   with check (coalesce(current_setting('request.headers', true)::json ->> 'x-tulis', '') = '03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4');
@@ -190,6 +213,8 @@ create policy verif_tulis on verifikasi_produk for insert to anon
   with check (coalesce(current_setting('request.headers', true)::json ->> 'x-tulis', '') = '03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4');
 create policy prompt_tulis on prompt_video for insert to anon
   with check (coalesce(current_setting('request.headers', true)::json ->> 'x-tulis', '') = '03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4');
+create policy katalog_ocr_tulis on katalog_ocr for insert to anon
+  with check (coalesce(current_setting('request.headers', true)::json ->> 'x-tulis', '') = '03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4');
 
 -- ============================================================================
 -- GANTI PIN: satu panggilan, semua policy ikut berubah
@@ -211,7 +236,7 @@ begin
 
   foreach tabel in array array[
     'produk','reward_harian','gmv_harian','aliran_pendapatan',
-    'konten','verifikasi_produk','prompt_video'
+    'konten','verifikasi_produk','prompt_video','katalog_ocr'
   ]
   loop
     execute format(

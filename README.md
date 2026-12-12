@@ -19,19 +19,22 @@ Data tersimpan di **Supabase** (project `kontenops`). Halaman bisa dibaca siapa 
 tapi menyimpan butuh PIN — **PIN awal `1234`**, segera ganti di halaman Input Data.
 Detail: `supabase/README.md`.
 
-**6 halaman:**
+**8 halaman:**
 
 | Halaman | Isi |
 |---|---|
 | **Ringkasan** | Kontradiksi tayangan vs pendapatan, kurva reward baseline vs event, peluang teratas, keputusan yang menunggu |
 | **Pendapatan** | Reward 7/30/60 hari, peta 10 aliran (1 aktif), GMV per produk, jalur ke Rp 10 jt/bln, koreksi angka |
 | **Riset Produk** | 17 kandidat dengan filter komisi/harga/pesaing, skor peluang 0–100, margin per order, metode & verifikasi |
+| **Katalog & Tarif** | 20 tarif komisi **riil** dari screenshot "Produk show" (median 7,29%), dibandingkan dengan benchmark kategori lama, temuan riset |
 | **Studio Video** | **21 prompt siap pakai untuk 17 produk** (10s & 15s): durasi, visual hook, petunjuk visual, display text, VO + prompt AI bahasa Inggris |
-| **Input Data** | Parser tempel clipboard, form manual, reward harian — **tersimpan permanen ke Supabase**, indikator kelengkapan |
+| **Jadwal Upload** | 4 slot/hari (11.00 · 13.00 · 19.30 · 21.00), toleransi ±70 menit; slot **tertutup otomatis** begitu konten produk itu masuk arsip, bukan karena dicentang |
+| **Input Data** | Parser tempel clipboard, form manual, reward harian, **OCR screenshot** (tabel tarif) → tab koreksi → tersimpan permanen ke Supabase |
 | **Arsip Konten** | 1.068 konten, pelajaran dari arsip, produk dengan bukti pendapatan |
 
 Teknis: React 18 + TypeScript + Tailwind v4 + Vite + Supabase. `npm run build` bersih
-(±141 kB app + 141 kB React + 232 kB Supabase, total 146 kB gzip). Tanpa koneksi database,
+(±183 kB app + 141 kB React + 232 kB Supabase; modul OCR 15 kB dimuat hanya saat dipakai,
+mesin Tesseract 2,8 MB diunduh sekali lalu di-cache browser). Tanpa koneksi database,
 aplikasi otomatis memakai data lampiran — tidak pernah kosong.
 
 ## Dokumen riset

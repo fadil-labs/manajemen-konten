@@ -12,6 +12,7 @@ import {
 } from './data/seed'
 import { useData } from './lib/data'
 import { kandidat } from './data/kandidat'
+import { katalog } from './data/katalog'
 import { promptVideo } from './data/prompts'
 import { nf, rp, rpShort } from './lib/format'
 import { Alert, Badge, Bar, Kpi, Panel, Sparkline, Td, Th } from './components/ui'
@@ -22,14 +23,18 @@ import RisetProduk from './pages/RisetProduk'
 import StudioVideo from './pages/StudioVideo'
 import InputData from './pages/InputData'
 import Konten from './pages/Konten'
+import Katalog from './pages/Katalog'
+import Jadwal from './pages/Jadwal'
 
-type Page = 'ringkasan' | 'pendapatan' | 'riset' | 'studio' | 'input' | 'konten'
+type Page = 'ringkasan' | 'pendapatan' | 'riset' | 'katalog' | 'studio' | 'jadwal' | 'input' | 'konten'
 
 const nav: { id: Page; label: string; icon: string; badge?: string }[] = [
   { id: 'ringkasan', label: 'Ringkasan', icon: 'grid' },
   { id: 'pendapatan', label: 'Pendapatan', icon: 'wallet' },
   { id: 'riset', label: 'Riset Produk', icon: 'search', badge: `${kandidat.filter((k) => k.komisiPct >= 5 && k.harga > 700000).length}` },
+  { id: 'katalog', label: 'Katalog & Tarif', icon: 'tag', badge: `${katalog.length}` },
   { id: 'studio', label: 'Studio Video', icon: 'film', badge: `${promptVideo.length}` },
+  { id: 'jadwal', label: 'Jadwal Upload', icon: 'calendar', badge: '4/hari' },
   { id: 'input', label: 'Input Data', icon: 'input', badge: '2 mnt' },
   { id: 'konten', label: 'Arsip Konten', icon: 'layers' },
 ]
@@ -72,6 +77,19 @@ const icons: Record<string, JSX.Element> = {
     <>
       <path d="m12 3 9 5-9 5-9-5z" />
       <path d="m3 13 9 5 9-5" />
+    </>
+  ),
+  tag: (
+    <>
+      <path d="M20.6 12.6 12.9 20.3a2 2 0 0 1-2.8 0l-6.4-6.4a2 2 0 0 1-.6-1.5l.3-6.1a2 2 0 0 1 1.9-1.9l6.1-.3a2 2 0 0 1 1.5.6l6.4 6.4a2 2 0 0 1 .3 2.1z" />
+      <path d="M8.5 8.5h.01" />
+    </>
+  ),
+  calendar: (
+    <>
+      <rect x="3" y="5" width="18" height="16" rx="2.5" />
+      <path d="M8 3v4M16 3v4M3 10h18" />
+      <path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01" />
     </>
   ),
 }
@@ -139,7 +157,11 @@ export default function App() {
               <NavItem key={n.id} n={n} active={page === n.id} onClick={() => go(n.id)} />
             ))}
             <div className="label px-2.5 pb-1.5 pt-3">Kerja Harian</div>
-            {navTampil.slice(2).map((n) => (
+            {navTampil.slice(2, 6).map((n) => (
+              <NavItem key={n.id} n={n} active={page === n.id} onClick={() => go(n.id)} />
+            ))}
+            <div className="label px-2.5 pb-1.5 pt-3">Eksekusi</div>
+            {navTampil.slice(6).map((n) => (
               <NavItem key={n.id} n={n} active={page === n.id} onClick={() => go(n.id)} />
             ))}
           </nav>
@@ -216,7 +238,9 @@ export default function App() {
           {page === 'ringkasan' && <Ringkasan onGo={go} onStudio={bukaStudio} />}
           {page === 'pendapatan' && <Pendapatan />}
           {page === 'riset' && <RisetProduk onStudio={bukaStudio} />}
+          {page === 'katalog' && <Katalog />}
           {page === 'studio' && <StudioVideo focusSku={focusSku} />}
+          {page === 'jadwal' && <Jadwal />}
           {page === 'input' && <InputData />}
           {page === 'konten' && <Konten />}
         </main>
