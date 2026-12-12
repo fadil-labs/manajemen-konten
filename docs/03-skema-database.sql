@@ -140,7 +140,7 @@ create table if not exists gmv_produk_harian (
   platform     platform_t not null default 'tiktok',
   gmv          numeric(14,2) not null default 0,
   unit         integer not null default 0,
-  sumber       text not null default 'import',  -- import | manual
+  input_mode   text not null default 'manual',  -- tempel | manual | ocr | csv
   created_at   timestamptz not null default now(),
   unique (tanggal, produk_id, platform)
 );
@@ -156,6 +156,7 @@ create table if not exists reward_harian (
   komisi_pct     numeric(6,4),           -- tarif efektif, untuk hitung margin
   unit           integer,
   jenis_hari     text not null default 'biasa',  -- biasa | event (12.12, gajian, flash sale)
+  input_mode     text not null default 'manual', -- tempel | manual | ocr | csv
   created_at     timestamptz not null default now(),
   unique (tanggal, sumber)
 );
@@ -394,6 +395,20 @@ select jenis_hari,
 from reward_harian
 where tanggal >= current_date - interval '60 days'
 group by jenis_hari;
+
+-- ============================================================
+-- VIEW: kelengkapan data (jujur soal hari yang belum diisi)
+-- ============================================================
+create or replace view v_kelengkapan_data as
+with hari as (
+  select generate_series(current_date - interval '29 days', current_date, interval '1 day')::date as tanggal
+)
+select count(*)                                        as hari_dalam_periode,
+       count(r.tanggal)                                as hari_terisi,
+       round(100.0 * count(r.tanggal) / count(*), 1)   as pct_lengkap,
+       max(r.tanggal)                                  as terakhir_diisi
+from hari h
+left join (select distinct tanggal from reward_harian) r on r.tanggal = h.tanggal;
 
 -- ============================================================
 -- VIEW: heatmap jam tayang

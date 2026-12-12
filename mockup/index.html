@@ -114,6 +114,7 @@
     </nav>
     <div class="navlab">Operasional</div>
     <nav class="nav">
+      <a href="#" data-p="input"><span class="ic">⌨</span> Input Data <span class="pill hot">2 mnt</span></a>
       <a href="#" data-p="planner"><span class="ic">▤</span> Planner</a>
       <a href="#" data-p="konten"><span class="ic">▶</span> Konten <span class="pill">1.068</span></a>
       <a href="#" data-p="produk"><span class="ic">◈</span> Produk &amp; Akun</a>
@@ -134,7 +135,7 @@
         <div><h1>Dashboard</h1><p>Jumat, 12 Desember 2026 · 12 akun · 29 SKU · 1.068 konten</p></div>
         <div class="spacer"></div>
         <div class="seg"><button>7 hari</button><button class="on">28 hari</button><button>60 hari</button></div>
-        <button class="btn">⌯ Impor statistik</button>
+        <button class="btn pri">⌨ Input cepat · 2,5 mnt</button>
       </div>
 
       <div class="grid k4" style="margin-bottom:14px">
@@ -218,6 +219,7 @@
             <div class="alert"><div class="ai">🔥</div><div><b>82% tayangan, Rp 0 pendapatan</b><p>Samsung WABOH42 juara tayangan tetapi tidak menghasilkan GMV hari ini. Realokasikan 30–40% slotnya ke TV yang sudah terbukti membayar.</p><button>Jalankan realokasi produk</button></div></div>
             <div class="alert info"><div class="ai">📈</div><div><b>Produk yang menjual kurang dipromosikan</b><p>3 unit TV = 73% GMV. Xiaomi 55 & 43 hanya dapat porsi konten kecil. Tambah 3 konten TV/pekan.</p><button>Jadwalkan konten TV</button></div></div>
             <div class="alert warn"><div class="ai">💬</div><div><b>10 komentar dari 2.568 suka</b><p>Tidak ada CTA pemicu tanya. Tambahkan 1 pertanyaan + 1 arahan keranjang kuning di 20 konten berikutnya.</p><button>Pasang template CTA</button></div></div>
+            <div class="alert info"><div class="ai">🗓️</div><div><b>Kelengkapan data 73%</b><p>22 dari 30 hari terisi. Dashboard memakai median periode yang ada — angka jujur, bukan karangan.</p><button>Isi hari yang kosong</button></div></div>
             <div class="alert info"><div class="ai">🌱</div><div><b>Aset evergreen terlewat</b><p>Kasur Busa Mixta: 67% tayangan datang setelah umur 2 bulan. Buat 5 turunan dengan angle berbeda.</p><button>Buat turunan</button></div></div>
           </div>
           <div class="card">
@@ -308,7 +310,7 @@
 
     <!-- ============ STATISTIK ============ -->
     <section class="page" id="p-stat">
-      <div class="top"><div><h1>Statistik</h1><p>Perbandingan 7 / 28 / 60 hari · per akun, brand, format, dan jam</p></div><div class="spacer"></div><button class="btn pri">Impor CSV</button></div>
+      <div class="top"><div><h1>Statistik</h1><p>Perbandingan 7 / 28 / 60 hari · per akun, brand, format, dan jam</p></div><div class="spacer"></div><button class="btn pri">⌨ Input Data</button></div>
       <div class="grid k3" style="margin-bottom:14px">
         <div class="card kpi"><div class="lab">GMV hari ini</div><div class="val">Rp 10,77<small> jt</small></div><div class="dlt up">6 unit · AOV Rp 1,8 jt</div><div class="note">Sumber: GMV teratribusi platform, 12 Des 2026.</div></div>
         <div class="card kpi"><div class="lab">GMV / 1.000 tayangan</div><div class="val">71.819</div><div class="dlt neu">baseline — naikkan 50% dalam 60 hari</div><div class="note">Rata-rata 1 unit terjual per ~25.000 tayangan.</div></div>
@@ -330,6 +332,21 @@
             <tr><td>COOCAA 32" HD Smart TV</td><td class="num">rendah</td><td class="num">~2%</td><td class="num" style="color:#63e08e">Rp 1,7 jt</td><td class="num">16%</td><td><span class="tag t-ok">Perbesar</span></td></tr>
             <tr><td>SOSEKI Soy Milk Maker</td><td class="num">362 suka</td><td class="num">~10%</td><td class="num">Rp 675 rb</td><td class="num">6%</td><td><span class="tag t-warn">Uji konversi</span></td></tr>
             <tr><td>Kasur Busa Mixta Top Tunggal</td><td class="num">17K</td><td class="num">11%</td><td class="num">—</td><td class="num">0%</td><td><span class="tag t-vio">Evergreen tayangan</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card" style="margin-bottom:14px;border-color:#433412">
+        <h3>Sumber data: hanya TikTok Affiliate, akses PC</h3>
+        <div class="sub">Rancangan menyesuaikan — tidak ada impor otomatis, semua lewat Input Data</div>
+        <table>
+          <thead><tr><th>Yang dibutuhkan</th><th>Ketersediaan</th><th>Cara masuk aplikasi</th></tr></thead>
+          <tbody>
+            <tr><td>Reward / komisi</td><td><span class="tag t-ok">Ada</span></td><td>Tempel dari Analitik Reward</td></tr>
+            <tr><td>GMV teratribusi per produk</td><td><span class="tag t-ok">Ada</span></td><td>Tempel dari Daftar produk</td></tr>
+            <tr><td>Metrik konten</td><td><span class="tag t-ok">Ada</span></td><td>Tempel dari Postingan</td></tr>
+            <tr><td>Export / API / CSV</td><td><span class="tag t-bad">Tidak ada</span></td><td>—</td></tr>
+            <tr><td>Data toko sendiri (Seller)</td><td><span class="tag t-bad">Tidak ada akses</span></td><td>Di luar jangkauan aplikasi</td></tr>
+            <tr><td>Penjualan non-affiliate</td><td><span class="tag t-bad">Tidak ada</span></td><td>Di luar jangkauan aplikasi</td></tr>
           </tbody>
         </table>
       </div>
@@ -388,6 +405,88 @@
             <tr><td>5</td><td>Catat 1 baris = 1 konten dengan metrik H+1/H+7</td><td>Semua</td><td class="num">100% konten</td></tr>
           </tbody>
         </table>
+      </div>
+    </section>
+
+    <!-- ============ INPUT DATA ============ -->
+    <section class="page" id="p-input">
+      <div class="top"><div><h1>Input Data</h1><p>Hanya dari TikTok Affiliate · akses PC · ± 2,5 menit/hari</p></div>
+        <div class="spacer"></div><span class="tag t-ok" style="font-size:11px;padding:6px 10px">22 / 30 hari terisi</span></div>
+
+      <div class="grid k3" style="margin-bottom:14px">
+        <div class="card kpi"><div class="lab">Kelengkapan 30 hari</div><div class="val">73<small> %</small></div>
+          <div class="dlt neu">● 22 hari terisi · 8 hari kosong</div>
+          <div class="meter"><i style="width:73%;background:linear-gradient(90deg,#f59e0b,#fbbf24)"></i></div>
+          <div class="note">Dashboard menampilkan tingkat kelengkapan, bukan berpura-pura punya sebulan penuh.</div></div>
+        <div class="card kpi"><div class="lab">Ritual harian</div><div class="val">2,5<small> mnt</small></div>
+          <div class="dlt up">▲ 4 tempelan + 1 klik status</div>
+          <div class="note">Reward · Daftar produk · Postingan · Planner</div></div>
+        <div class="card kpi"><div class="lab">Baris per hari</div><div class="val">~15</div>
+          <div class="dlt">10–20 baris · tidak butuh otomasi</div>
+          <div class="note">Volume kecil = input manual mengalahkan integrasi rapuh.</div></div>
+      </div>
+
+      <div class="grid k2" style="margin-bottom:14px">
+        <div class="card" style="border-color:#2f4a34">
+          <h3>Jalur 1 — Tempel tabel dari clipboard <span class="tag t-ok">utama</span></h3>
+          <div class="sub">Ctrl+A → Ctrl+C di TikTok Affiliate → tempel di bawah → parser mengurai otomatis</div>
+          <div style="background:#0d1420;border:1px solid #24303f;border-radius:9px;padding:11px;font-family:ui-monospace,monospace;font-size:11px;color:#8fa8c4;line-height:1.75;white-space:pre-wrap">Xiaomi TV A Pro 55 2026 | Layar 4K ...   Rp 5,2jt   1
+Xiaomi TV A 43" FHD 2026 ...             Rp 2,7jt   1
+COOCAA 32 inch HD Smart LED TV ...       Rp 1,7jt   1
+SOSEKI Transparan Soy Milk Maker ...     Rp 675,4K  1
+[Set] HAN RIVER 4-in-1 ...               Rp 497,4K  2</div>
+          <div class="fr" style="margin-top:10px;gap:8px"><button class="btn pri" style="flex:1">⌘ Urai tabel</button><button class="btn">Bersihkan</button></div>
+          <div class="note"><b style="color:#c9f7d8">Aman:</b> tidak login otomatis, tidak perlu ekstensi, tidak melanggar ketentuan platform.</div>
+        </div>
+        <div class="card">
+          <h3>Hasil urai — verifikasi sebelum simpan</h3>
+          <div class="sub">Nama produk dicocokkan ke SKU · angka diperiksa · Anda yang memutuskan</div>
+          <table>
+            <thead><tr><th>Produk</th><th class="num">GMV</th><th class="num">Unit</th><th>Cocok SKU</th></tr></thead>
+            <tbody>
+              <tr><td>Xiaomi TV A Pro 55 2026</td><td class="num">Rp 5.200.000</td><td class="num">1</td><td><span class="tag t-ok">TV-XM-55</span></td></tr>
+              <tr><td>Xiaomi TV A 43" FHD 2026</td><td class="num">Rp 2.700.000</td><td class="num">1</td><td><span class="tag t-ok">TV-XM-43</span></td></tr>
+              <tr><td>COOCAA 32" HD</td><td class="num">Rp 1.700.000</td><td class="num">1</td><td><span class="tag t-ok">TV-CC-32</span></td></tr>
+              <tr><td>SOSEKI Soy Milk Maker</td><td class="num">Rp 675.400</td><td class="num">1</td><td><span class="tag t-warn">Baru → simpan?</span></td></tr>
+              <tr><td>[Set] HAN RIVER 4-in-1</td><td class="num">Rp 497.400</td><td class="num">2</td><td><span class="tag t-ok">SET-HR-4IN1</span></td></tr>
+            </tbody>
+          </table>
+          <div class="fr" style="margin-top:10px;gap:8px">
+            <button class="btn pri" style="flex:1">Simpan 5 baris · 12 Des</button>
+            <button class="btn">Tambah SKU baru</button>
+          </div>
+          <div class="note">Label sumber tersimpan otomatis (<code>input_mode = tempel</code>). Kalau ada angka aneh nanti, asalnya bisa ditelusuri.</div>
+        </div>
+      </div>
+
+      <div class="grid k3">
+        <div class="card"><h3>Jalur 2 — Form manual <span class="tag" style="background:#25324a;color:#a9bcd8">cadangan</span></h3>
+          <div class="sub">Untuk 2–3 baris, lebih cepat daripada menyalin</div>
+          <table><tbody>
+            <tr><td class="muted">Tanggal</td><td>12 Des 2026</td></tr>
+            <tr><td class="muted">Produk</td><td>Xiaomi TV A Pro 55 <span class="muted">▾</span></td></tr>
+            <tr><td class="muted">GMV</td><td>5.200.000</td></tr>
+            <tr><td class="muted">Unit</td><td>1</td></tr>
+            <tr><td class="muted">Jenis hari</td><td>biasa / <b style="color:#63e08e">event</b></td></tr>
+          </tbody></table>
+          <button class="btn pri" style="width:100%;margin-top:9px">Simpan &amp; lanjut (Enter)</button>
+        </div>
+        <div class="card"><h3>Jalur 3 — OCR screenshot <span class="tag t-warn">bantuan</span></h3>
+          <div class="sub">Screenshot HP → teks → wajib dikoreksi</div>
+          <div style="border:2px dashed #2b3a4d;border-radius:10px;padding:22px;text-align:center;color:#5f708a;font-size:11.5px">
+            ⬆ Letakkan gambar di sini<br><span style="font-size:10px">atau pilih file</span>
+          </div>
+          <div class="note"><b style="color:#f7c561">Peringatan:</b> angka Rp &amp; titik ribuan rawan salah baca. Hasil OCR <b>selalu</b> masuk mode koreksi — tidak pernah langsung disimpan.</div>
+        </div>
+        <div class="card"><h3>Ritual mingguan &amp; bulanan</h3>
+          <div class="sub">Platform hanya memberi agregat jendela, bukan deret harian</div>
+          <table><tbody>
+            <tr><td class="muted">Senin · 10 mnt</td><td>Tempel jendela 7/30/60 hari dari Analitik Reward → bandingkan</td></tr>
+            <tr><td class="muted">Bulanan</td><td>Unduh PDF laporan untuk arsip</td></tr>
+            <tr><td class="muted">Hasil 3 bulan</td><td>Deret waktu milik Anda sendiri — tidak dimiliki kompetitor</td></tr>
+          </tbody></table>
+          <div class="note">Isi <b>jenis_hari</b> setiap kali: tanpa itu, lonjakan 8 Des terbaca sebagai pertumbuhan padahal efek kampanye.</div>
+        </div>
       </div>
     </section>
 

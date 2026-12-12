@@ -11,7 +11,8 @@ Review data + blueprint aplikasi **KontenOps** untuk operasi konten multi-akun
 | `docs/02-blueprint-aplikasi.md` | Blueprint aplikasi: 7 modul, alur kerja harian, arsitektur, roadmap 6 minggu, MVP vs fase lanjut, risiko |
 | `docs/03-skema-database.sql` | Skema PostgreSQL/Supabase: master data, konten, metrik per umur, **GMV teratribusi**, rekomendasi + 4 view analitik |
 | `docs/04-analisis-pendapatan.md` | **Analisis GMV** — 6 unit / Rp 10,77 jt, keterpisahan tayangan vs pendapatan, 3 kelas produk, uji 7 hari |
-| `docs/05-analisis-reward-komisi.md` | **Analisis reward/komisi** — Rp 1,57 jt/30 hari, koreksi ekstrapolasi 14,4×, 100% satu sumber, margin per konten, prioritas data baru |
+| `docs/05-analisis-reward-komisi.md` | **Analisis reward/komisi** — Rp 1,57 jt/30 hari, koreksi ekstrapolasi 14,4×, 100% satu sumber, margin per konten |
+| `docs/06-strategi-data-input.md` | **Batasan data & strategi input** — hanya TikTok Affiliate via PC; rancangan input-first (tempel clipboard, form, OCR), ritual 2,5 menit/hari |
 | `mockup/index.html` | Pratinjau UI konsep 9 layar (dashboard, statistik, riset, planner, konten, produk, penjualan, laporan, pengaturan) |
 
 ## Menjalankan pratinjau
@@ -42,12 +43,19 @@ Pada 12 Des tercatat 6 unit / Rp 10,77 jt — tetapi itu **hari terbaik ±14× r
 
 Metrik kompas baru: **GMV per 1.000 tayangan ≈ Rp 71.819** (baseline), ~25.000 tayangan per unit terjual.
 
+## Batasan data (penting)
+
+Data **hanya** dari **TikTok Affiliate**, diakses lewat **PC** — tidak ada export, API, atau akses Seller.
+Karena itu aplikasi dirancang **input-first**: tempel tabel dari clipboard (± 15 baris/hari, 2,5 menit),
+bukan impor otomatis. Lihat `docs/06-strategi-data-input.md`.
+
 ## Keputusan yang menunggu Anda
 
 1. **Buka aliran pendapatan kedua** (LIVE atau Seller) — 100% pendapatan dari satu program adalah risiko terbesar.
+   *(Catatan: Seller perlu akses data yang saat ini Anda belum punya — ini rencana bisnis, bukan fitur aplikasi.)*
 2. Setujui **realokasi produk**: kurangi slot mesin cuci, naikkan TV (tanpa menambah total konten).
 3. Target formal pindah ke **reward & margin per konten**, bukan tayangan atau jumlah upload.
-4. Kirim **export transaksi/komisi per produk 60–90 hari** (paling mendesak — menggantikan proxy komisi 7% yang masih tebakan).
+4. Mulai **catat harian** dari PC (bisa mulai di spreadsheet 8 kolom hari ini, tanpa menunggu aplikasi).
 
 ## Langkah teknis berikut
 

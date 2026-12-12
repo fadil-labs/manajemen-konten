@@ -8,7 +8,9 @@ Fokus: **rencana → eksekusi → hasil → keputusan**, dengan penjualan sebaga
 ## 1. Prinsip desain
 
 1. **Satu baris = satu konten.** Tidak ada sel gabungan, tidak ada catatan bebas yang tidak bisa dihitung.
-2. **Impor, jangan ketik.** Statistik masuk lewat CSV/API; planner tidak pernah minta Anda menyalin angka.
+2. **Ketat soal input, bukan impor otomatis.** Data hanya tersedia dari **TikTok Affiliate** dan diakses lewat **PC** —
+   tidak ada export/API. Karena itu modul input dirancang **secepat mungkin diisi manual**: tempel tabel dari clipboard
+   (utama), form manual (cadangan), OCR screenshot (bantuan). Lihat `docs/06-strategi-data-input.md`.
 3. **Bandingkan yang layak dibandingkan.** Skor dinormalisasi per akun, format, dan umur konten.
 4. **Setiap layar harus bisa menjawab satu keputusan** ("perbanyak apa?", "hentikan apa?", "akun mana?", "jam berapa?").
 5. **Pendapatan sebagai metrik pertama, bukan tayangan.** Setiap layar menampilkan GMV per 1.000 tayangan,
@@ -79,8 +81,14 @@ Fokus: **rencana → eksekusi → hasil → keputusan**, dengan penjualan sebaga
   jadi bahan turunan (5 variasi) oleh tim.
 - Tandai **duplikat lintas akun** secara otomatis (produk+hook mirip) dan beri status "perlu beda angle".
 
-### 3.5 Statistik
-- **Impor CSV** dari seller center (kolom dipetakan sekali, dipakai selamanya) + opsi koneksi API nanti.
+### 3.5 Statistik & Input Data
+- **Input Data (inti, bukan tambahan)** — tiga jalur, semuanya dari PC:
+  1. **Tempel tabel** dari clipboard (Ctrl+A/Ctrl+C di TikTok Affiliate → tempel → parser → verifikasi → simpan). *Jalur utama.*
+  2. **Form manual ringkas** (dropdown produk bercari, Enter ke baris berikutnya). *Cadangan.*
+  3. **OCR screenshot** → wajib dikoreksi sebelum simpan. *Bantuan, bukan kebenaran.*
+- Setiap baris menyimpan **`input_mode`** (tempel/manual/ocr/csv) dan **`jenis_hari`** (biasa/event).
+- **Indikator kelengkapan data**: "22 dari 30 hari terisi" — dashboard jujur, tidak berpura-pura punya sebulan penuh.
+- **TIDAK dipakai**: bot/ekstensi login otomatis (risiko ketentuan platform vs manfaat kecil untuk ±15 baris/hari).
 - **Grafik**: tren tayangan/engagement/omzet harian, per akun, per brand, per format, per jam tayang.
 - **Heatmap jam × hari** — menjawab "11.00–14.00, 18.00–21.00, 21.00–23.00" dengan bukti dari data Anda sendiri,
   menggantikan 51 slot asumsi.
@@ -152,6 +160,10 @@ Mingguan: buka Laporan → putuskan 5 konten perbanyak, 5 dihentikan, 3 eksperim
 - Alasan: satu bahasa (TypeScript), auth & role siap pakai, RLS untuk keamanan multi-user, deploy tanpa server.
 - Import: CSV parser → validasi → staging table → commit (bisa diulang tanpa duplikat).
 
+**Catatan arsitektur karena batasan data:** jangan bangun integrasi marketplace. Semua usaha teknis diarahkan ke
+**kecepatan input** (parser tempel-teks, form cepat, validasi nama produk). Satu-satunya "otomasi" yang layak adalah
+pengurai clipboard — bukan koneksi API.
+
 **Pilihan B — tanpa backend kustom**: Google Sheets sebagai sumber + Looker Studio untuk dashboard.
 Cepat, tetapi tidak bisa menegakkan aturan data dan tidak nyaman untuk tim >3 orang. Cocok sebagai jembatan 1–2 bulan.
 
@@ -166,7 +178,7 @@ Cepat, tetapi tidak bisa menegakkan aturan data dan tidak nyaman untuk tim >3 or
 |---|---|---|
 | 1 | Master data + konten arsip | 12 akun, 18 brand, 29 produk bersih; 1.068 konten terimpor |
 | 2 | Planner + kalender + role | Tim bisa merencanakan & update status tanpa spreadsheet |
-| 3 | Impor statistik + skor konten | Dashboard pertama; skor & ranking otomatis |
+| 3 | Input Data (tempel + form) + skor konten | Dashboard pertama; skor & ranking otomatis |
 | 4 | Riset + rekomendasi + winning library | Daftar "perbanyak/hentikan/uji" mingguan |
 | 5 | GMV teratribusi + matriks produk | GMV per 1.000 tayangan; kuadran tayangan vs pendapatan |
 | 6 | Laporan + hardening + pelatihan | Laporan mingguan otomatis, tim mandiri |
@@ -177,10 +189,13 @@ Setelah 6 minggu: evaluasi 4 minggu baseline → putuskan otomasi API marketplac
 
 ## 7. Ruang lingkup MVP vs nanti
 
-**MVP (wajib):** dashboard (termasuk GMV per 1.000 tayangan), master data, planner, arsip konten,
-impor CSV statistik + **impor GMV teratribusi**, skor, matriks produk vs pendapatan, rekomendasi realokasi, export laporan.
-**Fase 2:** atribusi penjualan lanjutan, perbandingan multi-kanal, notifikasi WhatsApp/Telegram.
-**Fase 3:** integrasi API marketplace, AI untuk draft hook & caption dari winning library, prediksi performa.
+**MVP (wajib):** dashboard, master data, planner, arsip konten,
+**Input Data (tempel-parse + form manual + OCR korektif) untuk reward & GMV teratribusi**,
+skor konten, matriks produk vs pendapatan, margin per konten, rekomendasi realokasi, export laporan.
+**CSV/otomasi tidak masuk MVP** — menambah kerumitan tanpa nilai pada volume data ini.
+**Fase 2:** perbandingan periode lanjutan, notifikasi WhatsApp/Telegram, papan aliran pendapatan.
+**Fase 3:** AI untuk draft hook & caption dari winning library, prediksi performa, ekstraksi tabel dari screenshot yang lebih andal.
+**Tidak akan dibangun (keputusan sadar):** integrasi API marketplace & bot login otomatis.
 
 **Yang sengaja TIDAK dilakukan di MVP:** scraping otomatis penuh (risiko ToS), fitur sosmed lengkap (komentar/DM),
 akuntansi. Fokus dulu pada keputusan konten → penjualan.
@@ -191,7 +206,8 @@ akuntansi. Fokus dulu pada keputusan konten → penjualan.
 
 | Risiko | Mitigasi |
 |---|---|
-| Data marketplace tidak lengkap / tidak bisa diekspor | Mulai dari CSV yang ada; kolom opsional; nilai kosong tidak memutus skor |
+| **Tidak ada akses data selain TikTok Affiliate; input manual via PC** | Input-first: tempel clipboard + form cepat; indikator kelengkapan; volume konten diturunkan agar bisa dicatat jujur |
+| Input manual terlewat beberapa hari | Indikator kelengkapan menandai hari kosong; skor memakai median periode yang ada, bukan asumsi |
 | Tim tetap kembali ke spreadsheet | Planner dibuat lebih cepat dari sheet (1 klik, mobile-friendly) + laporan otomatis yang tidak ada di sheet |
 | Salah menyimpulkan (atribusi terlalu percaya diri) | Tampilkan asumsi atribusi di UI; labeli "indikatif", bukan "pasti" |
 | Konsentrasi 1 SKU (kasus 82%) | Alert konsentrasi otomatis + rencana diversifikasi 3 SKU/bulan |
