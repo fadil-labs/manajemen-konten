@@ -1,4 +1,5 @@
 import { db } from '../lib/db'
+import { headerTulis } from './tulis'
 import {
   aliran as aliranSeed,
   gmvProduk as gmvSeed,
@@ -26,6 +27,14 @@ export type StatusDb = 'belum' | 'menghubungkan' | 'siap' | 'gagal'
 
 const PESAN_KOSONG = 'Database belum berisi data — memakai data contoh dari lampiran.'
 
+/** klien dengan header tulis; dipakai semua operasi INSERT/UPDATE */
+async function klienTulis() {
+  const c = db()
+  if (!c) throw new Error('Database belum terhubung')
+  const h = await headerTulis()
+  return { c, opsi: h ? { headers: h } : undefined }
+}
+
 // ------------------------------------------------------------------ reward
 export async function muatReward(): Promise<{ data: RewardHarian[]; sumber: SumberData; pesan?: string }> {
   const c = db()
@@ -47,8 +56,7 @@ export async function muatReward(): Promise<{ data: RewardHarian[]; sumber: Sumb
 }
 
 export async function simpanReward(rows: { tanggal: string; reward: number; jenis: JenisHari }[]) {
-  const c = db()
-  if (!c) throw new Error('Database belum terhubung')
+  const { c, opsi } = await klienTulis()
   const { error } = await c.from('reward_harian').upsert(
     rows.map((r) => ({
       tanggal: r.tanggal,
@@ -56,7 +64,7 @@ export async function simpanReward(rows: { tanggal: string; reward: number; jeni
       jenis_hari: r.jenis,
       input_mode: 'tempel',
     })),
-    { onConflict: 'tanggal' },
+    { onConflict: 'tanggal', ...opsi } as never,
   )
   if (error) throw error
   return rows.length
@@ -114,8 +122,7 @@ export async function muatGmv(tanggal?: string): Promise<{ data: GmvProduk[]; su
 }
 
 export async function simpanGmv(rows: { tanggal: string; produkId: string; nama: string; gmv: number; unit: number; baru?: boolean }[]) {
-  const c = db()
-  if (!c) throw new Error('Database belum terhubung')
+  const { c, opsi } = await klienTulis()
   // pastikan produk ada (baris "baru" dari parser bisa belum terdaftar)
   const perlu = rows.filter((r) => r.baru)
   if (perlu.length) {
@@ -128,7 +135,7 @@ export async function simpanGmv(rows: { tanggal: string; produkId: string; nama:
         harga: 0,
         komisi_pct: 0,
       })),
-      { onConflict: 'id', ignoreDuplicates: true },
+      { onConflict: 'id', ignoreDuplicates: true, ...opsi } as never,
     )
     if (error) throw error
   }
@@ -141,7 +148,7 @@ export async function simpanGmv(rows: { tanggal: string; produkId: string; nama:
       unit: r.unit,
       input_mode: 'tempel',
     })),
-    { onConflict: 'tanggal,produk_id' },
+    { onConflict: 'tanggal,produk_id', ...opsi } as never,
   )
   if (error) throw error
   return rows.length
@@ -169,11 +176,10 @@ export async function muatAliran(): Promise<{ data: Aliran[]; sumber: SumberData
 }
 
 export async function ubahAliran(nama: string, aktif: boolean) {
-  const c = db()
-  if (!c) throw new Error('Database belum terhubung')
+  const { c, opsi } = await klienTulis()
   const { error } = await c
     .from('aliran_pendapatan')
-    .update({ aktif, prioritas: aktif ? 'aktif' : 'uji', updated_at: new Date().toISOString() })
+    .update({ aktif, prioritas: aktif ? 'aktif' : 'uji', updated_at: new Date().toISOString() }, opsi as never)
     .eq('nama', nama)
   if (error) throw error
 }

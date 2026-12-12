@@ -15,6 +15,7 @@ import { kandidat } from './data/kandidat'
 import { promptVideo } from './data/prompts'
 import { nf, rp, rpShort } from './lib/format'
 import { Alert, Badge, Bar, Kpi, Panel, Sparkline, Td, Th } from './components/ui'
+import SambungDb from './components/SambungDb'
 import Ringkasan from './pages/Ringkasan'
 import Pendapatan from './pages/Pendapatan'
 import RisetProduk from './pages/RisetProduk'
@@ -80,6 +81,7 @@ export default function App() {
   const [page, setPage] = useState<Page>('ringkasan')
   const [open, setOpen] = useState(false)
   const [focusSku, setFocusSku] = useState<string>('k05')
+  const [dbPanel, setDbPanel] = useState(false)
 
   useEffect(() => {
     const hash = window.location.hash.replace('#', '') as Page
@@ -176,23 +178,30 @@ export default function App() {
               <span className="font-semibold text-slate-200">{nav.find((n) => n.id === page)?.label}</span>
             </div>
             <div className="ml-auto flex items-center gap-2">
-              <span
-                className={`hidden items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-[10.5px] font-semibold sm:flex ${
+              <button
+                onClick={() => setDbPanel(true)}
+                className={`hidden items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-[10.5px] font-semibold transition sm:flex ${
                   status === 'siap'
-                    ? 'border-brand/20 bg-brand/[0.07] text-brand'
+                    ? 'border-brand/20 bg-brand/[0.07] text-brand hover:bg-brand/[0.13]'
                     : status === 'gagal'
-                      ? 'border-amber/25 bg-amber/[0.07] text-amber'
-                      : 'border-white/10 bg-white/[0.03] text-mute'
+                      ? 'border-amber/25 bg-amber/[0.07] text-amber hover:bg-amber/[0.13]'
+                      : 'border-white/10 bg-white/[0.03] text-mute hover:text-slate-200'
                 }`}
-                title={pesan ?? (status === 'siap' ? 'Data dibaca dari Supabase' : 'Memakai data lampiran')}
+                title={pesan ?? (status === 'siap' ? 'Data dibaca dari Supabase · klik untuk ubah' : 'Belum tersambung · klik untuk menghubungkan')}
               >
                 <span
                   className={`h-1.5 w-1.5 rounded-full ${
                     status === 'siap' ? 'bg-brand' : status === 'gagal' ? 'bg-amber' : 'bg-mute2'
                   }`}
                 />
-                {status === 'siap' ? 'Live · database' : status === 'lokal' ? 'Data lampiran' : status === 'memuat' ? 'Memuat…' : 'Data lampiran'}
-              </span>
+                {status === 'siap'
+                  ? 'Tersimpan permanen'
+                  : status === 'lokal'
+                    ? 'Hubungkan database'
+                    : status === 'memuat'
+                      ? 'Memuat…'
+                      : 'Gagal · pakai data lampiran'}
+              </button>
               <button className="btn btn-primary !py-1.5 !text-[11.5px]" onClick={() => go('input')}>
                 + Input cepat
               </button>
@@ -212,6 +221,8 @@ export default function App() {
           {page === 'konten' && <Konten />}
         </main>
       </div>
+
+      {dbPanel && <SambungDb onTutup={() => setDbPanel(false)} />}
     </div>
   )
 }

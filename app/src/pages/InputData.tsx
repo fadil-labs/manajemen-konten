@@ -5,6 +5,8 @@ import { simpanGmv, simpanReward } from '../lib/repo'
 import { dbAktif, pesanError } from '../lib/db'
 import { Badge, Panel, Td, Th } from '../components/ui'
 import SambungDb from '../components/SambungDb'
+import GerbangTulis, { StatusTulis } from '../components/GerbangTulis'
+import { sesiTulis } from '../lib/tulis'
 
 interface Baris {
   mentah: string
@@ -87,6 +89,7 @@ export default function InputData() {
 
   const [simpanStatus, setSimpanStatus] = useState<{ t: 'ok' | 'err' | 'proses'; m: string } | null>(null)
   const [dbPanel, setDbPanel] = useState(false)
+  const [bolehTulis, setBolehTulis] = useState(() => sesiTulis())
 
   const terisi = useMemo(() => new Set(reward30.map((d) => d.d)).size, [reward30])
   const hariIni = new Date().toISOString().slice(0, 10)
@@ -192,6 +195,27 @@ export default function InputData() {
         ))}
       </div>
 
+      {dbAktif() ? (
+        bolehTulis ? (
+          <div className="flex justify-end">
+            <StatusTulis onChange={() => setBolehTulis(sesiTulis())} />
+          </div>
+        ) : (
+          <GerbangTulis onBuka={() => setBolehTulis(true)} />
+        )
+      ) : (
+        <div className="rounded-2xl border border-white/[0.08] bg-white/[0.02] px-4 py-3.5">
+          <div className="text-[12.5px] font-semibold">Database belum terhubung</div>
+          <p className="mt-0.5 text-[11px] leading-relaxed text-mute">
+            Tanpa database, input hanya bertahan selama halaman terbuka. Hubungkan Supabase supaya data
+            tersimpan permanen dan bisa dibuka dari PC lain.
+          </p>
+          <button className="btn btn-primary mt-2.5 !py-1.5 !text-[11px]" onClick={() => setDbPanel(true)}>
+            Hubungkan database
+          </button>
+        </div>
+      )}
+
       <div className="flex gap-1.5 rounded-xl border border-white/[0.08] bg-ink-900/70 p-1">
         {(
           [
@@ -291,8 +315,13 @@ export default function InputData() {
                   </table>
                 </div>
                 <div className="flex gap-2 border-t border-white/[0.06] px-4 py-3">
-                  <button className="btn btn-primary flex-1 !text-[11.5px]" onClick={simpan}>
-                    Simpan {hasil.filter((h) => h.yakin).length} baris
+                  <button
+                    className="btn btn-primary flex-1 !text-[11.5px]"
+                    onClick={() => void simpan()}
+                    disabled={!bolehTulis || !dbAktif()}
+                    title={!dbAktif() ? 'Hubungkan database dulu' : !bolehTulis ? 'Buka kunci untuk menyimpan' : undefined}
+                  >
+                    {bolehTulis ? `Simpan ${hasil.filter((h) => h.gmv).length} baris` : 'Buka kunci untuk menyimpan'}
                   </button>
                   <button className="btn !text-[11.5px]">+ SKU baru</button>
                 </div>
@@ -339,6 +368,7 @@ export default function InputData() {
               </div>
               <button
                 className="btn btn-primary w-full !text-[11.5px]"
+                disabled={!bolehTulis || !dbAktif()}
                 onClick={async () => {
                   if (!manual.gmv) return
                   const p = gmvProduk.find((x) => x.sku === manual.produk)
@@ -459,6 +489,7 @@ export default function InputData() {
               </label>
               <button
                 className="btn btn-primary w-full !text-[11.5px]"
+                disabled={!bolehTulis || !dbAktif()}
                 onClick={async () => {
                   if (!reward.jumlah) return
                   const nilai = parseRupiah(reward.jumlah)

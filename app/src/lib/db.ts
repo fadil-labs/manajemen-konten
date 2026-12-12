@@ -41,6 +41,11 @@ export function simpanKonfigDb(k: KonfigDb) {
   klienCache = undefined
 }
 
+/** URL & kunci yang sedang dipakai (untuk ditampilkan di dialog) */
+export function konfigAktif(): KonfigDb | null {
+  return bacaKonfigDb()
+}
+
 export function hapusKonfigDb() {
   localStorage.removeItem(KUNCI_SIMPAN)
   klienCache = undefined
