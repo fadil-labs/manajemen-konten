@@ -82,12 +82,10 @@ async function buatWorker(onProgres: Progres) {
   onProgres('Memuat mesin OCR…', 8)
   const worker = await createWorker('ind', 1, {
     workerPath: '/ocr/worker.min.js',
-    // Nama berkas dipilih sendiri (bukan nama bawaan paket). Alasannya:
-    // paket tesseract.js-core menamai berkasnya `*.wasm.js`; beberapa server
-    // statis (termasuk Vite preview) menyajikan `*.js` sebagai modul/SPA
-    // fallback sehingga isi .wasm tidak pernah sampai ke worker. Dengan nama
-    // `.wasm` murni, server menyajikannya apa adanya.
-    corePath: '/ocr/tesseract-core-simd-lstm.wasm',
+    // corePath = berkas JavaScript loader; tesseract lalu memuat berkas
+    // .wasm yang namanya sama di folder yang sama (tesseract-core-simd-lstm.wasm).
+    // Dua berkas itu WAJIB ada berpasangan di public/ocr.
+    corePath: '/ocr/tesseract-core-simd-lstm.wasm.js',
     langPath: '/ocr',
     cacheMethod: 'none',
     gzip: true,
@@ -294,8 +292,8 @@ export function uraiOcr(teks: string, produk: ProdukRingkas[] = []): (BarisOcr &
 /**
  * Catatan pemeliharaan aset (public/ocr):
  *   worker.min.js                 dari node_modules/tesseract.js/dist/
- *   tesseract-core-simd-lstm.wasm dari node_modules/tesseract.js-core/  (nama diubah)
- *   tesseract-core-lstm.wasm      idem, cadangan untuk peramban tanpa SIMD
+ *   tesseract-core-simd-lstm.wasm.js + .wasm   dari node_modules/tesseract.js-core/
+ *   tesseract-core-lstm.wasm.js      + .wasm   cadangan untuk peramban tanpa SIMD 
  *   ind.traineddata.gz            npm pack @tesseract.js-data/ind → 4.0.0_best_int/
  * Jalankan `npm run cek:ocr` setelah mengganti versi tesseract.js.
  */

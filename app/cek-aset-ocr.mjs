@@ -1,17 +1,20 @@
 /**
  * Memastikan aset OCR di public/ocr sesuai dengan yang diminta lib/ocr.ts.
  *
- * Kesalahan yang pernah terjadi: berkas disalin sebagai `*.wasm`, sementara
- * tesseract mencari `*.wasm.js` (atau sebaliknya), dan server statis
- * menyajikan nama `*.js` sebagai HTML SPA — OCR gagal tanpa pesan jelas.
+ * Kesalahan yang pernah terjadi: yang disalin hanya `*.wasm` tanpa loader
+ * `*.wasm.js`. Tesseract memakai importScripts pada loader itu, lalu memuat
+ * berkas .wasm bernama sama — jadi keduanya harus ada berpasangan.
  */
 import fs from 'node:fs'
 
 const kode = fs.readFileSync(new URL('./src/lib/ocr.ts', import.meta.url), 'utf8')
 const ambil = (pola) => kode.match(pola)?.[1]
+const loader = ambil(/corePath:\s*'([^']+)'/) // berkas .wasm.js
+const pangkasJs = loader?.replace(/\.js$/, '') // pasangan .wasm-nya
 const wajib = [
   ambil(/workerPath:\s*'([^']+)'/),
-  ambil(/corePath:\s*'([^']+)'/),
+  loader,
+  pangkasJs ? `${pangkasJs}` : null, // tesseract memuat .wasm dari nama loader
   '/ocr/ind.traineddata.gz',
 ].filter(Boolean)
 

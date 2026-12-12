@@ -74,6 +74,8 @@ Unggah/letakkan/Ctrl+V screenshot → teks diekstrak di browser (Tesseract WASM,
 
 **Cara kerjanya (terpasang di aplikasi):**
 1. Gambar diperbesar ke lebar ~3000 px, kontras ditekan, warna biru tombol "Sambungkan" dipertahankan.
+   Mesin: `tesseract.js` + model bahasa Indonesia + core WASM, semuanya disajikan dari `app/public/ocr/`
+   (total 7,7 MB, hanya diunduh saat OCR pertama dipakai).
 2. Tesseract bahasa Indonesia membaca tiap baris tabel → diambil nama, harga, dan estimasi komisi.
 3. Nama dicocokkan ke **produk yang benar-benar ada di database** (bukan daftar kata kunci tetap),
    bobot lebih besar untuk angka/model number, dan harga ±12% ikut menambah keyakinan.
