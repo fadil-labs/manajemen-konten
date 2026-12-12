@@ -103,8 +103,11 @@ export default function App() {
 
   useEffect(() => {
     const baca = () => {
-      const hash = window.location.hash.replace('#', '') as Page
-      if (nav.some((n) => n.id === hash)) setPage(hash)
+      // hash boleh membawa argumen: #studio/k18 → halaman studio, produk k18
+      const [id, arg] = window.location.hash.replace('#', '').split('/')
+      if (!nav.some((n) => n.id === id)) return
+      setPage(id as Page)
+      if (id === 'studio' && arg) setFocusSku(arg)
     }
     baca()
     // halaman lain mengubah hash untuk pindah menu (mis. Alur → Katalog),

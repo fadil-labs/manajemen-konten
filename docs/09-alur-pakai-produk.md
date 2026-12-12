@@ -35,6 +35,21 @@ Satu produk maksimal satu kali per hari, dan produk yang sudah `tayang` tidak di
 Setiap kartu slot membawa satu tombol **"Buka prompt di Studio"** yang membuka Studio dengan
 produk slot itu terpilih — jadi tidak ada lagi tebak-tebakan "hari ini bikin konten apa".
 
+## Tautan langsung (bisa di-bookmark)
+
+Alamat Studio menerima produk di hash, jadi satu produk bisa dibuka langsung
+tanpa klik berlapis:
+
+| Tujuan | Alamat |
+|---|---|
+| Alur kerja | `/#riset` |
+| Katalog tarif | `/#katalog` |
+| Jadwal upload | `/#jadwal` |
+| Prompt satu produk | `/#studio/SOFA-DOOMIS-3S` (atau `/#studio/k18`) |
+
+Tombol produk di Jadwal dan di daftar langkah memakai bentuk ini, sehingga
+refresh tidak pernah membuang pilihan produk.
+
 ## Angka hari ini (12 Des 2026)
 
 - 18 peluang, 9 layak, 13 produk siap dijadwalkan.

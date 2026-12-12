@@ -114,6 +114,16 @@ export default function Jadwal({ onStudio }: { onStudio: (sku: string) => void }
     }
   }
 
+  /**
+   * Klik produk → Studio dengan produk itu terpilih.
+   * `#studio/p24` membuat tujuan terlihat di URL: kalau pengguna me-refresh,
+   * ia tetap mendarat di prompt yang sama, bukan di produk pertama.
+   */
+  const bukaStudio = (sku: string) => {
+    onStudio(sku)
+    window.history.replaceState(null, '', `#studio/${sku}`)
+  }
+
   const strip = Array.from({ length: 8 }, (_, i) => geserTanggal(pilihan, i - 5))
 
   const simpanTayang = async (slot: SlotJadwal, produk: string, produkId?: string) => {
@@ -263,7 +273,7 @@ export default function Jadwal({ onStudio }: { onStudio: (sku: string) => void }
                       ) : p ? (
                         <button
                           className="btn btn-primary shrink-0 !px-2 !py-1 !text-[10.5px]"
-                          onClick={() => onStudio(p.sku)}
+                          onClick={() => bukaStudio(p.sku)}
                         >
                           Ambil prompt →
                         </button>
@@ -299,7 +309,7 @@ export default function Jadwal({ onStudio }: { onStudio: (sku: string) => void }
                         <div className="mt-2 flex flex-wrap gap-1.5">
                           <button
                             className="btn btn-primary !px-2.5 !py-1 !text-[10.5px]"
-                            onClick={() => onStudio(p.sku)}
+                            onClick={() => bukaStudio(p.sku)}
                           >
                             Buka prompt di Studio →
                           </button>
@@ -407,7 +417,7 @@ export default function Jadwal({ onStudio }: { onStudio: (sku: string) => void }
                       <div className="mt-1 text-[10px] text-amber">{t.aksi}</div>
                       <button
                         className="btn btn-primary mt-2 w-full !py-1.5 !text-[11px]"
-                        onClick={() => onStudio(t.produk!.sku)}
+                        onClick={() => bukaStudio(t.produk!.sku)}
                       >
                         Buka {t.produk.promptIds.length} prompt di Studio →
                       </button>
@@ -445,7 +455,7 @@ export default function Jadwal({ onStudio }: { onStudio: (sku: string) => void }
                   .map((t) => (
                     <button
                       key={t.slot.id}
-                      onClick={() => onStudio(t.produk!.sku)}
+                      onClick={() => bukaStudio(t.produk!.sku)}
                       className="flex w-full items-center gap-2 rounded-lg border border-white/[0.07] bg-ink-900/50 px-2.5 py-1.5 text-left transition hover:border-brand/30 hover:bg-brand/[0.05]"
                     >
                       <span className="num w-10 shrink-0 text-[11px] font-bold text-slate-200">{t.slot.jam}</span>
