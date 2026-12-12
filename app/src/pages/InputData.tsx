@@ -1,0 +1,460 @@
+import { useMemo, useState } from 'react'
+import { gmvProduk, reward30 } from '../data/seed'
+import { rp } from '../lib/format'
+import { Badge, Panel, Td, Th } from '../components/ui'
+
+interface Baris {
+  mentah: string
+  nama: string
+  gmv: number | null
+  unit: number | null
+  sku?: string
+  yakin: boolean
+}
+
+const contoh = `Xiaomi TV A Pro 55 2026 | Layar 4K ...\tRp 5,2jt\t1
+Xiaomi TV A 43" FHD 2026 ...\tRp 2,7jt\t1
+COOCAA 32 inch HD Smart LED TV ...\tRp 1,7jt\t1
+SOSEKI Transparan Soy Milk Maker ...\tRp 675,4K\t1
+[Set] [Super Creators] HAN RIVER 4-in-1 ...\tRp 497,4K\t2`
+
+/** ubah "Rp 5,2jt" / "5.200.000" / "675,4K" jadi angka */
+function parseRupiah(s: string): number | null {
+  const t = s.replace(/rp/gi, '').trim().toLowerCase().replace(/\s/g, '')
+  if (!t) return null
+  const m = t.match(/^([\d.,]+)(jt|juta|k|rb|ribu)?$/)
+  if (!m) return null
+  let num = m[1]
+  const suf = m[2]
+  if (suf === 'jt' || suf === 'juta') {
+    num = num.replace(/\./g, '').replace(',', '.')
+    return Math.round(parseFloat(num) * 1_000_000)
+  }
+  if (suf === 'k' || suf === 'rb' || suf === 'ribu') {
+    num = num.replace(/\./g, '').replace(',', '.')
+    return Math.round(parseFloat(num) * 1_000)
+  }
+  // tanpa sufiks: 5.200.000 (titik = ribuan) atau 5,2 (koma = desimal)
+  if (/^\d{1,3}(\.\d{3})+$/.test(num)) return parseInt(num.replace(/\./g, ''), 10)
+  if (num.includes(',') && !num.includes('.')) return Math.round(parseFloat(num.replace(',', '.')))
+  return parseInt(num.replace(/[.,]/g, ''), 10)
+}
+
+function cocokkan(nama: string): string | undefined {
+  const n = nama.toLowerCase()
+  const kunci: [string, string][] = [
+    ['xiaomi tv a pro 55', 'TV-XM-55'],
+    ['tv a pro 55', 'TV-XM-55'],
+    ['xiaomi tv a 43', 'TV-XM-43'],
+    ['tv a 43', 'TV-XM-43'],
+    ['coocaa', 'TV-CC-32'],
+    ['soseki', 'SOSEKI-SOY-10'],
+    ['han river', 'SET-HR-4IN1'],
+  ]
+  for (const [k, sku] of kunci) if (n.includes(k)) return sku
+  return undefined
+}
+
+function urai(teks: string): Baris[] {
+  return teks
+    .split('\n')
+    .map((l) => l.trim())
+    .filter(Boolean)
+    .map((l) => {
+      const parts = l.includes('\t') ? l.split('\t') : l.split(/\s{2,}|\s\|\s|\|/)
+      const bersih = parts.map((p) => p.trim()).filter(Boolean)
+      const angka = bersih.map(parseRupiah).filter((x): x is number => x !== null)
+      const gmv = angka.find((x) => x >= 10000) ?? null
+      const unit = angka.find((x) => x < 10000 && x > 0) ?? null
+      const nama = bersih[0]?.replace(/\s*\.\.\.$/, '').replace(/\s*\|.*$/, '') ?? l
+      const sku = cocokkan(nama)
+      return { mentah: l, nama, gmv, unit, sku, yakin: Boolean(sku && gmv) }
+    })
+}
+
+export default function InputData() {
+  const [teks, setTeks] = useState('')
+  const [hasil, setHasil] = useState<Baris[]>([])
+  const [tersimpan, setTersimpan] = useState<string[]>([])
+  const [tab, setTab] = useState<'tempel' | 'manual' | 'reward'>('tempel')
+
+  const [manual, setManual] = useState({ produk: 'TV-XM-55', gmv: '', unit: '1' })
+  const [reward, setReward] = useState({ tanggal: '2026-12-12', jumlah: '', jenis: 'biasa' })
+
+  const terisi = useMemo(() => 22 + tersimpan.length, [tersimpan])
+
+  const jalankan = (isi: string) => setHasil(urai(isi))
+
+  const simpan = () => {
+    const baru = hasil.filter((h) => h.yakin).map((h) => h.sku!)
+    setTersimpan((s) => [...new Set([...s, ...baru])])
+    setHasil([])
+    setTeks('')
+  }
+
+  return (
+    <div className="space-y-4">
+      <div className="flex flex-wrap items-end gap-3">
+        <div>
+          <h1 className="text-[22px] font-semibold tracking-tight">Input Data</h1>
+          <p className="mt-0.5 text-[12.5px] text-mute">
+            Hanya dari TikTok Affiliate · akses PC · ± 2,5 menit/hari
+          </p>
+        </div>
+        <div className="ml-auto flex items-center gap-2">
+          <Badge tone={terisi >= 25 ? 'ok' : 'warn'}>{terisi}/30 hari terisi</Badge>
+          {tersimpan.length > 0 && <Badge tone="info">{tersimpan.length} produk diperbarui</Badge>}
+        </div>
+      </div>
+
+      {/* status */}
+      <div className="grid gap-3 sm:grid-cols-3">
+        {[
+          { l: 'Kelengkapan 30 hari', v: `${Math.round((terisi / 30) * 100)}%`, s: `${30 - terisi} hari kosong`, t: 'amber' },
+          { l: 'Ritual harian', v: '2,5 mnt', s: '4 tempelan + 1 klik status', t: 'brand' },
+          { l: 'Baris per hari', v: '~15', s: 'tidak butuh otomasi', t: 'brand-2' },
+        ].map((x) => (
+          <div key={x.l} className="panel p-3.5">
+            <div className="label">{x.l}</div>
+            <div className={`num mt-1.5 text-[20px] font-bold ${x.t === 'amber' ? 'text-amber' : x.t === 'brand' ? 'text-brand' : 'text-brand-2'}`}>
+              {x.v}
+            </div>
+            <div className="mt-0.5 text-[10.5px] text-mute2">{x.s}</div>
+          </div>
+        ))}
+      </div>
+
+      <div className="flex gap-1.5 rounded-xl border border-white/[0.08] bg-ink-900/70 p-1">
+        {(
+          [
+            ['tempel', '⌘ Tempel tabel', 'utama'],
+            ['manual', '✎ Form manual', ''],
+            ['reward', '₨ Reward harian', ''],
+          ] as const
+        ).map(([v, l, tag]) => (
+          <button
+            key={v}
+            onClick={() => setTab(v)}
+            className={`flex flex-1 items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-[11.5px] font-semibold transition ${
+              tab === v ? 'bg-ink-700 text-slate-100' : 'text-mute hover:text-slate-200'
+            }`}
+          >
+            {l}
+            {tag && <span className="rounded bg-brand/15 px-1.5 text-[9px] font-bold text-brand">{tag}</span>}
+          </button>
+        ))}
+      </div>
+
+      {tab === 'tempel' && (
+        <div className="grid gap-4 xl:grid-cols-2">
+          <Panel
+            title="Tempel dari clipboard"
+            sub="Ctrl+A → Ctrl+C di tabel TikTok Affiliate → tempel di bawah"
+            right={
+              <button className="btn !px-2 !py-1 !text-[10.5px]" onClick={() => { setTeks(contoh); jalankan(contoh) }}>
+                Isi contoh
+              </button>
+            }
+          >
+            <textarea
+              value={teks}
+              onChange={(e) => setTeks(e.target.value)}
+              placeholder={`Xiaomi TV A Pro 55 2026 | Layar 4K ...\tRp 5,2jt\t1\nCOOCAA 32 inch HD ...\tRp 1,7jt\t1`}
+              className="input min-h-[168px] resize-y font-mono !text-[11px] leading-relaxed"
+              spellCheck={false}
+            />
+            <div className="mt-2.5 flex gap-2">
+              <button className="btn btn-primary flex-1 !text-[11.5px]" onClick={() => jalankan(teks)} disabled={!teks.trim()}>
+                ⌘ Urai tabel
+              </button>
+              <button className="btn !text-[11.5px]" onClick={() => { setTeks(''); setHasil([]) }}>
+                Bersihkan
+              </button>
+            </div>
+            <p className="mt-2.5 rounded-lg border border-brand/15 bg-brand/[0.05] px-2.5 py-2 text-[10.5px] leading-relaxed text-brand/90">
+              Aman: tidak login otomatis, tidak perlu ekstensi, tidak melanggar ketentuan platform.
+            </p>
+          </Panel>
+
+          <Panel
+            title="Hasil urai — verifikasi"
+            sub="Nama dicocokkan ke SKU · Anda yang memutuskan"
+            right={hasil.length > 0 ? <Badge tone={hasil.every((h) => h.yakin) ? 'ok' : 'warn'}>{hasil.filter((h) => h.yakin).length}/{hasil.length} cocok</Badge> : undefined}
+            pad={false}
+          >
+            {hasil.length === 0 ? (
+              <div className="px-4 py-12 text-center text-[12px] text-mute">
+                Tempel tabel lalu klik <span className="font-semibold text-slate-200">Urai tabel</span>.
+                <br />
+                <span className="text-mute2">Parser membaca format: nama · GMV · unit</span>
+              </div>
+            ) : (
+              <>
+                <div className="scroll-x">
+                  <table className="w-full min-w-[440px]">
+                    <thead>
+                      <tr>
+                        <Th>Produk</Th>
+                        <Th right>GMV</Th>
+                        <Th right>Unit</Th>
+                        <Th>SKU</Th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {hasil.map((h, i) => (
+                        <tr key={i} className="hover:bg-white/[0.02]">
+                          <Td>
+                            <div className="max-w-[190px] truncate text-[12px]">{h.nama}</div>
+                          </Td>
+                          <Td right className={h.gmv ? '!text-brand' : '!text-rose'}>
+                            {h.gmv ? rp(h.gmv) : '—'}
+                          </Td>
+                          <Td right>{h.unit ?? '—'}</Td>
+                          <Td>
+                            {h.sku ? (
+                              <Badge tone="ok">{h.sku}</Badge>
+                            ) : (
+                              <Badge tone="warn">baru</Badge>
+                            )}
+                          </Td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+                <div className="flex gap-2 border-t border-white/[0.06] px-4 py-3">
+                  <button className="btn btn-primary flex-1 !text-[11.5px]" onClick={simpan}>
+                    Simpan {hasil.filter((h) => h.yakin).length} baris
+                  </button>
+                  <button className="btn !text-[11.5px]">+ SKU baru</button>
+                </div>
+              </>
+            )}
+          </Panel>
+        </div>
+      )}
+
+      {tab === 'manual' && (
+        <div className="grid gap-4 xl:grid-cols-[1fr_1.2fr]">
+          <Panel title="Form manual" sub="Untuk 2–3 baris, lebih cepat dari menyalin">
+            <div className="space-y-3">
+              <label className="block">
+                <div className="label mb-1.5">Produk</div>
+                <select className="input" value={manual.produk} onChange={(e) => setManual({ ...manual, produk: e.target.value })}>
+                  {gmvProduk.map((p) => (
+                    <option key={p.sku} value={p.sku}>
+                      {p.nama}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <div className="grid grid-cols-2 gap-3">
+                <label className="block">
+                  <div className="label mb-1.5">GMV</div>
+                  <input
+                    className="input"
+                    inputMode="numeric"
+                    placeholder="5200000"
+                    value={manual.gmv}
+                    onChange={(e) => setManual({ ...manual, gmv: e.target.value })}
+                  />
+                </label>
+                <label className="block">
+                  <div className="label mb-1.5">Unit</div>
+                  <input
+                    className="input"
+                    inputMode="numeric"
+                    value={manual.unit}
+                    onChange={(e) => setManual({ ...manual, unit: e.target.value })}
+                  />
+                </label>
+              </div>
+              <button
+                className="btn btn-primary w-full !text-[11.5px]"
+                onClick={() => {
+                  if (!manual.gmv) return
+                  const p = gmvProduk.find((x) => x.sku === manual.produk)
+                  if (!p) return
+                  setTersimpan((s) => [...new Set([...s, p.sku])])
+                  setManual({ ...manual, gmv: '' })
+                }}
+              >
+                Simpan &amp; lanjut (Enter)
+              </button>
+              <p className="text-[10.5px] leading-relaxed text-mute2">
+                Setiap baris menyimpan <span className="font-mono text-mute">input_mode = manual</span> agar asalnya bisa
+                ditelusuri nanti.
+              </p>
+            </div>
+          </Panel>
+
+          <Panel title="Snapshot terakhir" sub="Daftar produk · 12 Des 2026" pad={false}>
+            <div className="scroll-x">
+              <table className="w-full min-w-[420px]">
+                <thead>
+                  <tr>
+                    <Th>Produk</Th>
+                    <Th right>GMV</Th>
+                    <Th right>Unit</Th>
+                    <Th>Status</Th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {gmvProduk.map((p) => (
+                    <tr key={p.sku} className="hover:bg-white/[0.02]">
+                      <Td>
+                        <div className="text-[12px]">{p.nama}</div>
+                        <div className="text-[10px] text-mute2">{p.sku}</div>
+                      </Td>
+                      <Td right className="!text-brand">{rp(p.gmv)}</Td>
+                      <Td right>{p.unit}</Td>
+                      <Td>
+                        {tersimpan.includes(p.sku) ? <Badge tone="ok">diperbarui</Badge> : <Badge tone="mute">tersimpan</Badge>}
+                      </Td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </Panel>
+        </div>
+      )}
+
+      {tab === 'reward' && (
+        <div className="grid gap-4 xl:grid-cols-[1fr_1.3fr]">
+          <Panel title="Reward harian" sub="Dari Analitik Reward — total satu hari">
+            <div className="space-y-3">
+              <label className="block">
+                <div className="label mb-1.5">Tanggal</div>
+                <input
+                  type="date"
+                  className="input"
+                  value={reward.tanggal}
+                  onChange={(e) => setReward({ ...reward, tanggal: e.target.value })}
+                />
+              </label>
+              <label className="block">
+                <div className="label mb-1.5">Total reward (Rp)</div>
+                <input
+                  className="input"
+                  inputMode="numeric"
+                  placeholder="31080"
+                  value={reward.jumlah}
+                  onChange={(e) => setReward({ ...reward, jumlah: e.target.value })}
+                />
+              </label>
+              <label className="block">
+                <div className="label mb-1.5">Jenis hari</div>
+                <div className="flex gap-2">
+                  {[
+                    ['biasa', 'Hari biasa'],
+                    ['event', 'Hari event'],
+                  ].map(([v, l]) => (
+                    <button
+                      key={v}
+                      onClick={() => setReward({ ...reward, jenis: v })}
+                      className={`flex-1 rounded-xl border px-3 py-2 text-[11.5px] font-semibold transition ${
+                        reward.jenis === v
+                          ? 'border-brand/40 bg-brand/[0.09] text-brand'
+                          : 'border-white/10 text-mute hover:border-white/20'
+                      }`}
+                    >
+                      {l}
+                    </button>
+                  ))}
+                </div>
+              </label>
+              <button
+                className="btn btn-primary w-full !text-[11.5px]"
+                onClick={() => {
+                  if (!reward.jumlah) return
+                  setTersimpan((s) => [...new Set([...s, 'hari-' + reward.tanggal])])
+                  setReward({ ...reward, jumlah: '' })
+                }}
+              >
+                Simpan reward
+              </button>
+              <p className="rounded-lg border border-amber/15 bg-amber/[0.05] px-2.5 py-2 text-[10.5px] leading-relaxed text-amber/90">
+                Wajib isi jenis hari. Tanpa itu, lonjakan 8 Des akan terbaca sebagai pertumbuhan padahal efek kampanye.
+              </p>
+            </div>
+          </Panel>
+
+          <Panel title="Reward 30 hari terakhir" sub="Sumber: Analitik Reward · sudah diverifikasi" pad={false}>
+            <div className="scroll-x">
+              <table className="w-full min-w-[420px]">
+                <thead>
+                  <tr>
+                    <Th>Tanggal</Th>
+                    <Th right>Reward</Th>
+                    <Th>Jenis</Th>
+                    <Th>Mode</Th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {[...reward30].reverse().map((d) => (
+                    <tr key={d.d} className="hover:bg-white/[0.02]">
+                      <Td className="!text-[11.5px] text-mute">
+                        {new Date(d.d + 'T00:00:00').toLocaleDateString('id-ID', {
+                          day: '2-digit',
+                          month: 'short',
+                        })}
+                      </Td>
+                      <Td right className={d.jenis === 'event' ? '!text-amber' : ''}>
+                        {rp(d.r)}
+                      </Td>
+                      <Td>{d.jenis === 'event' ? <Badge tone="warn">event</Badge> : <Badge tone="mute">biasa</Badge>}</Td>
+                      <Td className="!text-[10.5px] text-mute2">manual</Td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </Panel>
+        </div>
+      )}
+
+      <div className="grid gap-4 md:grid-cols-3">
+        <Panel title="Ritual harian" sub="2,5 menit dari PC">
+          <ol className="space-y-1.5 text-[11.3px] leading-relaxed text-mute">
+            {[
+              'Analitik Reward → salin total hari ini (~40 dtk)',
+              'Daftar produk → salin tabel GMV (~40 dtk)',
+              'Postingan → salin 10 konten teratas (~40 dtk)',
+              'Planner → ubah status konten tayang (~30 dtk)',
+            ].map((t, i) => (
+              <li key={t} className="flex gap-2">
+                <span className="num grid h-4 w-4 shrink-0 place-items-center rounded bg-brand/12 text-[9.5px] font-bold text-brand">
+                  {i + 1}
+                </span>
+                <span>{t}</span>
+              </li>
+            ))}
+          </ol>
+        </Panel>
+        <Panel title="Mingguan & bulanan" sub="Platform hanya memberi agregat jendela">
+          <ul className="space-y-1.5 text-[11.3px] leading-relaxed text-mute">
+            <li>· <span className="font-semibold text-slate-200">Senin, 10 mnt:</span> tempel jendela 7/30/60 hari, bandingkan.</li>
+            <li>· <span className="font-semibold text-slate-200">Bulanan:</span> unduh PDF laporan untuk arsip.</li>
+            <li>· <span className="font-semibold text-slate-200">Hasil 3 bulan:</span> deret waktu milik Anda sendiri.</li>
+          </ul>
+        </Panel>
+        <Panel title="OCR screenshot" sub="Bantuan, bukan kebenaran">
+          <div className="rounded-xl border-2 border-dashed border-white/10 px-3 py-6 text-center">
+            <div className="text-[18px] opacity-40">⬆</div>
+            <div className="mt-1 text-[11px] text-mute2">Letakkan gambar di sini</div>
+            <div className="mt-0.5 text-[10px] text-mute2">atau pilih file</div>
+          </div>
+          <p className="mt-2 text-[10.5px] leading-relaxed text-amber/80">
+            ⚠ Angka Rp &amp; titik ribuan rawan salah baca. Hasil OCR selalu masuk mode koreksi.
+          </p>
+        </Panel>
+      </div>
+
+      <p className="text-[10.5px] leading-relaxed text-mute2">
+        Parser bekerja pada teks yang Anda tempel — tidak ada koneksi ke akun TikTok Anda. Data contoh memakai angka nyata
+        dari lampiran agar Anda bisa langsung mencoba formatnya.
+      </p>
+    </div>
+  )
+}

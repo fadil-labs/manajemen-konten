@@ -1,0 +1,253 @@
+import { useEffect, useState } from 'react'
+import {
+  aliran,
+  eventTotal,
+  gmvProduk,
+  mcuci,
+  reward30,
+  reward30Total,
+  totalKonten,
+  totalTayangan,
+  totalUnit,
+} from './data/seed'
+import { kandidat } from './data/kandidat'
+import { promptVideo } from './data/prompts'
+import { nf, rp, rpShort } from './lib/format'
+import { Alert, Badge, Bar, Kpi, Panel, Sparkline, Td, Th } from './components/ui'
+import Ringkasan from './pages/Ringkasan'
+import Pendapatan from './pages/Pendapatan'
+import RisetProduk from './pages/RisetProduk'
+import StudioVideo from './pages/StudioVideo'
+import InputData from './pages/InputData'
+import Konten from './pages/Konten'
+
+type Page = 'ringkasan' | 'pendapatan' | 'riset' | 'studio' | 'input' | 'konten'
+
+const nav: { id: Page; label: string; icon: string; badge?: string }[] = [
+  { id: 'ringkasan', label: 'Ringkasan', icon: 'grid' },
+  { id: 'pendapatan', label: 'Pendapatan', icon: 'wallet' },
+  { id: 'riset', label: 'Riset Produk', icon: 'search', badge: `${kandidat.filter((k) => k.komisiPct >= 5 && k.harga > 700000).length}` },
+  { id: 'studio', label: 'Studio Video', icon: 'film', badge: `${promptVideo.length}` },
+  { id: 'input', label: 'Input Data', icon: 'input', badge: '2 mnt' },
+  { id: 'konten', label: 'Arsip Konten', icon: 'layers' },
+]
+
+const icons: Record<string, JSX.Element> = {
+  grid: (
+    <>
+      <rect x="3" y="3" width="7" height="7" rx="2" />
+      <rect x="14" y="3" width="7" height="7" rx="2" />
+      <rect x="3" y="14" width="7" height="7" rx="2" />
+      <rect x="14" y="14" width="7" height="7" rx="2" />
+    </>
+  ),
+  wallet: (
+    <>
+      <path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H18a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3z" />
+      <path d="M16 12.5h2.5" />
+    </>
+  ),
+  search: (
+    <>
+      <circle cx="11" cy="11" r="7" />
+      <path d="m20 20-3.5-3.5" />
+    </>
+  ),
+  film: (
+    <>
+      <rect x="3" y="4" width="18" height="16" rx="2.5" />
+      <path d="M8 4v16M16 4v16M3 12h18M3 8h5M3 16h5M16 8h5M16 16h5" />
+    </>
+  ),
+  input: (
+    <>
+      <rect x="2.5" y="5" width="19" height="14" rx="2.5" />
+      <path d="M7 9.5h3M7 13h6M7 16.5h2" />
+      <path d="M14.5 15.5h4" />
+    </>
+  ),
+  layers: (
+    <>
+      <path d="m12 3 9 5-9 5-9-5z" />
+      <path d="m3 13 9 5 9-5" />
+    </>
+  ),
+}
+
+export default function App() {
+  const [page, setPage] = useState<Page>('ringkasan')
+  const [open, setOpen] = useState(false)
+  const [focusSku, setFocusSku] = useState<string>('k05')
+
+  useEffect(() => {
+    const hash = window.location.hash.replace('#', '') as Page
+    if (nav.some((n) => n.id === hash)) setPage(hash)
+  }, [])
+
+  const go = (p: Page) => {
+    setPage(p)
+    setOpen(false)
+    window.location.hash = p
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+
+  const bukaStudio = (sku: string) => {
+    setFocusSku(sku)
+    go('studio')
+  }
+
+  const kelengkapan = 73
+
+  return (
+    <div className="min-h-screen lg:grid lg:grid-cols-[248px_1fr]">
+      {/* ---------------- SIDEBAR ---------------- */}
+      <aside
+        className={`fixed inset-y-0 left-0 z-40 w-[248px] border-r border-white/[0.07] bg-ink-900/95 backdrop-blur-xl transition-transform lg:static lg:translate-x-0 ${
+          open ? 'translate-x-0' : '-translate-x-full'
+        }`}
+      >
+        <div className="flex h-full flex-col">
+          <div className="flex items-center gap-2.5 px-4 py-4">
+            <div className="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-brand to-brand-2 text-[13px] font-extrabold text-[#04140d] shadow-lg shadow-brand/20">
+              KO
+            </div>
+            <div className="leading-tight">
+              <div className="font-display text-[14px] font-semibold tracking-tight">KontenOps</div>
+              <div className="text-[10px] font-medium uppercase tracking-[0.12em] text-mute2">Nofiati Ayu</div>
+            </div>
+            <button
+              onClick={() => setOpen(false)}
+              className="ml-auto text-mute lg:hidden"
+              aria-label="Tutup menu"
+            >
+              ✕
+            </button>
+          </div>
+
+          <nav className="mt-1 flex-1 space-y-0.5 px-2">
+            <div className="label px-2.5 pb-1.5 pt-3">Ringkasan</div>
+            {nav.slice(0, 2).map((n) => (
+              <NavItem key={n.id} n={n} active={page === n.id} onClick={() => go(n.id)} />
+            ))}
+            <div className="label px-2.5 pb-1.5 pt-3">Kerja Harian</div>
+            {nav.slice(2).map((n) => (
+              <NavItem key={n.id} n={n} active={page === n.id} onClick={() => go(n.id)} />
+            ))}
+          </nav>
+
+          <div className="m-3 rounded-xl border border-white/[0.07] bg-ink-850/60 p-3">
+            <div className="flex items-center justify-between">
+              <span className="label">Kelengkapan data</span>
+              <span className="num text-[11px] font-bold text-amber">{kelengkapan}%</span>
+            </div>
+            <div className="mt-2 h-[4px] overflow-hidden rounded-full bg-ink-700">
+              <div className="h-full rounded-full bg-gradient-to-r from-amber to-brand" style={{ width: `${kelengkapan}%` }} />
+            </div>
+            <p className="mt-2 text-[10.5px] leading-snug text-mute2">22/30 hari terisi · hanya TikTok Affiliate (PC)</p>
+          </div>
+        </div>
+      </aside>
+
+      {open && <div className="fixed inset-0 z-30 bg-black/60 lg:hidden" onClick={() => setOpen(false)} />}
+
+      {/* ---------------- MAIN ---------------- */}
+      <div className="min-w-0">
+        <header className="sticky top-0 z-20 border-b border-white/[0.06] bg-ink-950/80 px-4 py-2.5 backdrop-blur-xl lg:px-6">
+          <div className="flex items-center gap-3">
+            <button
+              onClick={() => setOpen(true)}
+              className="btn !px-2.5 !py-1.5 lg:hidden"
+              aria-label="Buka menu"
+            >
+              ☰
+            </button>
+            <div className="hidden items-center gap-2 text-[11.5px] text-mute2 sm:flex">
+              <span className="text-mute">Workspace</span>
+              <span className="text-mute2">/</span>
+              <span className="font-semibold text-slate-200">{nav.find((n) => n.id === page)?.label}</span>
+            </div>
+            <div className="ml-auto flex items-center gap-2">
+              <span className="hidden items-center gap-1.5 rounded-lg border border-brand/20 bg-brand/[0.07] px-2.5 py-1.5 text-[10.5px] font-semibold text-brand sm:flex">
+                <span className="h-1.5 w-1.5 rounded-full bg-brand" /> Data 12 Des 2026
+              </span>
+              <button className="btn btn-primary !py-1.5 !text-[11.5px]" onClick={() => go('input')}>
+                + Input cepat
+              </button>
+              <div className="grid h-7 w-7 place-items-center rounded-full bg-gradient-to-br from-violet to-brand-2 text-[11px] font-bold text-ink-950">
+                NA
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <main className="px-4 py-5 lg:px-6 lg:py-6">
+          {page === 'ringkasan' && <Ringkasan onGo={go} onStudio={bukaStudio} />}
+          {page === 'pendapatan' && <Pendapatan />}
+          {page === 'riset' && <RisetProduk onStudio={bukaStudio} />}
+          {page === 'studio' && <StudioVideo focusSku={focusSku} />}
+          {page === 'input' && <InputData />}
+          {page === 'konten' && <Konten />}
+        </main>
+      </div>
+    </div>
+  )
+}
+
+function NavItem({
+  n,
+  active,
+  onClick,
+}: {
+  n: { id: Page; label: string; icon: string; badge?: string }
+  active: boolean
+  onClick: () => void
+}) {
+  return (
+    <button
+      onClick={onClick}
+      className={`group flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2 text-[12.5px] font-medium transition ${
+        active
+          ? 'bg-brand/[0.12] text-brand ring-1 ring-brand/25'
+          : 'text-mute hover:bg-white/[0.045] hover:text-slate-200'
+      }`}
+    >
+      <svg
+        viewBox="0 0 24 24"
+        className="h-4 w-4 shrink-0"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.7"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        {icons[n.icon]}
+      </svg>
+      <span className="truncate">{n.label}</span>
+      {n.badge && (
+        <span
+          className={`num ml-auto rounded-md px-1.5 py-[1px] text-[9.5px] font-bold ${
+            active ? 'bg-brand/20 text-brand' : 'bg-white/[0.07] text-mute'
+          }`}
+        >
+          {n.badge}
+        </span>
+      )}
+    </button>
+  )
+}
+
+/* diekspor ulang agar halaman lain memakai angka yang sama */
+export const shared = {
+  reward30Total,
+  eventTotal,
+  gmv: gmvProduk.reduce((s, p) => s + p.gmv, 0),
+  unit: totalUnit,
+  tayangan: totalTayangan,
+  konten: totalKonten,
+  mcuci,
+  aliran,
+  reward30,
+  peta: { rp, rpShort, nf },
+  ui: { Alert, Badge, Bar, Kpi, Panel, Sparkline, Td, Th },
+}
+export const _shared = shared
