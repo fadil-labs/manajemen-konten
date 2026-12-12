@@ -290,7 +290,13 @@ export default function Ringkasan({
 
           <Panel
             title="Status data"
-            sub={status === 'siap' ? 'Tersambung Supabase · tersimpan permanen' : 'Hanya TikTok Affiliate · akses PC'}
+            sub={
+              status === 'siap'
+                ? 'Tersambung Supabase · tersimpan permanen'
+                : status === 'memuat'
+                  ? 'Menghubungkan database…'
+                  : 'Hanya TikTok Affiliate · akses PC'
+            }
           >
             <div className="flex items-center gap-3">
               <div className="relative">
@@ -316,7 +322,9 @@ export default function Ringkasan({
                 <span className="text-mute2">
                   {status === 'siap'
                     ? 'Dibaca dari database · input baru langsung tampil di halaman ini.'
-                    : 'Memakai data lampiran — hubungkan database agar input tersimpan permanen.'}
+                    : status === 'memuat'
+                      ? 'Menunggu data dari database; sementara memakai angka lampiran.'
+                      : 'Memakai data lampiran — hubungkan database agar input tersimpan permanen.'}
                 </span>
               </div>
             </div>

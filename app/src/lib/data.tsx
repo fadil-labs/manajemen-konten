@@ -92,6 +92,9 @@ export function DataProvider({ children }: { children: ReactNode }) {
 
     setSumber(dariDb ? 'supabase' : 'lokal')
     setStatus(dariDb ? 'siap' : 'gagal')
+    if (import.meta.env.DEV) {
+      console.info('[KontenOps] status DB:', dariDb ? 'siap' : 'gagal', gagal.length ? gagal : '')
+    }
     setPesan(gagal.length ? [...new Set(gagal)].join(' · ') : undefined)
   }, [])
 
