@@ -416,3 +416,24 @@ export async function simpanAlurProduk(baris: AlurRow) {
   if (error) throw error
   return true
 }
+
+/**
+ * Isi jam tayang konten yang belum punya jam.
+ *
+ * Kenapa perlu: konten lama (impor sheet) hanya menyimpan tanggal, tanpa jam.
+ * Jadwal mencocokkan konten ke slot lewat jam, jadi tanpa jam semua slot
+ * terlihat kosong meskipun kontennya ada. Alih-alih menebak jam di UI,
+ * pengisian dilakukan sadar oleh pengguna dan tercatat ke database.
+ */
+export async function isiJamTayang(id: number, menit: number) {
+  if (!Number.isInteger(menit) || menit < 0 || menit >= 24 * 60) {
+    throw new Error('Jam harus di antara 00.00 dan 23.59')
+  }
+  const { c, opsi } = await klienTulis()
+  const { error } = await c
+    .from('konten')
+    .update({ menit_tayang: menit }, opsi as never)
+    .eq('id', id)
+  if (error) throw error
+  return true
+}

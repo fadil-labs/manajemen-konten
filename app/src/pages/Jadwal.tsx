@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { useData } from '../lib/data'
 import { dbAktif, pesanError } from '../lib/db'
 import { sesiTulis } from '../lib/tulis'
-import { tandaiTayang } from '../lib/repo'
+import { isiJamTayang, tandaiTayang } from '../lib/repo'
 import {
   TARGET_HARIAN,
   buatJadwal,
@@ -90,6 +90,29 @@ export default function Jadwal({ onStudio }: { onStudio: (sku: string) => void }
   const tugasHari = useMemo(() => susunTugas(hariIni, sudahTayang), [hariIni, sudahTayang])
   const tugasRingkas = ringkasTugas(tugasHari)
   const tugasSemua = useMemo(() => susunTugas(semua, sudahTayang), [semua, sudahTayang])
+
+  // Konten di tanggal ini yang belum punya jam tayang. Selama jamnya kosong,
+  // konten TIDAK BISA menutup slot — jadi ini harus terlihat, bukan disembunyikan.
+  const tanpaJam = useMemo(
+    () =>
+      konten.filter(
+        (k) => k.tayangPada === pilihan && k.id != null && (k.menitTayang === null || k.menitTayang === undefined),
+      ),
+    [konten, pilihan],
+  )
+
+  const isiJam = async (id: number, jam: string) => {
+    const [h, m] = jam.split(':').map(Number)
+    if (Number.isNaN(h) || Number.isNaN(m)) return
+    setAksi({ t: 'proses', m: 'Menyimpan jam tayang…' })
+    try {
+      await isiJamTayang(id, h * 60 + m)
+      setAksi({ t: 'ok', m: `Jam tayang disimpan (${jam}). Slot langsung dihitung ulang.` })
+      muatUlang()
+    } catch (e) {
+      setAksi({ t: 'err', m: pesanError(e) })
+    }
+  }
 
   const strip = Array.from({ length: 8 }, (_, i) => geserTanggal(pilihan, i - 5))
 
@@ -237,12 +260,19 @@ export default function Jadwal({ onStudio }: { onStudio: (sku: string) => void }
                         <span className={`shrink-0 rounded-md border px-2 py-1 text-[10px] font-semibold ${g.chip}`}>
                           terpenuhi
                         </span>
+                      ) : p ? (
+                        <button
+                          className="btn btn-primary shrink-0 !px-2 !py-1 !text-[10.5px]"
+                          onClick={() => onStudio(p.sku)}
+                        >
+                          Ambil prompt →
+                        </button>
                       ) : (
                         <button
                           className="btn shrink-0 !px-2 !py-1 !text-[10.5px]"
                           onClick={() => setPanelSekarang(s.id)}
                         >
-                          Tandai tayang
+                          Catat tayang
                         </button>
                       )}
                     </div>
@@ -276,8 +306,9 @@ export default function Jadwal({ onStudio }: { onStudio: (sku: string) => void }
                           <button
                             className="btn !px-2 !py-1 !text-[10px]"
                             onClick={() => setPanelSekarang(s.id)}
+                            title="Catat konten yang sudah benar-benar diunggah"
                           >
-                            Sudah tayang
+                            Sudah diunggah? catat
                           </button>
                         </div>
                       </div>
@@ -435,6 +466,38 @@ export default function Jadwal({ onStudio }: { onStudio: (sku: string) => void }
               {tugasRingkas.inti > 0 && <> · {tugasRingkas.inti} slot tier inti</>}
             </div>
           </Panel>
+
+          {tanpaJam.length > 0 && (
+            <Panel
+              title={`${tanpaJam.length} konten tanpa jam tayang`}
+              sub="Slot hanya bisa tertutup kalau jam tayangnya tercatat — isi jamnya di sini"
+            >
+              <div className="space-y-1.5">
+                {tanpaJam.map((k) => (
+                  <div
+                    key={k.id}
+                    className="flex flex-wrap items-center gap-2 rounded-lg border border-amber/25 bg-amber/[0.05] px-2.5 py-1.5"
+                  >
+                    <span className="min-w-0 flex-1 truncate text-[11px] text-slate-200">{k.judul}</span>
+                    <span className="text-[9.5px] text-mute2">@{k.akun}</span>
+                    <input
+                      type="time"
+                      defaultValue="11:00"
+                      className="input !w-24 !px-2 !py-1 !text-[11px]"
+                      onChange={(e) => {
+                        const jam = e.currentTarget.value
+                        if (jam) void isiJam(k.id as number, jam)
+                      }}
+                    />
+                  </div>
+                ))}
+              </div>
+              <p className="mt-2 text-[10.5px] leading-relaxed text-mute2">
+                Pilih jam tayang sebenarnya. Begitu tersimpan, konten itu langsung dipasangkan ke slot
+                terdekat (toleransi ±70 menit) dan slot berubah jadi hijau.
+              </p>
+            </Panel>
+          )}
 
           <Panel title="Kenapa hanya 4 slot" sub="Bukan 30 VT/hari seperti di sheet">
             <ul className="space-y-2 text-[11.3px] leading-relaxed text-mute">
