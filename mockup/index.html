@@ -117,7 +117,7 @@
       <a href="#" data-p="planner"><span class="ic">▤</span> Planner</a>
       <a href="#" data-p="konten"><span class="ic">▶</span> Konten <span class="pill">1.068</span></a>
       <a href="#" data-p="produk"><span class="ic">◈</span> Produk &amp; Akun</a>
-      <a href="#" data-p="jual"><span class="ic">₨</span> Penjualan &amp; GMV <span class="pill hot">baru</span></a>
+      <a href="#" data-p="jual"><span class="ic">₨</span> Pendapatan &amp; Margin <span class="pill hot">baru</span></a>
     </nav>
     <div class="navlab">Sistem</div>
     <nav class="nav">
@@ -139,28 +139,28 @@
 
       <div class="grid k4" style="margin-bottom:14px">
         <div class="card kpi">
-          <div class="lab">GMV hari ini <span class="tag t-ok">baru</span></div>
-          <div class="val">10,77<small> jt</small></div>
-          <div class="dlt up">▲ 6 unit · AOV Rp 1,8 jt</div>
-          <div class="meter"><i style="width:68%;background:linear-gradient(90deg,#22d3ee,#4ade80)"></i></div>
+          <div class="lab">Reward 30 hari <span class="tag t-ok">pendapatan</span></div>
+          <div class="val">1,57<small> jt</small></div>
+          <div class="dlt up">▲ +20,5% vs 30 hari sebelumnya</div>
+          <div class="meter"><i style="width:22%;background:linear-gradient(90deg,#22d3ee,#4ade80)"></i></div>
         </div>
         <div class="card kpi">
-          <div class="lab">GMV / 1.000 tayangan</div>
-          <div class="val">71.819</div>
-          <div class="dlt neu">● baseline terukur hari ini</div>
-          <div class="meter"><i style="width:56%;background:linear-gradient(90deg,#a78bfa,#22d3ee)"></i></div>
+          <div class="lab">Reward / hari</div>
+          <div class="val">52<small> rb</small></div>
+          <div class="dlt neu">● ± 12,5 order/bulan</div>
+          <div class="meter"><i style="width:18%;background:linear-gradient(90deg,#a78bfa,#22d3ee)"></i></div>
         </div>
         <div class="card kpi">
-          <div class="lab">Tayangan tanpa pendapatan <span class="tag t-bad">kebocoran</span></div>
-          <div class="val">82<small> %</small></div>
-          <div class="dlt down">▼ Samsung WABOH42 → Rp 0</div>
-          <div class="meter"><i style="width:82%;background:linear-gradient(90deg,#7c3aed,#f87171)"></i></div>
+          <div class="lab">Reward / konten <span class="tag t-bad">rendah</span></div>
+          <div class="val">18.223</div>
+          <div class="dlt down">▼ 1.068 konten = Rp 2.685 lifetime</div>
+          <div class="meter"><i style="width:9%;background:linear-gradient(90deg,#f59e0b,#f87171)"></i></div>
         </div>
         <div class="card kpi">
-          <div class="lab">Konsentrasi GMV</div>
-          <div class="val">73<small> %</small></div>
-          <div class="dlt neu">● 3 unit TV dari 5 SKU</div>
-          <div class="meter"><i style="width:73%;background:linear-gradient(90deg,#f59e0b,#fbbf24)"></i></div>
+          <div class="lab">Ketergantungan kanal <span class="tag t-bad">risiko</span></div>
+          <div class="val">100<small> %</small></div>
+          <div class="dlt down">▼ 9 aliran lain Rp 0</div>
+          <div class="meter"><i style="width:100%;background:linear-gradient(90deg,#7c3aed,#f87171)"></i></div>
         </div>
       </div>
 
@@ -213,6 +213,8 @@
           <div class="card" style="margin-bottom:14px">
             <h3>Alert &amp; peluang</h3>
             <div class="sub">Yang harus Anda putuskan hari ini</div>
+            <div class="alert"><div class="ai">🔒</div><div><b>100% pendapatan dari 1 program</b><p>TikTok Shop untuk Kreator = 100% di 7, 30, dan 60 hari. 9 aliran lain Rp 0. Tarif platform berubah = pendapatan langsung berubah.</p><button>Buka peta aliran pendapatan</button></div></div>
+            <div class="alert warn"><div class="ai">💸</div><div><b>Rp 18.223 per konten per bulan</b><p>1.068 konten seumur hidup hanya Rp 2.867.382. Kalau 1 video butuh 30–60 menit kerja, konten belum menghasilkan laba.</p><button>Hitung margin per konten</button></div></div>
             <div class="alert"><div class="ai">🔥</div><div><b>82% tayangan, Rp 0 pendapatan</b><p>Samsung WABOH42 juara tayangan tetapi tidak menghasilkan GMV hari ini. Realokasikan 30–40% slotnya ke TV yang sudah terbukti membayar.</p><button>Jalankan realokasi produk</button></div></div>
             <div class="alert info"><div class="ai">📈</div><div><b>Produk yang menjual kurang dipromosikan</b><p>3 unit TV = 73% GMV. Xiaomi 55 & 43 hanya dapat porsi konten kecil. Tambah 3 konten TV/pekan.</p><button>Jadwalkan konten TV</button></div></div>
             <div class="alert warn"><div class="ai">💬</div><div><b>10 komentar dari 2.568 suka</b><p>Tidak ada CTA pemicu tanya. Tambahkan 1 pertanyaan + 1 arahan keranjang kuning di 20 konten berikutnya.</p><button>Pasang template CTA</button></div></div>
@@ -231,6 +233,54 @@
             </table>
             <div class="note">Planner sebaiknya mengunci target pada kapasitas nyata, bukan angka yang tidak pernah tercapai.</div>
           </div>
+        </div>
+      </div>
+
+      <div class="grid k2" style="margin-bottom:14px">
+        <div class="card">
+          <h3>Kurva reward — baseline vs event</h3>
+          <div class="sub">Lonjakan 8 Des lalu kembali datar: pendapatan berbasis event, bukan aliran stabil</div>
+          <svg viewBox="0 0 560 150" style="width:100%;height:150px">
+            <defs><linearGradient id="ra" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#22d3ee" stop-opacity=".35"/><stop offset="100%" stop-color="#22d3ee" stop-opacity="0"/>
+            </linearGradient></defs>
+            <line x1="0" y1="120" x2="560" y2="120" stroke="#1f2a3a"/>
+            <line x1="0" y1="80" x2="560" y2="80" stroke="#16202e"/>
+            <line x1="0" y1="40" x2="560" y2="40" stroke="#16202e"/>
+            <path d="M0,118 L60,116 L120,119 L180,114 L240,117 L300,112 L330,72 L360,22 L390,58 L420,62 L450,60 L480,64 L510,66 L540,12 L560,60 L560,120 L0,120 Z" fill="url(#ra)"/>
+            <polyline points="0,118 60,116 120,119 180,114 240,117 300,112 330,72 360,22 390,58 420,62 450,60 480,64 510,66 540,12 560,60"
+              fill="none" stroke="#22d3ee" stroke-width="2.2" stroke-linejoin="round"/>
+            <circle cx="360" cy="22" r="4" fill="#4ade80"/>
+            <circle cx="540" cy="12" r="4" fill="#fbbf24"/>
+            <text x="352" y="14" fill="#8b9bb4" font-size="9">8 Des · event</text>
+            <text x="500" y="8" fill="#8b9bb4" font-size="9">12 Des · hari terbaik</text>
+          </svg>
+          <table style="margin-top:8px">
+            <thead><tr><th>Jendela</th><th class="num">Reward</th><th class="num">/hari</th><th class="num">Pertumbuhan</th></tr></thead>
+            <tbody>
+              <tr><td>7 hari</td><td class="num">Rp 748.075</td><td class="num">Rp 106.868</td><td class="num" style="color:#63e08e">+323,8%*</td></tr>
+              <tr><td>30 hari</td><td class="num">Rp 1.567.180</td><td class="num">Rp 52.239</td><td class="num" style="color:#63e08e">+20,5%</td></tr>
+              <tr><td>60 hari</td><td class="num">Rp 2.867.382</td><td class="num">Rp 47.790</td><td class="num" style="color:#63e08e">+414,4%*</td></tr>
+            </tbody>
+          </table>
+          <div class="note">*Persentase besar dari basis kecil (Rp 176.934) — artefak event, bukan tren. MoM +20,5% yang lebih jujur.</div>
+        </div>
+        <div class="card">
+          <h3>Peta 10 aliran pendapatan</h3>
+          <div class="sub">Anda memakai 1 pintu dari 10 — LIVE adalah peluang terbesar</div>
+          <table>
+            <thead><tr><th>Aliran</th><th class="num">Porsi</th><th>Aksi</th></tr></thead>
+            <tbody>
+              <tr><td>TikTok Shop untuk Kreator</td><td class="num" style="color:#63e08e">100%</td><td><span class="tag t-ok">Aktif</span></td></tr>
+              <tr><td><b>Reward LIVE</b></td><td class="num">0%</td><td><span class="tag t-vio">Prioritas uji</span></td></tr>
+              <tr><td><b>TikTok Shop for Seller</b></td><td class="num">0%</td><td><span class="tag t-vio">Buka toko sendiri</span></td></tr>
+              <tr><td>Creator Marketplace</td><td class="num">0%</td><td><span class="tag t-warn">Brand deal</span></td></tr>
+              <tr><td>Hadiah Video</td><td class="num">0%</td><td><span class="tag t-warn">Coba</span></td></tr>
+              <tr><td>Insentif LIVE / Game</td><td class="num">0%</td><td><span class="tag t-warn">Cek syarat</span></td></tr>
+              <tr><td>Langganan · Layanan+ · Artis</td><td class="num">0%</td><td><span class="tag" style="background:#25324a;color:#a9bcd8">Nanti</span></td></tr>
+            </tbody>
+          </table>
+          <div class="note">Satu kanal tambahan yang menyumbang 10% sudah menurunkan risiko secara drastis.</div>
         </div>
       </div>
 
@@ -306,6 +356,8 @@
           <table>
             <thead><tr><th>Aturan</th><th>Kondisi</th><th>Aksi</th></tr></thead>
             <tbody>
+              <tr><td><b>Hentikan (margin)</b></td><td>Komisi &lt; biaya produksi</td><td><span class="tag t-bad">Stop produksi</span></td></tr>
+              <tr><td><b>Diversifikasi</b></td><td>1 kanal &gt;90% pendapatan</td><td><span class="tag t-vio">Buka kanal baru</span></td></tr>
               <tr><td><b>Realokasi</b></td><td>Porsi tayangan &gt;20% tapi porsi GMV &lt;10%</td><td><span class="tag t-bad">Pindah slot</span></td></tr>
               <tr><td><b>Perbesar</b></td><td>GMV tinggi tapi porsi tayangan &lt;10%</td><td><span class="tag t-ok">Tambah konten</span></td></tr>
               <tr><td>Perbanyak</td><td>Skor ≥ 75 &amp; umur ≥ 7 hari</td><td><span class="tag t-ok">Duplikasi angle</span></td></tr>
@@ -327,7 +379,8 @@
         <table>
           <thead><tr><th>#</th><th>Aksi</th><th>Pemilik</th><th class="num">Target</th></tr></thead>
           <tbody>
-            <tr><td>0</td><td><b>Realokasi 30–40% slot mesin cuci → TV</b> (tanpa menambah total konten)</td><td>Owner</td><td class="num">GMV/1.000 tayangan</td></tr>
+            <tr><td>0</td><td><b>Buka aliran pendapatan kedua</b> (LIVE atau Seller) — 100% dari 1 program adalah risiko terbesar</td><td>Owner</td><td class="num">2 kanal aktif</td></tr>
+            <tr><td>0b</td><td><b>Realokasi 30–40% slot mesin cuci → TV</b> (tanpa menambah total konten)</td><td>Owner</td><td class="num">GMV/1.000 tayangan</td></tr>
             <tr><td>1</td><td>Turunkan volume 30 → 6–10/hari, wajib hook + 1 pertanyaan + CTA</td><td>Admin</td><td class="num">+300% komentar</td></tr>
             <tr><td>2</td><td>Buat 10 konten dari 2 pemenang (Samsung TV, Kasur Mixta)</td><td>Kreator</td><td class="num">10 konten</td></tr>
             <tr><td>3</td><td>Ganti 51 slot jam → 3 jendela (11–14, 18–21, 21–23)</td><td>Planner</td><td class="num">3 jendela</td></tr>
@@ -424,7 +477,31 @@
 
     <!-- ============ PENJUALAN ============ -->
     <section class="page" id="p-jual">
-      <div class="top"><div><h1>Penjualan &amp; GMV Teratribusi</h1><p>Angka otoritatif dari platform — bukan model atribusi buatan sendiri</p></div><div class="spacer"></div><button class="btn pri">Impor GMV harian</button></div>
+      <div class="top"><div><h1>Pendapatan &amp; Margin</h1><p>Reward komisi otoritatif platform · margin per konten</p></div><div class="spacer"></div><button class="btn pri">Impor reward harian</button></div>
+      <div class="card" style="margin-bottom:14px;border-color:#2f4a34">
+        <h3 style="color:#c9f7d8">Rangkuman ekonomi (60 hari)</h3>
+        <div class="sub">Tiga angka yang benar-benar menentukan: pendapatan, biaya, margin</div>
+        <div class="grid k3" style="gap:12px">
+          <div>
+            <div class="muted">Pendapatan (reward)</div>
+            <div style="font-size:20px;font-weight:750;color:#63e08e">Rp 2.867.382</div>
+            <div class="muted" style="margin-top:4px">Rp 47.790/hari · 100% 1 kanal</div>
+          </div>
+          <div>
+            <div class="muted">Konten terbit</div>
+            <div style="font-size:20px;font-weight:750">1.068</div>
+            <div class="muted" style="margin-top:4px">Reward/konten lifetime Rp 2.685</div>
+          </div>
+          <div>
+            <div class="muted">Margin per konten</div>
+            <div style="font-size:20px;font-weight:750;color:#ffb4b4">belum terukur</div>
+            <div class="muted" style="margin-top:4px">Isi biaya produksi untuk menghitung</div>
+          </div>
+        </div>
+        <div class="note"><b style="color:#f7c561">Koreksi penting:</b> estimasi saya "Rp 323 jt GMV/bulan" <b>salah ±14,4×</b>.
+          Dengan proxy komisi 6,94% (dari 12 Des), GMV 30 hari ≈ <b>Rp 22,4 juta</b>, bukan Rp 323 juta.
+          12 Des adalah hari terbaik (±14× rata-rata), bukan hari biasa.</div>
+      </div>
       <div class="grid k4" style="margin-bottom:14px">
         <div class="card kpi"><div class="lab">GMV 12 Des 2026</div><div class="val">10,77<small> jt</small></div><div class="dlt up">Rp 10.772.800 · 6 unit</div></div>
         <div class="card kpi"><div class="lab">AOV</div><div class="val">1,80<small> jt</small></div><div class="dlt neu">Rp 1.795.467 per unit</div></div>
@@ -452,6 +529,35 @@
           <div class="rec"><div class="rb" style="background:#a78bfa"></div><div><b>C. Tiket kecil / set · &lt; Rp 500 rb</b><p>HAN RIVER 4-in-1 — 2 unit, Rp 249 rb/unit. Keputusan cepat.</p><div class="why">Strategi: volume + bundling + promo impulse, hook 3 detik langsung ke keranjang</div></div></div>
         </div>
       </div>
+      <div class="grid k2" style="margin-bottom:14px">
+        <div class="card"><h3>Reward per kanal</h3><div class="sub">7 / 30 / 60 hari — semua 100% dari satu sumber</div>
+          <table>
+            <thead><tr><th>Kanal</th><th class="num">7 hari</th><th class="num">30 hari</th><th class="num">60 hari</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td>TikTok Shop untuk Kreator</td><td class="num">Rp 748.075</td><td class="num">Rp 1.567.180</td><td class="num">Rp 2.867.382</td><td><span class="tag t-ok">100%</span></td></tr>
+              <tr><td>TikTok Shop for Seller</td><td class="num">Rp 0</td><td class="num">Rp 0</td><td class="num">Rp 0</td><td><span class="tag t-bad">0%</span></td></tr>
+              <tr><td>Reward LIVE</td><td class="num">Rp 0</td><td class="num">Rp 0</td><td class="num">Rp 0</td><td><span class="tag t-bad">0%</span></td></tr>
+              <tr><td>Creator Marketplace</td><td class="num">Rp 0</td><td class="num">Rp 0</td><td class="num">Rp 0</td><td><span class="tag t-bad">0%</span></td></tr>
+              <tr><td>Hadiah Video</td><td class="num">Rp 0</td><td class="num">Rp 0</td><td class="num">Rp 0</td><td><span class="tag t-bad">0%</span></td></tr>
+              <tr><td>Layanan+ · Langganan · Artis · Insentif</td><td class="num">Rp 0</td><td class="num">Rp 0</td><td class="num">Rp 0</td><td><span class="tag t-bad">0%</span></td></tr>
+            </tbody>
+          </table>
+          <div class="note">Risiko utama bukan stok atau algoritma — tetapi <b>satu sumber pendapatan yang tarifnya ditentukan platform</b>.</div>
+        </div>
+        <div class="card"><h3>Jalur menuju Rp 10 juta/bulan</h3><div class="sub">Matematika, bukan motivasi</div>
+          <table>
+            <thead><tr><th>Skenario</th><th class="num">Order/bulan</th><th class="num">Reward</th><th>Butuh</th></tr></thead>
+            <tbody>
+              <tr><td>Sekarang</td><td class="num">~12,5</td><td class="num">Rp 1,57 jt</td><td>—</td></tr>
+              <tr><td>Naik 2× (laju 20,5%/bln)</td><td class="num">~25</td><td class="num">Rp 3,1 jt</td><td><span class="tag t-ok">3,7 bulan</span></td></tr>
+              <tr><td>Target Rp 10 jt</td><td class="num">~80</td><td class="num">Rp 10 jt</td><td><span class="tag t-warn">+1 kanal + nilai order</span></td></tr>
+              <tr><td>Alternatif: naikkan komisi</td><td class="num">~12,5</td><td class="num">Rp 10 jt</td><td><span class="tag t-vio">Brand deal langsung</span></td></tr>
+            </tbody>
+          </table>
+          <div class="note">Ada dua jalan: <b>lebih banyak order</b> atau <b>komisi lebih tinggi per order</b>.
+            Jalan kedua sering lebih realistis untuk tiket besar — brand deal / toko sendiri, bukan afiliasi 7%.</div>
+        </div>
+      </div>
       <div class="card"><h3>Uji 7 hari sebelum menyimpulkan</h3><div class="sub">Sampel saat ini hanya 1 hari — jangan ambil keputusan struktural darinya</div>
         <table>
           <thead><tr><th>Uji</th><th>Hipotesis</th><th>Cara</th><th>Ukuran keberhasilan</th></tr></thead>
@@ -473,7 +579,9 @@
           <thead><tr><th>Bagian</th><th>Isi</th><th>Untuk siapa</th></tr></thead>
           <tbody>
             <tr><td>Ringkasan</td><td>KPI, target vs realisasi, alert</td><td>Owner</td></tr>
-            <tr><td><b>Pendapatan</b></td><td>GMV, AOV, GMV/1.000 tayangan, kuadran produk</td><td>Owner &amp; Finance</td></tr>
+            <tr><td><b>Pendapatan</b></td><td>Reward, GMV implied, AOV, reward/konten</td><td>Owner &amp; Finance</td></tr>
+            <tr><td><b>Margin</b></td><td>Komisi − biaya produksi per konten; kanal aktif</td><td>Owner</td></tr>
+            <tr><td><b>Baseline vs event</b></td><td>Pendapatan hari biasa vs hari kampanye</td><td>Owner</td></tr>
             <tr><td>Top / Bottom 10</td><td>Konten terbaik &amp; terburuk + alasan</td><td>Admin konten</td></tr>
             <tr><td>Per akun</td><td>Kontribusi tayangan, konten, omzet</td><td>Admin akun</td></tr>
             <tr><td>Per brand</td><td>Brand mana yang layak diperbesar</td><td>Pemilik brand</td></tr>
@@ -490,8 +598,10 @@
         <div class="card"><h3>Target</h3><div class="sub">Per akun, per bulan</div>
           <table><tbody>
             <tr><td>Konten / hari</td><td class="num">6–10</td></tr>
-            <tr><td><b>GMV / 1.000 tayangan</b></td><td class="num">≥ Rp 108 rb</td></tr>
-            <tr><td>GMV / bulan</td><td class="num">—</td></tr>
+            <tr><td><b>Reward / bulan</b></td><td class="num">Rp 3,1 jt</td></tr>
+            <tr><td><b>Reward / konten</b></td><td class="num">≥ Rp 40 rb</td></tr>
+            <tr><td><b>Margin / konten</b></td><td class="num">&gt; 0</td></tr>
+            <tr><td>Kanal aktif</td><td class="num">≥ 2</td></tr>
             <tr><td>Comment rate</td><td class="num">≥ 1,5%</td></tr>
             <tr><td>Tayangan tanpa GMV</td><td class="num">&lt; 20%</td></tr>
           </tbody></table>

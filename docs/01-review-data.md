@@ -33,8 +33,10 @@ Masalahnya adalah **konten Anda diarahkan ke produk yang salah**, dan **tidak ad
 rencana → eksekusi → hasil → keputusan**, sehingga kerja besar itu tidak bisa dipelajari, tidak bisa diulang,
 dan tidak bisa diperbesar.
 
-> **Kabar baiknya:** dengan AOV Rp 1,8 juta, Anda **tidak butuh viral**. Anda butuh 10–20 order tepat sasaran
-> per bulan. Fokus bergeser dari "kejar tayangan" ke "kejar tayangan yang tipenya membeli" — jauh lebih murah.
+> **Namun harapan harus dikalibrasi dengan data reward** (`docs/05`): 30 hari terakhir Anda menerima
+> **Rp 1.567.180 komisi (± Rp 52 rb/hari, ± 12,5 order/bulan)**. AOV besar **tidak** otomatis berarti pendapatan besar —
+> volume ordernya masih sangat rendah. Jadi targetnya bukan "10–20 order", tetapi **nilai order & komisi per konten
+> yang lebih tinggi**, plus **membuka aliran pendapatan kedua** (100% pendapatan saat ini dari satu program).
 
 ---
 

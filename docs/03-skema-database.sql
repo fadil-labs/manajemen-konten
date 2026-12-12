@@ -146,6 +146,45 @@ create table if not exists gmv_produk_harian (
 );
 create index if not exists idx_gmv_tanggal on gmv_produk_harian(tanggal desc);
 
+-- ---------- REWARD / KOMISI (sumber pendapatan kreator) ----------
+create table if not exists reward_harian (
+  id             bigserial primary key,
+  tanggal        date not null,
+  sumber         text not null default 'tiktok_shop_kreator',  -- kanal aliran pendapatan
+  reward         numeric(14,2) not null default 0,
+  gmv_terkait    numeric(14,2),          -- dari platform bila tersedia
+  komisi_pct     numeric(6,4),           -- tarif efektif, untuk hitung margin
+  unit           integer,
+  jenis_hari     text not null default 'biasa',  -- biasa | event (12.12, gajian, flash sale)
+  created_at     timestamptz not null default now(),
+  unique (tanggal, sumber)
+);
+create index if not exists idx_reward_tanggal on reward_harian(tanggal desc);
+
+-- aliran pendapatan yang tersedia di platform (peta 10 pintu)
+create table if not exists aliran_pendapatan (
+  id        bigserial primary key,
+  nama      text not null unique,
+  status    text not null default 'belum_dicoba',  -- aktif | belum_dicoba | tidak_relevan
+  catatan   text,
+  updated_at timestamptz not null default now()
+);
+insert into aliran_pendapatan (nama, status) values
+  ('TikTok Shop untuk Kreator','aktif'),
+  ('TikTok Shop for Seller','belum_dicoba'),
+  ('Reward LIVE','belum_dicoba'),
+  ('Creator Marketplace','belum_dicoba'),
+  ('Hadiah Video','belum_dicoba'),
+  ('Program Insentif LIVE','belum_dicoba'),
+  ('Program Insentif Game','belum_dicoba'),
+  ('Bekerja Sama dengan Artis','belum_dicoba'),
+  ('Langganan','belum_dicoba'),
+  ('Layanan+','belum_dicoba')
+on conflict (nama) do nothing;
+
+-- biaya produksi konten (untuk margin, bukan sekadar reward)
+alter table konten add column if not exists biaya_produksi numeric(14,2);
+
 -- GMV per konten (opsional; dipakai kalau export tersedia)
 create table if not exists gmv_konten (
   id         bigserial primary key,
@@ -311,6 +350,50 @@ select
   (select coalesce(sum(m.tayangan),0)
      from konten_metrik m join konten k on k.id = m.konten_id
     where m.umur_hari = 28 and k.status='tayang')                                          as tayangan_28h;
+
+-- ============================================================
+-- VIEW: margin per konten (komisi − biaya produksi)
+-- ============================================================
+create or replace view v_margin_konten as
+select k.id,
+       k.judul,
+       k.akun_id,
+       k.tayang_pada,
+       coalesce(sum(gk.gmv), 0)     as gmv,
+       coalesce(k.biaya_produksi,0) as biaya_produksi,
+       coalesce(sum(gk.gmv), 0) * coalesce(
+         (select avg(komisi_pct) from reward_harian where komisi_pct is not null), 0.07
+       )                             as komisi_estimasi,
+       coalesce(sum(gk.gmv), 0) * coalesce(
+         (select avg(komisi_pct) from reward_harian where komisi_pct is not null), 0.07
+       ) - coalesce(k.biaya_produksi, 0) as margin
+from konten k
+left join gmv_konten gk on gk.konten_id = k.id
+group by k.id, k.judul, k.akun_id, k.tayang_pada, k.biaya_produksi;
+
+-- ============================================================
+-- VIEW: ketergantungan aliran pendapatan
+-- ============================================================
+create or replace view v_ketergantungan_pendapatan as
+select sumber,
+       sum(reward) as total_reward,
+       round(100 * sum(reward) / nullif(sum(sum(reward)) over (), 0), 2) as pct
+from reward_harian
+where tanggal >= current_date - interval '30 days'
+group by sumber
+order by total_reward desc;
+
+-- ============================================================
+-- VIEW: baseline vs event
+-- ============================================================
+create or replace view v_baseline_vs_event as
+select jenis_hari,
+       count(*)                as jumlah_hari,
+       sum(reward)             as total_reward,
+       round(avg(reward))      as rata_per_hari
+from reward_harian
+where tanggal >= current_date - interval '60 days'
+group by jenis_hari;
 
 -- ============================================================
 -- VIEW: heatmap jam tayang

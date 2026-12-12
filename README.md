@@ -11,6 +11,7 @@ Review data + blueprint aplikasi **KontenOps** untuk operasi konten multi-akun
 | `docs/02-blueprint-aplikasi.md` | Blueprint aplikasi: 7 modul, alur kerja harian, arsitektur, roadmap 6 minggu, MVP vs fase lanjut, risiko |
 | `docs/03-skema-database.sql` | Skema PostgreSQL/Supabase: master data, konten, metrik per umur, **GMV teratribusi**, rekomendasi + 4 view analitik |
 | `docs/04-analisis-pendapatan.md` | **Analisis GMV** — 6 unit / Rp 10,77 jt, keterpisahan tayangan vs pendapatan, 3 kelas produk, uji 7 hari |
+| `docs/05-analisis-reward-komisi.md` | **Analisis reward/komisi** — Rp 1,57 jt/30 hari, koreksi ekstrapolasi 14,4×, 100% satu sumber, margin per konten, prioritas data baru |
 | `mockup/index.html` | Pratinjau UI konsep 9 layar (dashboard, statistik, riset, planner, konten, produk, penjualan, laporan, pengaturan) |
 
 ## Menjalankan pratinjau
@@ -22,8 +23,10 @@ python3 -m http.server 8080 --directory mockup
 
 ## Ringkasan temuan
 
-**Kabar baik:** Anda **sudah menghasilkan uang** — 6 unit, **Rp 10.772.800** dalam satu hari,
-AOV **Rp 1,8 juta**. Dengan tiket sebesar ini Anda tidak butuh viral; butuh 10–20 order tepat sasaran/bulan.
+**Realitas pendapatan (bukan ekstrapolasi):** komisi/reward **Rp 1.567.180 per 30 hari** (± Rp 52 rb/hari),
+**100% dari satu program** (TikTok Shop untuk Kreator), dengan **9 aliran lain Rp 0**.
+Pada 12 Des tercatat 6 unit / Rp 10,77 jt — tetapi itu **hari terbaik ±14× rata-rata**; GMV implied 30 hari ≈ **Rp 22,4 jt**.
+**Reward per konten hanya Rp 18.223/bulan** — konten masih berfungsi sebagai biaya, bukan aset.
 
 **Masalah utamanya: konten diarahkan ke produk yang salah.**
 
@@ -34,14 +37,17 @@ AOV **Rp 1,8 juta**. Dengan tiket sebesar ini Anda tidak butuh viral; butuh 10�
 | SOSEKI Soy Milk Maker | 362 suka (juara #2 suka) → hanya **6% GMV** |
 | Sampel komentar | 2.568 suka : **10 komentar** (1 : 257) |
 | Rencana vs realisasi | konsep 30 VT/hari → realisasi 0–12/hari; kalender kosong Apr–Jun |
+| Reward 30 hari | **Rp 1.567.180** · **100% dari TikTok Shop untuk Kreator** · 9 aliran lain Rp 0 |
+| Reward per konten | **Rp 18.223/bulan** · Rp 2.685 per konten lifetime (1.068 konten) |
 
 Metrik kompas baru: **GMV per 1.000 tayangan ≈ Rp 71.819** (baseline), ~25.000 tayangan per unit terjual.
 
 ## Keputusan yang menunggu Anda
 
-1. Setujui **realokasi produk**: kurangi slot mesin cuci, naikkan TV (tanpa menambah total konten).
-2. Target formal pindah ke **GMV per 1.000 tayangan**, bukan jumlah upload.
-3. Kirim **export GMV teratribusi harian per produk 30–90 hari** (paling mendesak — sampel sekarang 1 hari).
+1. **Buka aliran pendapatan kedua** (LIVE atau Seller) — 100% pendapatan dari satu program adalah risiko terbesar.
+2. Setujui **realokasi produk**: kurangi slot mesin cuci, naikkan TV (tanpa menambah total konten).
+3. Target formal pindah ke **reward & margin per konten**, bukan tayangan atau jumlah upload.
+4. Kirim **export transaksi/komisi per produk 60–90 hari** (paling mendesak — menggantikan proxy komisi 7% yang masih tebakan).
 
 ## Langkah teknis berikut
 

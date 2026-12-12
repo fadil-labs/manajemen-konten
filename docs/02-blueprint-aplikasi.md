@@ -13,7 +13,9 @@ Fokus: **rencana → eksekusi → hasil → keputusan**, dengan penjualan sebaga
 4. **Setiap layar harus bisa menjawab satu keputusan** ("perbanyak apa?", "hentikan apa?", "akun mana?", "jam berapa?").
 5. **Pendapatan sebagai metrik pertama, bukan tayangan.** Setiap layar menampilkan GMV per 1.000 tayangan,
    bukan hanya reach. Data menunjukkan tayangan tinggi bisa bernilai Rp 0.
-6. **Multi-akun & multi-brand sejak awal** — 12 akun dan 18 brand Anda adalah aset utama, bukan detail teknis.
+6. **Margin per konten, bukan tayangan.** Setiap konten punya 3 angka: komisi yang dihasilkan, biaya produksi, margin.
+   Tanpa ini, 1.068 konten tidak bisa dinyatakan untung atau rugi.
+7. **Multi-akun & multi-brand sejak awal** — 12 akun dan 18 brand Anda adalah aset utama, bukan detail teknis.
 
 ---
 
@@ -33,7 +35,7 @@ Fokus: **rencana → eksekusi → hasil → keputusan**, dengan penjualan sebaga
 ├──────────────────────────────────────────────────────────────────────┤
 │ 6. RISET            Rekomendasi angle/hook/jam/akun + winning library │
 ├──────────────────────────────────────────────────────────────────────┤
-│ 7. PENJUALAN        Impor GMV teratribusi · GMV/1.000 tayangan        │
+│ 7. PENDAPATAN       Komisi/reward · margin per konten · aliran kanal  │
 ├──────────────────────────────────────────────────────────────────────┤
 │ A. LAPORAN          Ekspor PDF/Excel mingguan & bulanan               │
 │ B. PENGATURAN       Tim & role, target, integrasi, audit log          │
@@ -101,7 +103,7 @@ Bukan AI hype — ini aturan yang bisa dijelaskan:
   `PROMO GANTUNG 12.12…`) + template caption + checklist CTA.
 - **Riset eksternal**: pantau kata kunci/kompetitor secara manual dulu (input link), otomatisasi belakangan.
 
-### 3.7 Penjualan & GMV Teratribusi  *(berubah setelah lampiran 5)*
+### 3.7 Pendapatan: Reward, GMV & Margin  *(berubah setelah lampiran 5–8)*
 - **Impor GMV teratribusi** dari platform (harian, per produk, per konten) — **jangan bangun model atribusi sendiri**.
   Platform sudah menghitungnya; aplikasi cukup menyimpan, membelah, dan membandingkan.
 - **Kartu utama: GMV per 1.000 tayangan** per SKU, per akun, per format. Baseline terukur: **≈ Rp 71.819**.
@@ -111,6 +113,15 @@ Bukan AI hype — ini aturan yang bisa dijelaskan:
 - **AOV & elastisitas**: unit terjual, AOV, dan respons unit terhadap penambahan konten.
 - **Peringatan otomatis**: SKU dengan porsi tayangan >X% tapi GMV <Y% → muncul di dashboard sebagai kebocoran.
 - Kalau ekspor GMV per konten tidak tersedia, atribusi per konten **opsional** (lihat §7 MVP).
+
+**Tambahan wajib setelah data reward masuk (`docs/05`):**
+- **Tiga angka per konten**: `komisi_dihasilkan`, `biaya_produksi`, `margin`. Ini yang menggantikan skor kosmetik.
+- **Pemisahan baseline vs event**: reward harian dipisah ke *hari biasa* dan *hari kampanye* (12.12, gajian, flash sale).
+  Kurva Anda melonjak 8 Des lalu kembali datar — tanpa pemisahan ini, pertumbuhan terlihat lebih baik dari kenyataan.
+- **Peta aliran pendapatan**: 10 kanal (TikTok Shop Kreator, Seller, LIVE, Creator Marketplace, Langganan, Hadiah Video,
+  Insentif Game, Artis, Layanan+, …) dengan status *aktif / belum dicoba / tidak relevan*.
+  Kondisi sekarang: **1 aktif, 9 nol** → dashboard menampilkan "ketergantungan 100% pada satu program" sebagai risiko utama.
+- **Peringatan komisi**: porsi pendapatan dari 1 kanal >90% → alert.
 
 ### A. Laporan
 - Laporan mingguan otomatis (PDF/Excel): ringkasan, top/bottom 10, rekomendasi, action items.

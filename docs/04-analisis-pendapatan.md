@@ -18,8 +18,13 @@
 | 5 | [Set] [Super Creators] HAN RIVER 4-in-1 | **Rp 497.400** | 2 | Rp 248.700 | 4,6% |
 | | **TOTAL** | **Rp 10.772.800** | **6** | **AOV Rp 1.795.467** | 100% |
 
-**Satu hari: 6 unit → Rp 10,77 juta.** Kalau hari ini representatif, ritmenya ≈ **Rp 323 juta/bulan**
-(± Rp 3,9 miliar/tahun). Ini angka *indikatif* — jangan dijadikan proyeksi sebelum ada 28–30 hari data.
+**Satu hari: 6 unit → Rp 10,77 juta.**
+
+> ### ⚠️ KOREKSI (dari `docs/05-analisis-reward-komisi.md`)
+> Ekstrapolasi awal saya "≈ Rp 323 juta/bulan" **SALAH — terlalu tinggi ±14,4×**.
+> Data reward menunjukkan **reward/GMV 12 Des = 6,94%**; dengan proxy komisi 7%, GMV implied **30 hari ≈ Rp 22,4 juta**.
+> **12 Desember adalah hari terbaik (±14× rata-rata harian), bukan hari biasa.** Pakai angka terkoreksi:
+> **GMV ≈ Rp 22 jt/bulan, reward ≈ Rp 1,57 jt/bulan.**
 
 **Struktur pendapatan: 3 TV = 73,3% GMV dari 3 unit.** Satu unit TV Pro 55 saja = 48% pendapatan hari itu.
 
