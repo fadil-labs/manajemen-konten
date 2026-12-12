@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>KontenOps — Manajemen Konten, Statistik & Penjualan</title>
+<style>
+  :root{
+    --bg:#0b0f17; --panel:#111827; --panel2:#151d2b; --line:#1f2a3a;
+    --txt:#e6edf7; --dim:#8b9bb4; --dim2:#5f708a;
+    --acc:#4ade80; --acc2:#22d3ee; --warn:#fbbf24; --bad:#f87171; --vio:#a78bfa;
+    --r:14px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--txt);-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .app{display:grid;grid-template-columns:238px 1fr;min-height:100vh}
+  /* sidebar */
+  .side{background:linear-gradient(180deg,#0e1420,#0b0f17);border-right:1px solid var(--line);padding:18px 12px;position:sticky;top:0;height:100vh;overflow:auto}
+  .brand{display:flex;align-items:center;gap:10px;padding:6px 10px 18px}
+  .logo{width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,var(--acc),var(--acc2));display:grid;place-items:center;color:#04120a;font-weight:800;font-size:15px}
+  .brand b{font-size:15px;letter-spacing:.2px}
+  .brand span{display:block;font-size:10.5px;color:var(--dim2);font-weight:500;letter-spacing:.4px;text-transform:uppercase}
+  .navlab{font-size:10px;letter-spacing:.9px;color:var(--dim2);padding:14px 10px 6px;text-transform:uppercase}
+  .nav a{display:flex;align-items:center;gap:9px;padding:8.5px 10px;border-radius:9px;color:var(--dim);font-size:13.2px;font-weight:500;margin-bottom:1px}
+  .nav a:hover{background:#161f2e;color:var(--txt)}
+  .nav a.on{background:#16241d;color:#c9f7d8;box-shadow:inset 0 0 0 1px #1f4632}
+  .nav .ic{width:17px;text-align:center;opacity:.9}
+  .nav .pill{margin-left:auto;font-size:10px;background:#25324a;color:#a9bcd8;padding:1px 6px;border-radius:20px}
+  .nav .pill.hot{background:#3b1d1d;color:#ffb4b4}
+  /* main */
+  .main{padding:20px 26px 60px;max-width:1320px}
+  .top{display:flex;align-items:center;gap:14px;margin-bottom:20px;flex-wrap:wrap}
+  .top h1{margin:0;font-size:20px;letter-spacing:-.3px}
+  .top p{margin:2px 0 0;color:var(--dim);font-size:12.5px}
+  .spacer{flex:1}
+  .seg{display:flex;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:3px}
+  .seg button{background:none;border:0;color:var(--dim);font-size:12px;padding:6px 11px;border-radius:7px;cursor:pointer;font-weight:600}
+  .seg button.on{background:#243349;color:#fff}
+  .btn{background:#1b2637;border:1px solid var(--line);color:#d8e3f3;padding:8px 13px;border-radius:10px;font-size:12.5px;font-weight:600;cursor:pointer}
+  .btn.pri{background:linear-gradient(135deg,var(--acc),#22c55e);color:#06240f;border:0}
+  /* cards */
+  .grid{display:grid;gap:14px}
+  .k4{grid-template-columns:repeat(4,1fr)}
+  .k3{grid-template-columns:repeat(3,1fr)}
+  .k2{grid-template-columns:1.55fr 1fr}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:15px 16px}
+  .card h3{margin:0 0 2px;font-size:13px;font-weight:650;letter-spacing:.1px}
+  .card .sub{color:var(--dim2);font-size:11px;margin-bottom:12px}
+  .kpi .lab{font-size:11.5px;color:var(--dim);display:flex;align-items:center;gap:6px}
+  .kpi .val{font-size:25px;font-weight:750;letter-spacing:-.8px;margin:7px 0 3px}
+  .kpi .val small{font-size:12px;font-weight:600;color:var(--dim);letter-spacing:0}
+  .kpi .dlt{font-size:11.5px;font-weight:650}
+  .up{color:var(--acc)} .down{color:var(--bad)} .neu{color:var(--warn)}
+  .meter{height:5px;background:#1e2939;border-radius:9px;overflow:hidden;margin-top:10px}
+  .meter i{display:block;height:100%;border-radius:9px}
+  table{width:100%;border-collapse:collapse;font-size:12.4px}
+  th{text-align:left;color:var(--dim2);font-weight:600;font-size:10.5px;letter-spacing:.6px;text-transform:uppercase;padding:0 8px 9px;border-bottom:1px solid var(--line);white-space:nowrap}
+  td{padding:9px 8px;border-bottom:1px solid #16202e;vertical-align:middle}
+  tr:last-child td{border-bottom:0}
+  .num{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+  .nm{max-width:330px}
+  .nm b{display:block;font-weight:600;font-size:12.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .nm span{color:var(--dim2);font-size:10.5px}
+  .thumb{width:34px;height:34px;border-radius:8px;background:#22303f;display:grid;place-items:center;font-size:13px;flex:none}
+  .fr{display:flex;align-items:center;gap:9px}
+  .tag{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.35px;padding:2.5px 7px;border-radius:6px;text-transform:uppercase}
+  .t-ok{background:#12301f;color:#63e08e}
+  .t-warn{background:#332611;color:#f7c561}
+  .t-bad{background:#33171a;color:#ff8f8f}
+  .t-inf{background:#1a2740;color:#8fc0ff}
+  .t-vio{background:#241f38;color:#bba6ff}
+  .bar{height:7px;border-radius:9px;background:#1e2939;overflow:hidden;min-width:70px}
+  .bar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#22d3ee,#4ade80)}
+  .alert{display:flex;gap:11px;padding:12px 13px;border-radius:11px;border:1px solid #402a2a;background:#1c1417;margin-bottom:9px}
+  .alert.warn{border-color:#433412;background:#1c1810}
+  .alert.info{border-color:#1e3450;background:#101a27}
+  .alert .ai{font-size:15px;line-height:1.25}
+  .alert b{font-size:12.6px;display:block;margin-bottom:2px}
+  .alert p{margin:0;font-size:11.7px;color:var(--dim);line-height:1.5}
+  .alert button{margin-top:7px;font-size:11px;background:#26313f;border:1px solid #2e3c4e;color:#cfe0f5;padding:4px 9px;border-radius:7px;cursor:pointer}
+  .heat{display:grid;grid-template-columns:34px repeat(8,1fr);gap:3px;font-size:9.5px}
+  .heat .h{color:var(--dim2);text-align:center;padding-bottom:2px}
+  .heat .hl{color:var(--dim2);font-size:9.5px;display:flex;align-items:center}
+  .cell{height:22px;border-radius:4px;background:#17202d}
+  .legend{display:flex;align-items:center;gap:7px;color:var(--dim2);font-size:10px;margin-top:9px}
+  .legend .sw{width:12px;height:9px;border-radius:2px}
+  .note{font-size:11px;color:var(--dim2);line-height:1.55;margin-top:10px}
+  .rec{display:flex;gap:10px;padding:11px 12px;border:1px solid var(--line);border-radius:11px;margin-bottom:8px;background:var(--panel2)}
+  .rec .rb{width:3px;border-radius:3px;flex:none}
+  .rec b{font-size:12.4px}
+  .rec p{margin:2px 0 0;font-size:11.4px;color:var(--dim);line-height:1.45}
+  .rec .why{color:var(--dim2);font-size:10.6px;margin-top:4px}
+  .pillrow{display:flex;gap:6px;flex-wrap:wrap}
+  .muted{color:var(--dim2);font-size:11px}
+  .page{display:none}
+  .page.on{display:block}
+  .foot{margin-top:26px;padding-top:14px;border-top:1px solid var(--line);color:var(--dim2);font-size:11px;display:flex;gap:10px;flex-wrap:wrap}
+  @media(max-width:1080px){.app{grid-template-columns:1fr}.side{display:none}.k4{grid-template-columns:repeat(2,1fr)}.k2,.k3{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="brand">
+      <div class="logo">KO</div>
+      <div><b>KontenOps</b><span>Nofiati Ayu</span></div>
+    </div>
+    <div class="navlab">Ringkasan</div>
+    <nav class="nav">
+      <a href="#" class="on" data-p="dash"><span class="ic">▦</span> Dashboard</a>
+      <a href="#" data-p="stat"><span class="ic">◔</span> Statistik</a>
+      <a href="#" data-p="riset"><span class="ic">✧</span> Riset &amp; Rekomendasi <span class="pill hot">7</span></a>
+    </nav>
+    <div class="navlab">Operasional</div>
+    <nav class="nav">
+      <a href="#" data-p="planner"><span class="ic">▤</span> Planner</a>
+      <a href="#" data-p="konten"><span class="ic">▶</span> Konten <span class="pill">1.068</span></a>
+      <a href="#" data-p="produk"><span class="ic">◈</span> Produk &amp; Akun</a>
+      <a href="#" data-p="jual"><span class="ic">₨</span> Penjualan</a>
+    </nav>
+    <div class="navlab">Sistem</div>
+    <nav class="nav">
+      <a href="#" data-p="lapor"><span class="ic">▥</span> Laporan</a>
+      <a href="#" data-p="set"><span class="ic">⚙</span> Pengaturan</a>
+    </nav>
+    <div class="note" style="padding:0 10px">Pratinjau konsep berbasis data Anda.<br>Angka = data nyata dari planner &amp; statistik.</div>
+  </aside>
+
+  <main class="main">
+    <!-- ============ DASHBOARD ============ -->
+    <section class="page on" id="p-dash">
+      <div class="top">
+        <div><h1>Dashboard</h1><p>Jumat, 12 Desember 2026 · 12 akun · 29 SKU · 1.068 konten</p></div>
+        <div class="spacer"></div>
+        <div class="seg"><button>7 hari</button><button class="on">28 hari</button><button>60 hari</button></div>
+        <button class="btn">⌯ Impor statistik</button>
+      </div>
+
+      <div class="grid k4" style="margin-bottom:14px">
+        <div class="card kpi">
+          <div class="lab">Tayangan 28 hari</div>
+          <div class="val">150,0<small> rb</small></div>
+          <div class="dlt up">▲ 121% vs 28 hari sebelumnya</div>
+          <div class="meter"><i style="width:74%;background:linear-gradient(90deg,#22d3ee,#4ade80)"></i></div>
+        </div>
+        <div class="card kpi">
+          <div class="lab">Comment rate <span class="tag t-bad">kritis</span></div>
+          <div class="val">0,39<small> %</small></div>
+          <div class="dlt down">▼ 1 komentar / 257 suka</div>
+          <div class="meter"><i style="width:7%;background:linear-gradient(90deg,#ef4444,#f87171)"></i></div>
+        </div>
+        <div class="card kpi">
+          <div class="lab">Konten terbit (bulan ini)</div>
+          <div class="val">86<small> / 300 target</small></div>
+          <div class="dlt neu">● 29% dari rencana</div>
+          <div class="meter"><i style="width:29%;background:linear-gradient(90deg,#f59e0b,#fbbf24)"></i></div>
+        </div>
+        <div class="card kpi">
+          <div class="lab">Konsentrasi SKU teratas <span class="tag t-bad">risiko</span></div>
+          <div class="val">82<small> %</small></div>
+          <div class="dlt down">▲ Samsung WABOH42</div>
+          <div class="meter"><i style="width:82%;background:linear-gradient(90deg,#7c3aed,#f87171)"></i></div>
+        </div>
+      </div>
+
+      <div class="grid k2" style="margin-bottom:14px">
+        <div class="card">
+          <h3>Konten teratas — 28 hari</h3>
+          <div class="sub">Skor dinormalisasi per akun &amp; format, bukan sekadar tayangan mentah</div>
+          <table>
+            <thead><tr><th>Konten</th><th class="num">Tayangan</th><th class="num">Suka</th><th class="num">Komen</th><th>Skor</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td><div class="fr"><div class="thumb">🧺</div><div class="nm"><b>Samsung Mesin Cuci WABOH42 — Top Load 8kg</b><span>3 minggu lalu · Samsung · akun FADILBINMADISA</span></div></div></td><td class="num">27K</td><td class="num">—</td><td class="num">0</td><td><div class="fr"><div class="bar" style="flex:1"><i style="width:92%"></i></div><span class="num" style="font-size:11px">92</span></div></td><td><span class="tag t-ok">Perbanyak</span></td></tr>
+              <tr><td><div class="fr"><div class="thumb">📺</div><div class="nm"><b>Samsung 32" HD TV iB501 — UA32T4300AK</b><span>1 bulan lalu · Samsung · akun wmwtshirt</span></div></div></td><td class="num">12K</td><td class="num">—</td><td class="num">0</td><td><div class="fr"><div class="bar" style="flex:1"><i style="width:88%"></i></div><span class="num" style="font-size:11px">88</span></div></td><td><span class="tag t-ok">Evergreen</span></td></tr>
+              <tr><td><div class="fr"><div class="thumb">🛏️</div><div class="nm"><b>Kasur Busa Mixta Top Tunggal Sertifikat ISO</b><span>4 bulan lalu · Mixta · akun FADILMUSIKENJOY</span></div></div></td><td class="num">17K</td><td class="num">—</td><td class="num">0</td><td><div class="fr"><div class="bar" style="flex:1"><i style="width:81%"></i></div><span class="num" style="font-size:11px">81</span></div></td><td><span class="tag t-vio">Aset lama</span></td></tr>
+              <tr><td><div class="fr"><div class="thumb">💨</div><div class="nm"><b>JANGAN SALAH BELI — Xiaomi Smart Air Purifier 4 Lite</b><span>6 jam lalu · Xiaomi · akun AMIRACAN2025</span></div></div></td><td class="num">9,8K</td><td class="num">—</td><td class="num">0</td><td><div class="fr"><div class="bar" style="flex:1"><i style="width:76%"></i></div><span class="num" style="font-size:11px">76</span></div></td><td><span class="tag t-inf">Hook menang</span></td></tr>
+              <tr><td><div class="fr"><div class="thumb">🧺</div><div class="nm"><b>Samsung WABOH42 — judul &amp; hook identik #2</b><span>5 jam lalu · duplikat lintas akun</span></div></div></td><td class="num">23K</td><td class="num">—</td><td class="num">0</td><td><div class="fr"><div class="bar" style="flex:1"><i style="width:41%;background:linear-gradient(90deg,#f59e0b,#fbbf24)"></i></div><span class="num" style="font-size:11px">41</span></div></td><td><span class="tag t-warn">Duplikat</span></td></tr>
+              <tr><td><div class="fr"><div class="thumb">🧸</div><div class="nm"><b>Kasur Lantai Busa Mixta Top Tunggal</b><span>1 hari lalu · 5 suka · 0 klik</span></div></div><td class="num">—</td><td class="num">5</td><td class="num">0</td><td><div class="fr"><div class="bar" style="flex:1"><i style="width:12%;background:#f87171"></i></div><span class="num" style="font-size:11px">12</span></div></td><td><span class="tag t-bad">Hentikan</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div>
+          <div class="card" style="margin-bottom:14px">
+            <h3>Alert &amp; peluang</h3>
+            <div class="sub">Yang harus Anda putuskan hari ini</div>
+            <div class="alert"><div class="ai">⚠️</div><div><b>82% tayangan dari 1 SKU</b><p>Samsung WABOH42. Jika stok habis atau akun kena limit, performa total turun drastis. Siapkan 2 SKU penyeimbang.</p><button>Buka rekomendasi diversifikasi</button></div></div>
+            <div class="alert warn"><div class="ai">💬</div><div><b>10 komentar dari 2.568 suka</b><p>Tidak ada CTA pemicu tanya. Tambahkan 1 pertanyaan + 1 arahan keranjang kuning di 20 konten berikutnya.</p><button>Pasang template CTA</button></div></div>
+            <div class="alert info"><div class="ai">🌱</div><div><b>Aset evergreen terlewat</b><p>Kasur Busa Mixta: 67% tayangan datang setelah umur 2 bulan. Buat 5 turunan dengan angle berbeda.</p><button>Buat turunan</button></div></div>
+          </div>
+          <div class="card">
+            <h3>Realisasi upload vs rencana</h3>
+            <div class="sub">Konsep lama: 30 VT/hari — realisasi tertinggi 12</div>
+            <table>
+              <tbody>
+                <tr><td>Target rencana</td><td class="num">30 /hari</td><td style="width:110px"><div class="bar"><i style="width:100%;background:#334155"></i></div></td></tr>
+                <tr><td>Realita Maret</td><td class="num">3 /hari</td><td><div class="bar"><i style="width:10%;background:#fbbf24"></i></div></td></tr>
+                <tr><td>Realita Juli</td><td class="num">6 /hari</td><td><div class="bar"><i style="width:20%;background:#22d3ee"></i></div></td></tr>
+                <tr><td>Kapasitas sehat</td><td class="num">6–10 /hari</td><td><div class="bar"><i style="width:30%;background:#4ade80"></i></div></td></tr>
+              </tbody>
+            </table>
+            <div class="note">Planner sebaiknya mengunci target pada kapasitas nyata, bukan angka yang tidak pernah tercapai.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid k2">
+        <div class="card">
+          <h3>Heatmap jam tayang × tayangan</h3>
+          <div class="sub">Menggantikan 51 slot jam statis — pakai bukti dari data sendiri</div>
+          <div class="heat" id="heat"></div>
+          <div class="legend"><span>Rendah</span><div class="sw" style="background:#17202d"></div><div class="sw" style="background:#164e63"></div><div class="sw" style="background:#0e7490"></div><div class="sw" style="background:#14b8a6"></div><div class="sw" style="background:#4ade80"></div><span>Tinggi</span></div>
+          <div class="note">Puncak: <b style="color:#c9f7d8">11.00–14.00</b>, <b style="color:#c9f7d8">18.00–21.00</b>, <b style="color:#c9f7d8">21.00–23.00</b>. Slot 00.30 / 01.30 / 04.00 / 04.45 nyaris tanpa audiens.</div>
+        </div>
+        <div class="card">
+          <h3>Rekomendasi minggu ini</h3>
+          <div class="sub">7 aksi, diurutkan prioritas</div>
+          <div class="rec"><div class="rb" style="background:#4ade80"></div><div><b>Perbanyak</b> Samsung 32" iB501 <span class="tag t-ok" style="margin-left:4px">P1</span><p>Evergreen: tumbuh 1 bulan setelah tayang. Alokasikan 3 konten/pekan.</p><div class="why">Dasar: skor 88 · tayangan 12K stabil · umur 30+ hari</div></div></div>
+          <div class="rec"><div class="rb" style="background:#a78bfa"></div><div><b>Buat turunan</b> Kasur Mixta <span class="tag t-vio" style="margin-left:4px">P1</span><p>5 angle: kamar kos, ibu &amp; bayi, vs spring bed, cara pilih ketebalan, unboxing.</p><div class="why">Dasar: 46K/69K tayangan muncul setelah hari ke-60</div></div></div>
+          <div class="rec"><div class="rb" style="background:#f59e0b"></div><div><b>Ubah angle</b> Samsung WABOH42 <span class="tag t-warn" style="margin-left:4px">P2</span><p>8 dari 10 konten judulnya sama. Jadikan 1 perbandingan, bukan 8 salinan.</p><div class="why">Dasar: 82% tayangan, 0 komentar</div></div></div>
+          <div class="rec"><div class="rb" style="background:#22d3ee"></div><div><b>Rotasi akun</b> <span class="tag t-inf" style="margin-left:4px">P2</span><p>Pindahkan topik kasur ke 3 akun home-living yang belum dipakai.</p><div class="why">Dasar: 1 akun memegang 60% konten kategori</div></div></div>
+          <div class="rec"><div class="rb" style="background:#f87171"></div><div><b>Hentikan</b> Kasur Lantai Busa <span class="tag t-bad" style="margin-left:4px">P3</span><p>5 suka, 0 klik setelah 24 jam. Ganti dengan angle lain.</p><div class="why">Dasar: tayangan &lt; 0,3× median akun</div></div></div>
+        </div>
+      </div>
+      <div class="foot"><span>Pratinjau konsep — bukan aplikasi produksi.</span><span>·</span><span>Data: planner 2026 + 3 tangkapan layar statistik</span></div>
+    </section>
+
+    <!-- ============ STATISTIK ============ -->
+    <section class="page" id="p-stat">
+      <div class="top"><div><h1>Statistik</h1><p>Perbandingan 7 / 28 / 60 hari · per akun, brand, format, dan jam</p></div><div class="spacer"></div><button class="btn pri">Impor CSV</button></div>
+      <div class="grid k3" style="margin-bottom:14px">
+        <div class="card kpi"><div class="lab">Tayangan 7 hari</div><div class="val">67,9<small> rb</small></div><div class="dlt up">92% terjadi di 5 jam pertama</div><div class="note">Konten #1 diposting 5 jam lalu = 23K tayangan.</div></div>
+        <div class="card kpi"><div class="lab">Tayangan 28 hari</div><div class="val">150<small> rb</small></div><div class="dlt neu">82% dari 1 SKU</div><div class="note">8 dari 10 konten teratas = Samsung WABOH42.</div></div>
+        <div class="card kpi"><div class="lab">Tayangan 60 hari</div><div class="val">184<small> rb</small></div><div class="dlt up">Evergreen menonjol</div><div class="note">Kasur Mixta 46K dari 69K total, umur 4 bulan.</div></div>
+      </div>
+      <div class="card" style="margin-bottom:14px">
+        <h3>Kontribusi tayangan per SKU</h3><div class="sub">28 hari terakhir</div>
+        <table>
+          <thead><tr><th>SKU</th><th class="num">Tayangan</th><th class="num">Konten</th><th>Porsi</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td>Samsung WABOH42 (Mesin Cuci)</td><td class="num">123K</td><td class="num">8</td><td><div class="fr"><div class="bar" style="flex:1"><i style="width:82%;background:linear-gradient(90deg,#7c3aed,#f87171)"></i></div><span class="num">82%</span></div></td><td><span class="tag t-bad">Konsentrasi tinggi</span></td></tr>
+            <tr><td>Kasur Busa Mixta Top Tunggal</td><td class="num">17K</td><td class="num">1</td><td><div class="fr"><div class="bar" style="flex:1"><i style="width:11%"></i></div><span class="num">11%</span></div></td><td><span class="tag t-ok">Evergreen</span></td></tr>
+            <tr><td>Xiaomi Smart Air Purifier 4 Lite</td><td class="num">9,8K</td><td class="num">1</td><td><div class="fr"><div class="bar" style="flex:1"><i style="width:7%"></i></div><span class="num">7%</span></div></td><td><span class="tag t-inf">Hook kuat</span></td></tr>
+            <tr><td>27 SKU lainnya</td><td class="num">~0</td><td class="num">—</td><td><div class="fr"><div class="bar" style="flex:1"><i style="width:1%;background:#f87171"></i></div><span class="num">0%</span></div></td><td><span class="tag t-warn">Tidak terekam</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card">
+        <h3>Kenapa tampilan marketplace tidak cukup</h3><div class="sub">Celah data yang harus ditutup aplikasi</div>
+        <table>
+          <thead><tr><th>Yang Anda butuhkan</th><th>Tangkapan layar</th><th>Aplikasi</th></tr></thead>
+          <tbody>
+            <tr><td>Deret waktu per hari</td><td><span class="tag t-bad">Tidak ada</span></td><td><span class="tag t-ok">Tersedia</span></td></tr>
+            <tr><td>Retensi &amp; sumber trafik</td><td><span class="tag t-bad">Tidak ada</span></td><td><span class="tag t-ok">Impor/manual</span></td></tr>
+            <tr><td>Omzet per konten</td><td><span class="tag t-bad">Tidak ada</span></td><td><span class="tag t-ok">Atribusi</span></td></tr>
+            <tr><td>Perbandingan akun &amp; format</td><td><span class="tag t-warn">Terbatas</span></td><td><span class="tag t-ok">Skor ternormalisasi</span></td></tr>
+            <tr><td>Peringatan konsentrasi risiko</td><td><span class="tag t-bad">Tidak ada</span></td><td><span class="tag t-ok">Otomatis</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ============ RISET ============ -->
+    <section class="page" id="p-riset">
+      <div class="top"><div><h1>Riset &amp; Rekomendasi</h1><p>Aturan yang bisa dijelaskan — setiap saran punya jejak angka</p></div><div class="spacer"></div><button class="btn">Ekspor action plan</button></div>
+      <div class="grid k2" style="margin-bottom:14px">
+        <div class="card"><h3>Mesin keputusan</h3><div class="sub">Ambang bisa diubah di Pengaturan</div>
+          <table>
+            <thead><tr><th>Aturan</th><th>Kondisi</th><th>Aksi</th></tr></thead>
+            <tbody>
+              <tr><td>Perbanyak</td><td>Skor ≥ 75 &amp; umur ≥ 7 hari</td><td><span class="tag t-ok">Duplikasi angle</span></td></tr>
+              <tr><td>Ubah angle</td><td>Suka &gt; 2× median tapi komentar 0</td><td><span class="tag t-warn">Ganti CTA/hook</span></td></tr>
+              <tr><td>Rotasi akun</td><td>1 akun &gt; 60% konten SKU sama /14 hari</td><td><span class="tag t-inf">Pindah akun</span></td></tr>
+              <tr><td>Hentikan</td><td>&lt; 0,5× median tayangan setelah 3 hari</td><td><span class="tag t-bad">Stop</span></td></tr>
+              <tr><td>Pensiun SKU</td><td>0 order / 60 hari meski tayangan di atas median</td><td><span class="tag t-bad">Arsip</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="card"><h3>Bank hook pemenang</h3><div class="sub">Diambil dari konten Anda yang benar-benar menembus</div>
+          <div class="rec"><div class="rb" style="background:#4ade80"></div><div><b>"JANGAN SALAH BELI…"</b><p>9,8K dalam 6 jam · format peringatan + perbandingan</p><div class="why">Paling efisien: konten sedikit, hasil besar</div></div></div>
+          <div class="rec"><div class="rb" style="background:#22d3ee"></div><div><b>"JANGAN LEWATKAN PROMO…"</b><p>93 suka · 0 komentar</p><div class="why">Hook menarik, CTA tidak ada → perbaiki CTA</div></div></div>
+          <div class="rec"><div class="rb" style="background:#a78bfa"></div><div><b>"PROMO GANTUNG 12.12…"</b><p>31 suka · TV 32" Samsung</p><div class="why">Bisa diuji tanpa kata "promo"</div></div></div>
+          <div class="note">Semua hook disimpan dengan metriknya, jadi bisa dipakai ulang oleh tim produksi.</div>
+        </div>
+      </div>
+      <div class="card"><h3>Rencana aksi 14 hari</h3><div class="sub">Yang bisa dieksekusi tanpa menunggu aplikasi selesai</div>
+        <table>
+          <thead><tr><th>#</th><th>Aksi</th><th>Pemilik</th><th class="num">Target</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>Turunkan volume 30 → 6–10/hari, wajib hook + 1 pertanyaan + CTA</td><td>Admin</td><td class="num">+300% komentar</td></tr>
+            <tr><td>2</td><td>Buat 10 konten dari 2 pemenang (Samsung TV, Kasur Mixta)</td><td>Kreator</td><td class="num">10 konten</td></tr>
+            <tr><td>3</td><td>Ganti 51 slot jam → 3 jendela (11–14, 18–21, 21–23)</td><td>Planner</td><td class="num">3 jendela</td></tr>
+            <tr><td>4</td><td>Bersihkan master data: 12 akun, 18 brand, 29 SKU</td><td>Admin</td><td class="num">1 kali</td></tr>
+            <tr><td>5</td><td>Catat 1 baris = 1 konten dengan metrik H+1/H+7</td><td>Semua</td><td class="num">100% konten</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ============ PLANNER ============ -->
+    <section class="page" id="p-planner">
+      <div class="top"><div><h1>Planner</h1><p>Minggu ini · 12 akun · status real-time</p></div><div class="spacer"></div><div class="seg"><button class="on">Minggu</button><button>Bulan</button></div><button class="btn pri">+ Konten</button></div>
+      <div class="grid" style="grid-template-columns:repeat(7,1fr);margin-bottom:14px">
+        <div class="card" style="padding:12px"><div class="muted">Sen 7 Des</div><div style="font-size:11px;margin:6px 0"><span class="tag t-ok">Tayang 5</span></div><div class="note" style="margin:0">Kasur Mixta · TV 32" · 3 promo</div></div>
+        <div class="card" style="padding:12px"><div class="muted">Sel 8 Des</div><div style="font-size:11px;margin:6px 0"><span class="tag t-ok">Tayang 6</span></div><div class="note" style="margin:0">Samsung CUCI ×2 · Kulkas AQUA</div></div>
+        <div class="card" style="padding:12px"><div class="muted">Rab 9 Des</div><div style="font-size:11px;margin:6px 0"><span class="tag t-warn">Terlambat 1</span></div><div class="note" style="margin:0">Xiaomi TV 43 · Spring bed</div></div>
+        <div class="card" style="padding:12px"><div class="muted">Kam 10 Des</div><div style="font-size:11px;margin:6px 0"><span class="tag t-ok">Tayang 4</span></div><div class="note" style="margin:0">Air purifier · Kursi gaming</div></div>
+        <div class="card" style="padding:12px"><div class="muted">Jum 11 Des</div><div style="font-size:11px;margin:6px 0"><span class="tag t-ok">Tayang 7</span></div><div class="note" style="margin:0">TV Samsung · Mixta ×3</div></div>
+        <div class="card" style="padding:12px;border-color:#2f4a34"><div class="muted">Sab 12 Des</div><div style="font-size:11px;margin:6px 0"><span class="tag t-inf">Hari ini 3/8</span></div><div class="note" style="margin:0">3 siap tayang 18.00–21.00</div></div>
+        <div class="card" style="padding:12px"><div class="muted">Min 13 Des</div><div style="font-size:11px;margin:6px 0"><span class="tag t-warn">4 belum draft</span></div><div class="note" style="margin:0">Perlu PIC segera</div></div>
+      </div>
+      <div class="card"><h3>Antrian konten</h3><div class="sub">Validasi otomatis menangkap bentrok &amp; duplikat</div>
+        <table>
+          <thead><tr><th>Jam</th><th>Konten</th><th>Akun</th><th>Pilar / Angle</th><th>PIC</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td>18.00</td><td>Kasur Mixta — "kamar kos 2×3"</td><td>FADILMUSIKENJOY</td><td>Problem→Solusi</td><td>Rina</td><td><span class="tag t-ok">Siap</span></td></tr>
+            <tr><td>19.30</td><td>Samsung 32" iB501 — vs TV 24"</td><td>wmwtshirt</td><td>Perbandingan</td><td>Adi</td><td><span class="tag t-ok">Siap</span></td></tr>
+            <tr><td>20.45</td><td>Xiaomi Air Purifier — "jangan salah beli"</td><td>AMIRACAN2025</td><td>Peringatan</td><td>Sari</td><td><span class="tag t-warn">Review</span></td></tr>
+            <tr><td>21.30</td><td>Samsung WABOH42 — duplikat #3</td><td>FADILBINMADISA</td><td>Promo</td><td>—</td><td><span class="tag t-bad">Diblokir: duplikat</span></td></tr>
+          </tbody>
+        </table>
+        <div class="note">Konten diblokir karena produk + angle sama dengan konten 3 hari lalu di akun lain. Planner memaksa 1 angle = 1 akun.</div>
+      </div>
+    </section>
+
+    <!-- ============ KONTEN ============ -->
+    <section class="page" id="p-konten">
+      <div class="top"><div><h1>Konten</h1><p>1.068 konten terarsip · metrik per umur konten</p></div><div class="spacer"></div><input placeholder="Cari judul / SKU / akun" style="background:#111827;border:1px solid var(--line);color:#fff;padding:8px 12px;border-radius:10px;font-size:12.5px;width:250px"></div>
+      <div class="grid k4" style="margin-bottom:14px">
+        <div class="card kpi"><div class="lab">Total konten</div><div class="val">1.068</div><div class="dlt neu">Draft 0 · semua tayang</div></div>
+        <div class="card kpi"><div class="lab">Konten komentar 0</div><div class="val">~95<small>%</small></div><div class="dlt down">Tidak ada sinyal minat</div></div>
+        <div class="card kpi"><div class="lab">Pemenang (skor ≥75)</div><div class="val">14</div><div class="dlt up">Bahan turunan</div></div>
+        <div class="card kpi"><div class="lab">Duplikat terdeteksi</div><div class="val">61</div><div class="dlt down">Perlu angle baru</div></div>
+      </div>
+      <div class="card"><h3>Metrik per umur konten</h3><div class="sub">Menangkap konten yang "baru bekerja" setelah 2 bulan</div>
+        <table>
+          <thead><tr><th>Konten</th><th class="num">H+1</th><th class="num">H+7</th><th class="num">H+30</th><th class="num">H+60</th><th>Pola</th></tr></thead>
+          <tbody>
+            <tr><td>Kasur Busa Mixta Top Tunggal</td><td class="num">3K</td><td class="num">8K</td><td class="num">23K</td><td class="num">46K</td><td><span class="tag t-ok">Evergreen</span></td></tr>
+            <tr><td>Samsung 32" iB501</td><td class="num">2K</td><td class="num">5K</td><td class="num">9K</td><td class="num">12K</td><td><span class="tag t-ok">Stabil</span></td></tr>
+            <tr><td>Samsung WABOH42 #1</td><td class="num">12K</td><td class="num">23K</td><td class="num">27K</td><td class="num">27K</td><td><span class="tag t-inf">Spike</span></td></tr>
+            <tr><td>Kasur Lantai Busa</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td><span class="tag t-bad">Mati</span></td></tr>
+          </tbody>
+        </table>
+        <div class="note">H+60 diisi dari impor ulang otomatis; inilah cara Anda tahu mana aset yang masih "menghasilkan" tanpa kerja baru.</div>
+      </div>
+    </section>
+
+    <!-- ============ PRODUK ============ -->
+    <section class="page" id="p-produk">
+      <div class="top"><div><h1>Produk &amp; Akun</h1><p>Master data yang selama ini tercampur di spreadsheet</p></div><div class="spacer"></div><button class="btn pri">+ Produk</button></div>
+      <div class="grid k2">
+        <div class="card"><h3>Produk (29)</h3><div class="sub">ID marketplace dipisah dari nama — tidak lagi menempel di judul</div>
+          <table>
+            <thead><tr><th>SKU</th><th>Nama</th><th>Brand</th><th class="num">Harga</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td class="muted">CUCI-WABOH42</td><td>Samsung Top Load 8kg</td><td>Samsung</td><td class="num">—</td><td><span class="tag t-ok">Unggulan</span></td></tr>
+              <tr><td class="muted">TV-SS-32IB501</td><td>Samsung 32" HD</td><td>Samsung</td><td class="num">—</td><td><span class="tag t-ok">Unggulan</span></td></tr>
+              <tr><td class="muted">KSR-MIXTA-TOP</td><td>Kasur Busa Mixta Top</td><td>Mixta</td><td class="num">—</td><td><span class="tag t-vio">Evergreen</span></td></tr>
+              <tr><td class="muted">TV-XM-32-2026</td><td>Xiaomi TV A 32 2026</td><td>Xiaomi</td><td class="num">—</td><td><span class="tag t-inf">Aktif</span></td></tr>
+              <tr><td class="muted">KSR-MOSSWOOD-S1</td><td>Mosswood Spring S1</td><td>Mosswood</td><td class="num">—</td><td><span class="tag t-warn">Uji</span></td></tr>
+              <tr><td class="muted">KURSI-GT</td><td>GTGaming Kursi</td><td>GTGaming</td><td class="num">—</td><td><span class="tag t-warn">Uji</span></td></tr>
+            </tbody>
+          </table>
+          <div class="note">29 SKU terdaftar, tetapi hanya 1 yang menghasilkan 82% tayangan → perlu keputusan portofolio.</div>
+        </div>
+        <div class="card"><h3>Akun (12)</h3><div class="sub">Status, brand, PIC — sebelumnya 3 kolom tanpa struktur</div>
+          <table>
+            <thead><tr><th>Akun</th><th>Brand</th><th class="num">Konten</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td>FADILBINMADISA</td><td>AQUA, OUBEISI, Maybelline</td><td class="num">—</td><td><span class="tag t-ok">Aktif</span></td></tr>
+              <tr><td>FADILMUSIKENJOY</td><td>Mosswood S1</td><td class="num">—</td><td><span class="tag t-ok">Aktif</span></td></tr>
+              <tr><td>wmwtshirt</td><td>Xiaomi 32, Samsung TV</td><td class="num">—</td><td><span class="tag t-ok">Aktif</span></td></tr>
+              <tr><td>AMIRACAN2025</td><td>POPSOFA, GIETIN, Hanasui</td><td class="num">—</td><td><span class="tag t-ok">Aktif</span></td></tr>
+              <tr><td>FADILTIKTOKERS26</td><td>—</td><td class="num">—</td><td><span class="tag t-warn">Tanpa brand</span></td></tr>
+              <tr><td>wnwtshirt</td><td>—</td><td class="num">—</td><td><span class="tag t-warn">Tanpa brand</span></td></tr>
+            </tbody>
+          </table>
+          <div class="note">6+ akun belum punya brand atau PIC → kapasitas distribusi tidak terpakai.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PENJUALAN ============ -->
+    <section class="page" id="p-jual">
+      <div class="top"><div><h1>Penjualan</h1><p>Atribusi konten → order · omzet per konten &amp; per akun</p></div><div class="spacer"></div><button class="btn pri">Impor pesanan</button></div>
+      <div class="grid k4" style="margin-bottom:14px">
+        <div class="card kpi"><div class="lab">Omzet 30 hari</div><div class="val">—<small> perlu data</small></div><div class="dlt neu">Menunggu export pesanan</div></div>
+        <div class="card kpi"><div class="lab">Omzet / konten</div><div class="val">—</div><div class="dlt">Ini pengganti "jumlah upload"</div></div>
+        <div class="card kpi"><div class="lab">AOV</div><div class="val">—</div><div class="dlt">Rata-rata nilai order</div></div>
+        <div class="card kpi"><div class="lab">Konten → order</div><div class="val">—</div><div class="dlt">Jendela 7 hari, SKU sama</div></div>
+      </div>
+      <div class="card"><h3>Kerangka atribusi</h3><div class="sub">Asumsi ditampilkan terbuka, bukan disembunyikan</div>
+        <table>
+          <thead><tr><th>Metode</th><th>Cara kerja</th><th>Kapan dipakai</th></tr></thead>
+          <tbody>
+            <tr><td><b>Last-touch SKU</b></td><td>Order dikreditkan ke konten terakhir akun+SKU sama dalam 7 hari</td><td>Default — paling mudah dijelaskan</td></tr>
+            <tr><td><b>View-through</b></td><td>Dibagi ke semua konten SKU yang tayang dalam jendela</td><td>Kalau ingin melihat kekuatan jangkauan</td></tr>
+            <tr><td><b>Per-akun</b></td><td>Kredit ke akun pengunggah, bukan konten spesifik</td><td>Evaluasi kinerja akun</td></tr>
+          </tbody>
+        </table>
+        <div class="note">Butuh: export pesanan (tanggal, SKU, qty, omzet, kanal). Tanpa ini, aplikasi tetap berguna untuk konten — tetapi tidak bisa menjawab "konten mana yang menjual".</div>
+      </div>
+    </section>
+
+    <!-- ============ LAPORAN ============ -->
+    <section class="page" id="p-lapor">
+      <div class="top"><div><h1>Laporan</h1><p>Otomatis setiap Senin 08.00 — tanpa kerja manual</p></div><div class="spacer"></div><button class="btn">Unduh PDF</button></div>
+      <div class="card"><h3>Isi laporan mingguan</h3><div class="sub">1 halaman untuk keputusan, 1 lampiran untuk detail</div>
+        <table>
+          <thead><tr><th>Bagian</th><th>Isi</th><th>Untuk siapa</th></tr></thead>
+          <tbody>
+            <tr><td>Ringkasan</td><td>KPI, target vs realisasi, alert</td><td>Owner</td></tr>
+            <tr><td>Top / Bottom 10</td><td>Konten terbaik &amp; terburuk + alasan</td><td>Admin konten</td></tr>
+            <tr><td>Per akun</td><td>Kontribusi tayangan, konten, omzet</td><td>Admin akun</td></tr>
+            <tr><td>Per brand</td><td>Brand mana yang layak diperbesar</td><td>Pemilik brand</td></tr>
+            <tr><td>Action items</td><td>Perbanyak / hentikan / uji</td><td>Tim produksi</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ============ PENGATURAN ============ -->
+    <section class="page" id="p-set">
+      <div class="top"><div><h1>Pengaturan</h1><p>Ambang skor, target, role tim</p></div></div>
+      <div class="grid k3">
+        <div class="card"><h3>Target</h3><div class="sub">Per akun, per bulan</div>
+          <table><tbody>
+            <tr><td>Konten / hari</td><td class="num">6–10</td></tr>
+            <tr><td>Tayangan / bulan</td><td class="num">300K</td></tr>
+            <tr><td>Comment rate</td><td class="num">≥ 1,5%</td></tr>
+            <tr><td>Konsentrasi SKU</td><td class="num">&lt; 50%</td></tr>
+          </tbody></table>
+        </div>
+        <div class="card"><h3>Ambang skor</h3><div class="sub">Bisa diubah tim analis</div>
+          <table><tbody>
+            <tr><td>Perbanyak</td><td class="num">≥ 75</td></tr>
+            <tr><td>Ubah angle</td><td class="num">suka &gt; 2× median, komen 0</td></tr>
+            <tr><td>Hentikan</td><td class="num">&lt; 30</td></tr>
+            <tr><td>Jendela atribusi</td><td class="num">7 hari</td></tr>
+          </tbody></table>
+        </div>
+        <div class="card"><h3>Role</h3><div class="sub">Siapa boleh apa</div>
+          <table><tbody>
+            <tr><td>Owner</td><td>Semua</td></tr>
+            <tr><td>Admin konten</td><td>Planner + konten</td></tr>
+            <tr><td>Kreator</td><td>Jadwal sendiri</td></tr>
+            <tr><td>Analis</td><td>Hanya baca</td></tr>
+            <tr><td>Finance</td><td>Penjualan</td></tr>
+          </tbody></table>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+  // heatmap 7 hari x 8 slot
+  const rows = ["Sen","Sel","Rab","Kam","Jum","Sab","Min"];
+  const cols = ["08","09–10","11–12","13–14","15–17","18–20","21–22","23+"];
+  const vals = [
+    [2,3,5,4,2,4,5,1],
+    [2,4,5,5,3,5,5,1],
+    [3,4,5,5,4,5,4,2],
+    [2,3,5,4,3,5,5,1],
+    [3,4,5,5,4,5,5,2],
+    [2,3,4,4,3,5,4,2],
+    [2,2,4,4,2,4,4,1]
+  ];
+  const scale = ["#17202d","#164e63","#0e7490","#14b8a6","#4ade80"];
+  const heat = document.getElementById("heat");
+  heat.innerHTML = '<div></div>' + cols.map(c=>`<div class="h">${c}</div>`).join("");
+  rows.forEach((r,i)=>{
+    heat.innerHTML += `<div class="hl">${r}</div>` + vals[i].map(v=>{
+      const c = scale[Math.max(0,Math.min(4,v-1))];
+      return `<div class="cell" style="background:${c}" title="${r} ${v}"></div>`;
+    }).join("");
+  });
+
+  // nav
+  document.querySelectorAll(".nav a").forEach(a=>{
+    a.addEventListener("click", e=>{
+      e.preventDefault();
+      document.querySelectorAll(".nav a").forEach(x=>x.classList.remove("on"));
+      a.classList.add("on");
+      document.querySelectorAll(".page").forEach(p=>p.classList.remove("on"));
+      const el = document.getElementById("p-"+a.dataset.p);
+      if(el) el.classList.add("on");
+      window.scrollTo({top:0,behavior:"smooth"});
+    });
+  });
+  // segmented + tab pills (visual only)
+  document.querySelectorAll(".seg button").forEach(b=>b.addEventListener("click",()=>{
+    b.parentElement.querySelectorAll("button").forEach(x=>x.classList.remove("on"));
+    b.classList.add("on");
+  }));
+</script>
+</body>
+</html>

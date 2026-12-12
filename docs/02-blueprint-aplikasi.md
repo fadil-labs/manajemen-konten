@@ -1,0 +1,188 @@
+# Blueprint Aplikasi — "KontenOps" (Manajemen Konten, Statistik, Riset & Penjualan)
+
+Satu aplikasi web untuk menggantikan `KONTEN PLANNER 2026` + tangkapan layar statistik.
+Fokus: **rencana → eksekusi → hasil → keputusan**, dengan penjualan sebagai garis akhir.
+
+---
+
+## 1. Prinsip desain
+
+1. **Satu baris = satu konten.** Tidak ada sel gabungan, tidak ada catatan bebas yang tidak bisa dihitung.
+2. **Impor, jangan ketik.** Statistik masuk lewat CSV/API; planner tidak pernah minta Anda menyalin angka.
+3. **Bandingkan yang layak dibandingkan.** Skor dinormalisasi per akun, format, dan umur konten.
+4. **Setiap layar harus bisa menjawab satu keputusan** ("perbanyak apa?", "hentikan apa?", "akun mana?", "jam berapa?").
+5. **Multi-akun & multi-brand sejak awal** — 12 akun dan 18 brand Anda adalah aset utama, bukan detail teknis.
+
+---
+
+## 2. Peta modul (7 modul inti + 2 pendukung)
+
+```
+┌──────────────────────────────────────────────────────────────────────┐
+│ 1. DASHBOARD        Ringkasan harian: target vs realisasi, alert      │
+├──────────────────────────────────────────────────────────────────────┤
+│ 2. MASTER DATA      Produk · Akun · Brand · Kanal · Kategori          │
+├──────────────────────────────────────────────────────────────────────┤
+│ 3. PLANNER          Kalender konten (angle, hook, PIC, status)        │
+├──────────────────────────────────────────────────────────────────────┤
+│ 4. KONTEN           Arsip 1.068+ konten + metrik per konten           │
+├──────────────────────────────────────────────────────────────────────┤
+│ 5. STATISTIK        Import CSV · grafik · bandingkan periode/akun     │
+├──────────────────────────────────────────────────────────────────────┤
+│ 6. RISET            Rekomendasi angle/hook/jam/akun + winning library │
+├──────────────────────────────────────────────────────────────────────┤
+│ 7. PENJUALAN        Atribusi konten→order, omzet per konten/akun      │
+├──────────────────────────────────────────────────────────────────────┤
+│ A. LAPORAN          Ekspor PDF/Excel mingguan & bulanan               │
+│ B. PENGATURAN       Tim & role, target, integrasi, audit log          │
+└──────────────────────────────────────────────────────────────────────┘
+```
+
+---
+
+## 3. Detail tiap modul
+
+### 3.1 Dashboard
+- **Kartu KPI**: konten terbit hari ini vs target, tayangan 7/28 hari, komentar, klik, order, omzet, **omzet per konten**.
+- **Target vs realisasi** per akun (bar) — langsung memperlihatkan gap seperti di sheet Anda (target 30, realisasi 0–12).
+- **Alert otomatis**: konten telat tayang; konten 0 tayangan setelah 24 jam; akun tidak upload 2 hari;
+  SKU >70% tayangan (risiko konsentrasi — kasus Samsung 82%); konten komentar 0 berturut-turut.
+- **Feed "Peluang hari ini"**: 3 rekomendasi siap eksekusi (lihat modul Riset).
+
+### 3.2 Master Data
+- **Produk**: SKU internal, nama kanonik, brand, kategori, harga, HPP opsional, stok, ID marketplace per kanal
+  (inilah tempat ID seperti `1729699995673330963` hidup — bukan di judul), status (aktif/pensiun/unggulan).
+- **Akun**: username, platform (TikTok/Shop/IG), brand yang dijual, PIC, follower, status (aktif/limit/baru), tanggal mulai.
+- **Brand & Kategori** sebagai tabel, bukan kolom di `AKUN FLOW`.
+- **Import wizard**: unggah file lama → deteksi duplikat → saran penggabungan nama. Riwayat perubahan tersimpan.
+
+### 3.3 Planner (pengganti `jadwal upload`)
+- **Kalender mingguan/bulanan**, drag & drop; setiap kartu konten punya: tanggal, jam, akun, produk, **angle**, **hook**,
+  format (VT/foto/carousel), PIC, status (`draft → produksi → review → siap → tayang → arsip`).
+- **Validasi otomatis**: bentrok akun+jam, duplikat produk+angle dalam 7 hari, jam di luar jendela optimal,
+  jumlah konten > kapasitas PIC.
+- **Template pilar konten** (Problem→Solusi / Perbandingan / Demo / Promo / Testimoni) supaya tidak kembali ke "judul spesifikasi".
+- **Tampilan "kapasitas"**: berapa konten realistis per hari berdasarkan 4 minggu terakhir — mengganti konsep 30 VT/hari
+  yang tidak pernah tercapai dengan angka yang bisa dipenuhi.
+
+### 3.4 Konten (arsip)
+- Tabel semua konten (1.068+), filter: akun, brand, SKU, format, angle, periode, status, performa.
+- **Kartu konten** berisi metrik per umur: H+1, H+3, H+7, H+30, H+60 (menangkap fenomena evergreen
+  Kasur Busa Mixta: 46K dari 69K muncul setelah 2 bulan).
+- **Perpustakaan pemenang (Winning Library)**: konten skor tertinggi dikunci, diberi catatan "kenapa menang",
+  jadi bahan turunan (5 variasi) oleh tim.
+- Tandai **duplikat lintas akun** secara otomatis (produk+hook mirip) dan beri status "perlu beda angle".
+
+### 3.5 Statistik
+- **Impor CSV** dari seller center (kolom dipetakan sekali, dipakai selamanya) + opsi koneksi API nanti.
+- **Grafik**: tren tayangan/engagement/omzet harian, per akun, per brand, per format, per jam tayang.
+- **Heatmap jam × hari** — menjawab "11.00–14.00, 18.00–21.00, 21.00–23.00" dengan bukti dari data Anda sendiri,
+  menggantikan 51 slot asumsi.
+- **Perbandingan periode** (7/28/60 hari, WoW, MoM) dan **kontribusi konsentrasi** (berapa % tayangan berasal dari 1 SKU).
+- **Anomali**: konten yang tiba-tiba naik/turun >2× median, akun yang engagement-nya jatuh.
+
+### 3.6 Riset (mesin rekomendasi)
+Bukan AI hype — ini aturan yang bisa dijelaskan:
+
+| Rekomendasi | Aturan (contoh ambang, bisa diubah) |
+|---|---|
+| **Perbanyak** | Skor ≥ 75 & komentar ≥ median & umur ≥ 7 hari |
+| **Turunkan** | Skor ≤ 30 & tayangan < 0,5× median akun setelah 3 hari |
+| **Buat ulang angle** | Suka tinggi (>2× median) tetapi komentar 0 → CTA/hook tidak nyambung |
+| **Rotasi akun** | Akun A jenuh pada SKU X (>60% konten 14 hari) → pindah ke akun B |
+| **Jam tayang** | Slot dengan tayangan/ konten tertinggi 4 minggu terakhir |
+| **Pensiun SKU** | 0 order dalam 60 hari meski tayangan di atas median |
+
+- **Bank ide**: kumpulan hook yang menang (contoh nyata dari akun Anda: `JANGAN SALAH BELI…`, `JANGAN LEWATKAN PROMO…`,
+  `PROMO GANTUNG 12.12…`) + template caption + checklist CTA.
+- **Riset eksternal**: pantau kata kunci/kompetitor secara manual dulu (input link), otomatisasi belakangan.
+
+### 3.7 Penjualan (atribusi)
+- Impor order (kanal, tanggal, SKU, qty, omzet).
+- **Atribusi**: kredit order ke konten berdasarkan jendela (mis. 7 hari setelah tayang, SKU sama) — metode default
+  *last-touch SKU*; alternatif *view-through sederhana*. Semua asumsi ditampilkan terbuka.
+- **Omzet per konten / per akun / per jam kerja** — inilah angka yang menggantikan "jumlah upload" sebagai target.
+- **Cohort konten**: konten yang tayang bulan X, berapa omzet yang dihasilkan sampai hari ini.
+
+### A. Laporan
+- Laporan mingguan otomatis (PDF/Excel): ringkasan, top/bottom 10, rekomendasi, action items.
+- Laporan brand & akun untuk meeting dengan pemilik brand.
+
+### B. Pengaturan
+- Role: Owner, Admin Konten, Kreator (hanya lihat jadwalnya), Analis (hanya baca), Finance (penjualan).
+- Target per akun/bulan, jendela atribusi, ambang skor, jendela jam tayang.
+- Audit log untuk setiap perubahan status & angka (penting karena datanya dipakai untuk keputusan uang).
+
+---
+
+## 4. Alur kerja harian (target: 15 menit/hari)
+
+```
+Pagi    : buka Dashboard → lihat 3 alert + 3 peluang → approve jadwal hari ini
+Siang   : tim produksi jalan; PIC update status di Planner (1 klik)
+Malam   : import CSV statistik (1 klik) → skor otomatis → tandai 2 pemenang & 1 yang dihentikan
+Mingguan: buka Laporan → putuskan 5 konten perbanyak, 5 dihentikan, 3 eksperimen
+```
+
+---
+
+## 5. Arsitektur teknis yang saya usulkan
+
+**Pilihan A — tercepat & paling aman (rekomendasi awal)**
+- Next.js (App Router) + Supabase (Postgres + Auth + Storage) + Vercel.
+- Alasan: satu bahasa (TypeScript), auth & role siap pakai, RLS untuk keamanan multi-user, deploy tanpa server.
+- Import: CSV parser → validasi → staging table → commit (bisa diulang tanpa duplikat).
+
+**Pilihan B — tanpa backend kustom**: Google Sheets sebagai sumber + Looker Studio untuk dashboard.
+Cepat, tetapi tidak bisa menegakkan aturan data dan tidak nyaman untuk tim >3 orang. Cocok sebagai jembatan 1–2 bulan.
+
+**Struktur data**: lihat `docs/03-skema-database.sql`.
+**Status koneksi Supabase & Vercel** akan saya laporkan setelah saya cek; keduanya sudah Anda aktifkan di sesi ini.
+
+---
+
+## 6. Roadmap 6 minggu
+
+| Minggu | Sprint | Hasil yang bisa dipakai |
+|---|---|---|
+| 1 | Master data + konten arsip | 12 akun, 18 brand, 29 produk bersih; 1.068 konten terimpor |
+| 2 | Planner + kalender + role | Tim bisa merencanakan & update status tanpa spreadsheet |
+| 3 | Impor statistik + skor konten | Dashboard pertama; skor & ranking otomatis |
+| 4 | Riset + rekomendasi + winning library | Daftar "perbanyak/hentikan/uji" mingguan |
+| 5 | Penjualan + atribusi | Omzet per konten & akun |
+| 6 | Laporan + hardening + pelatihan | Laporan mingguan otomatis, tim mandiri |
+
+Setelah 6 minggu: evaluasi 4 minggu baseline → putuskan otomasi API marketplace & AI caption.
+
+---
+
+## 7. Ruang lingkup MVP vs nanti
+
+**MVP (wajib):** dashboard, master data, planner, arsip konten, impor CSV statistik, skor, rekomendasi dasar, export laporan.
+**Fase 2:** atribusi penjualan lanjutan, perbandingan multi-kanal, notifikasi WhatsApp/Telegram.
+**Fase 3:** integrasi API marketplace, AI untuk draft hook & caption dari winning library, prediksi performa.
+
+**Yang sengaja TIDAK dilakukan di MVP:** scraping otomatis penuh (risiko ToS), fitur sosmed lengkap (komentar/DM),
+akuntansi. Fokus dulu pada keputusan konten → penjualan.
+
+---
+
+## 8. Risiko & mitigasi
+
+| Risiko | Mitigasi |
+|---|---|
+| Data marketplace tidak lengkap / tidak bisa diekspor | Mulai dari CSV yang ada; kolom opsional; nilai kosong tidak memutus skor |
+| Tim tetap kembali ke spreadsheet | Planner dibuat lebih cepat dari sheet (1 klik, mobile-friendly) + laporan otomatis yang tidak ada di sheet |
+| Salah menyimpulkan (atribusi terlalu percaya diri) | Tampilkan asumsi atribusi di UI; labeli "indikatif", bukan "pasti" |
+| Konsentrasi 1 SKU (kasus 82%) | Alert konsentrasi otomatis + rencana diversifikasi 3 SKU/bulan |
+| Akun kena limit karena duplikasi | Deteksi duplikat & aturan 1 angle = 1 akun |
+
+---
+
+## 9. Definisi sukses (setelah 60 hari)
+
+1. **100% konten** tercatat sebagai baris data, bukan sel gabungan.
+2. **Laporan mingguan keluar tanpa kerja manual** (<5 menit).
+3. **Tayangan dari SKU teratas turun ke <50%** total (diversifikasi nyata).
+4. **Comment rate naik ≥3×** dari baseline 0,39%.
+5. Setiap keputusan "perbanyak/hentikan" punya **jejak angka**, bukan perasaan.
