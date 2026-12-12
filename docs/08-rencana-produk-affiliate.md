@@ -14,7 +14,7 @@
 | Pertanyaan | Jawaban singkat | Bukti |
 |---|---|---|
 | Niche tetap sama? | Ya. 18 dari 18 peluang ada di home living / perabot / rumah tangga. Tidak ada kecantikan, makanan, atau fashion meski kategori itu paling laku. | `app/src/data/risetPasar.ts` |
-| Produk terbaik? | **Lemari besi 2 pintu (skor 79)**, **sofa DOOMIS (78)**, **kasur busa/spring bed (71)** — ketiganya sudah punya tarif riil di akun Anda. | tab Peluang baru |
+| Produk terbaik? | **Sofa DOOMIS (skor 80, Rp221.740/penjualan)**, **lemari besi Pandora (70, Rp123.000)**, **kasur — 6 varian (69, rata Rp111.347)** — ketiganya sudah punya tarif riil di akun Anda. | tab Peluang baru |
 | Yang paling mengejutkan? | Sofa DOOMIS punya tarif **15,50%** (tertinggi dari 20 produk) tapi **nol konten**. | tarif riil akun |
 | Yang harus dibuang? | Meja makan rotan (Rp17.000/penjualan < biaya produksi Rp45.000), penjepit seprai & rak dapur adjustable (Rp2.000–18.000/unit). | tab Rencana → "Sengaja tidak diprioritaskan" |
 | Target realistis? | **Rp 1 jt/bulan komisi bersih** butuh ~5–8 penjualan/bulan dari 3 produk inti — bukan 30 konten/hari. | panel Kapasitas nyata |
@@ -65,8 +65,8 @@ dengan tarif 10%+**, bukan TV Rp5,2 jt dengan 5,5%.
 |---|---|---|---|
 | Meja makan rotan | Rp 790.500 | 2,15% | **Rp 17.000** |
 | Mesin cuci mini | Rp 308.650 | 15,37% | **Rp 47.450** |
-| Lemari Pandora | Rp 2.000.000 | 6,15% | **Rp 123.000** |
-| Sofa DOOMIS | Rp 1.430.000 | 15,50% | **Rp 221.740** |
+| Lemari Pandora | Rp 1.999.500 | 6,15% | **Rp 123.000** |
+| Sofa DOOMIS | Rp 1.430.630 | 15,50% | **Rp 221.740** |
 
 Dengan estimasi biaya produksi satu konten **Rp 45.000**, dua baris pertama tidak bisa jadi konten utama.
 
@@ -75,8 +75,9 @@ Kategori organizer tumbuh **8–12%/tahun** (gantung) dan **12–15%/tahun** (la
 tapi komisinya **Rp2.000–18.000/unit**. Pakai untuk menarik orang masuk, lalu arahkan ke produk inti di video yang sama.
 
 ### 2.4 Aset terbaik belum dipakai
-**4 dari 18** peluang punya tarif riil tinggi tapi sedikit/nol konten: sofa (15,50%), mesin cuci mini (15,37%),
-kasur Inoac 180×200 (14,07%), kasur Avenco (11,44%). Ini pekerjaan termurah yang tersedia.
+**9 dari 18** peluang memakai tarif riil, dan 4 di antaranya bertarif tinggi tapi belum dipakai:
+sofa DOOMIS 15,50% (Rp221.740), mesin cuci mini 15,37% (Rp47.450), kasur Inoac 180×200 14,07% (Rp251.500),
+kasur Mosswood C1 11,44% (Rp127.920). Ini pekerjaan termurah yang tersedia.
 
 ### 2.5 Kamar & kasur adalah kekuatan yang bisa diperlebar
 Kategori kamar tidur tumbuh **CAGR 4,95%** (paling cepat dari semua segmen furnitur) karena kamar jadi ruang kerja.
@@ -93,23 +94,27 @@ Satu video kamar bisa memuat **4 keranjang**: kasur + lemari + rak susun + penje
 
 ## 3. Delapan belas peluang, dikelompokkan
 
-### Tier inti (3)
-1. **Lemari besi 2 pintu sliding** — Rp1,5–3,2 jt · 6–10% · ±Rp188.000/penjualan · *tarif riil 6,15%*
-2. **Sofa DOOMIS 3 seater** — Rp1,1–2,5 jt · 8–15,5% · ±Rp212.000 · *tarif riil 15,50%*
-3. **Kasur busa/spring bed (4 varian)** — Rp833rb–1,8 jt · 5,4–14,1% · ±Rp128.000 · *tarif riil*
+### Tier inti (3) — skor ≥ 65
+| # | Produk | Harga riil | Tarif | Komisi/penjualan | Skor |
+|---|---|---|---|---|---|
+| 1 | **Sofa DOOMIS 3 seater** (katalog #2) | Rp 1.430.630 | 15,50% | **Rp 221.740** | 80 |
+| 2 | **Lemari besi Pandora 2 pintu** (katalog #3) | Rp 1.999.500 | 6,15% | **Rp 123.000** | 70 |
+| 3 | **Kasur — 6 varian** (katalog #4, 9, 10, 11, 16, 17) | Rp 629rb–1,79 jt | 5,44–14,11% | **rata Rp 111.347** | 69 |
 
-### Tier pendukung (7)
-4. Kursi kerja/gaming VeloMax — 8,55% · Rp74.193
-5. Rak piring NAIBA 5 susun — 8,67% · Rp51.804
-6. Mesin cuci mini PANDAGOMA — 15,37% · Rp47.450
-7. Lemari plastik susun 4 tingkat — benchmark 11% · ±Rp46.200
-8. Kitchen sink FOGFIT — benchmark 10% · ±Rp125.000 *(perlu dicek)*
-9. Xiaomi Dehumidifier Lite 12L — 2,74% · Rp51.300
-10. Meja komputer GTGaming 120cm — 7,29% · Rp34.184
+### Tier pendukung (7) — skor 48–64
+| # | Produk | Tarif | Komisi/penjualan | Skor |
+|---|---|---|---|---|
+| 4 | Rak piring NAIBA 5 susun (#5) | 8,67% | Rp 51.804 | 61 |
+| 5 | Kursi kerja VeloMax (#14) | 8,55% | Rp 74.193 | 59 |
+| 6 | Lemari plastik susun 4 tingkat *(benchmark)* | 8–15% | ±Rp 46.000 | 57 |
+| 7 | Mesin cuci mini PANDAGOMA (#18) | 15,37% | Rp 47.450 | 56 |
+| 8 | Kitchen sink FOGFIT *(perlu dicek)* | 8–12% | ±Rp 125.000 | 56 |
+| 9 | Xiaomi Dehumidifier Lite 12L (#19) | 2,74% | Rp 51.300 | 53 |
+| 10 | Meja komputer GTGaming (#8) | 7,29% | Rp 34.184 | 48 |
 
-### Tier pelengkap (8)
-Rak sudut beroda · penjepit seprai · organizer bawah wastafel · rak dapur adjustable · lampu LED sensor ·
-vacuum kasur UV · karpet kamar · (meja rotan & TV 55" sengaja tidak diprioritaskan)
+### Tier pelengkap (8) — skor < 48
+Meja makan rotan (#12, Rp17.000) · vacuum kasur UV · rak sudut beroda (Rp18.750) · penjepit seprai (Rp8.250) ·
+organizer bawah wastafel · rak dapur adjustable · lampu LED sensor · karpet kamar. Semuanya **isi keranjang**, bukan konten utama.
 
 > Daftar lengkap dengan harga, komisi, bukti permintaan, risiko, dan format konten ada di aplikasi — satu kartu per produk.
 
@@ -150,9 +155,9 @@ hari libur/realisasi → **22 slot/pekan**.
 | Klik keranjang per konten | 60 | 20 (kalau tayangan <1.000) |
 | Konversi klik → beli | 3% | 1% |
 | Penjualan per konten | 1,8 | 0,2 |
-| Komisi rata-rata per penjualan (ditimbang skor) | ±Rp65.000 | Rp45.000 (produk murah) |
+| Komisi rata-rata per penjualan (ditimbang skor) | ±Rp57.000 | Rp45.000 (produk murah) |
 | Konten/bulan (4 slot × 26 hari) | 104 | 104 |
-| **Komisi/bulan** | **±Rp12.000.000** | **±Rp936.000** |
+| **Komisi/bulan** | **±Rp10,7 juta** | **±Rp1,19 juta** |
 
 Artinya: dengan 3% konversi, target Rp 1 jt/bulan tercapai dari **±5–8 penjualan/bulan** kalau yang dijual produk tier inti
 (komisi Rp128rb–212rb) — realistis. Dengan komisi rata-rata semua peluang (Rp65rb), butuh ±15 penjualan.

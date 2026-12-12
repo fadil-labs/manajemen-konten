@@ -7,6 +7,7 @@ import {
   asumsi,
   sumberRiset,
   penjualanUntukTarget,
+  tarifRiil,
   type Tier,
 } from '../data/risetPasar'
 import { minggu, produkRencana, alokasiSlot, ditunda, SLOT_MINGGUAN, cekRealistis } from '../data/rencanaRiset'
@@ -254,6 +255,25 @@ function TabPeluang({ onStudio }: { onStudio: (sku: string) => void }) {
                       <p className="text-[11.5px] leading-relaxed text-mute">{p.formatKonten}</p>
                     </div>
                   </div>
+
+                  {tarifRiil(p).length > 0 && (
+                    <div className="mt-3 rounded-lg border border-brand/20 bg-brand/[0.04] px-3 py-2">
+                      <div className="label mb-1.5 text-brand">Tarif riil akun Anda (katalog.ts)</div>
+                      <div className="space-y-1">
+                        {tarifRiil(p).map((k) => (
+                          <div key={k.no} className="flex flex-wrap items-baseline gap-x-2 text-[10.5px]">
+                            <span className="num text-mute2">#{k.no}</span>
+                            <span className="text-slate-200">{k.nama}</span>
+                            <span className="text-mute2">·</span>
+                            <span className="num text-mute">{rp(k.harga)}</span>
+                            <span className="text-mute2">@</span>
+                            <span className="num font-semibold text-brand">{k.komisiPct}%</span>
+                            <span className="num text-mute">= {rp(k.komisi)}</span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
                   <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-white/[0.06] pt-3">
                     <span className="chip bg-brand/10 text-brand ring-1 ring-brand/20">
                       {penjualanUntukTarget(p)} penjualan = Rp 1 jt

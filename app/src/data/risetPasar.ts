@@ -24,6 +24,8 @@
  *    6,71% (Mordor Intelligence, Mar 2026).
  */
 
+import { katalog } from './katalog'
+
 export type StatusVerifikasi = 'terverifikasi' | 'benchmark' | 'perlu-cek'
 export type Kategori =
   | 'Kasur & Kamar'
@@ -61,6 +63,12 @@ export interface Peluang {
   /** tipe konten yang paling mungkin menang untuk produk ini */
   formatKonten: string
   sumber: string
+  /**
+   * nomor baris di `katalog.ts` yang benar-benar memuat produk ini.
+   * Kalau terisi, harga & komisi diambil dari tarif riil akun — bukan rentang
+   * pasar. Ini yang membuat angka di halaman bisa diaudit.
+   */
+  riil?: number[]
 }
 
 /**
@@ -88,15 +96,16 @@ export const peluang: Peluang[] = [
       'Ongkir berat & rawan penyok saat kirim → retur memotong komisi. Pilih seller yang punya garansi kirim.',
     formatKonten: 'Demo anti-rayap + uji ketuk, lalu before/after kamar',
     sumber: 'Tarif riil akun (12 Des 2026) + Bisnis.com 17 Sep 2026',
+    riil: [3],
   },
   {
     id: 'r02',
     nama: 'Kasur Busa / Spring Bed (Inoac, Mosswood, Avenco, iDCal)',
     kategori: 'Kasur & Kamar',
     hargaMin: 833_000,
-    hargaMax: 1_800_000,
-    komisiMinPct: 5.4,
-    komisiMaxPct: 14.1,
+    hargaMax: 1_787_519,
+    komisiMinPct: 5.44,
+    komisiMaxPct: 14.11,
     status: 'terverifikasi',
     bukti:
       'Empat varian kasur di akun Anda: 5,44% · 6,54% · 11,44% · 14,07%. Tertinggi Rp251.500 per unit (Inoac 180×200).',
@@ -106,14 +115,15 @@ export const peluang: Peluang[] = [
       'Tiket Rp800rb–1,8 jt butuh konten pembanding, bukan sekadar review. Retur karena "tidak sesuai bayangan" lebih tinggi.',
     formatKonten: 'Uji tekan + banding ketebalan + hitung biaya per malam pemakaian',
     sumber: 'Tarif riil akun (12 Des 2026)',
+    riil: [4, 9, 10, 11, 16, 17],
   },
   {
     id: 'r03',
     nama: 'Sofa 3 Seater / Sofa Bed Modular (DOOMIS)',
     kategori: 'Ruang Tamu',
     hargaMin: 1_100_000,
-    hargaMax: 2_500_000,
-    komisiMinPct: 8,
+    hargaMax: 1_600_000,
+    komisiMinPct: 15.5,
     komisiMaxPct: 15.5,
     status: 'terverifikasi',
     bukti:
@@ -124,6 +134,7 @@ export const peluang: Peluang[] = [
       'Kompetitor kategori ruang tamu besar (furnitur lokal). Konten harus soal "muat ruangan kecil", bukan estetika.',
     formatKonten: 'Ukur ruang tamu 3×3 lalu buktikan sofa masuk + jadi kasur',
     sumber: 'Tarif riil akun (12 Des 2026)',
+    riil: [2],
   },
   {
     id: 'r04',
@@ -131,14 +142,15 @@ export const peluang: Peluang[] = [
     kategori: 'Meja Kerja',
     hargaMin: 400_000,
     hargaMax: 700_000,
-    komisiMinPct: 6,
-    komisiMaxPct: 9,
+    komisiMinPct: 7.29,
+    komisiMaxPct: 7.29,
     status: 'terverifikasi',
     bukti: 'Di akun Anda 7,29% (Rp34.184). Rentang pasar meja komputer 6–9%.',
     kaitanNiche: 'Sudah punya prompt p07 + konten setup gaming. Audiens kerja-dari-rumah masih tumbuh (bedroom furniture CAGR 4,95%).',
     risiko: 'Nominal komisi kecil (Rp34rb) → butuh volume. Cocok untuk bundle dengan kursi.',
     formatKonten: 'Setup meja dari kosong → rakit → kerja 8 jam',
     sumber: 'Tarif riil akun + Mordor Intelligence Mar 2026',
+    riil: [8],
   },
   {
     id: 'r05',
@@ -146,14 +158,15 @@ export const peluang: Peluang[] = [
     kategori: 'Meja Kerja',
     hargaMin: 700_000,
     hargaMax: 1_500_000,
-    komisiMinPct: 8,
-    komisiMaxPct: 12,
+    komisiMinPct: 8.55,
+    komisiMaxPct: 8.55,
     status: 'terverifikasi',
     bukti: 'VeloMax di akun Anda 8,55% (Rp74.193).',
     kaitanNiche: 'Pasangan alami untuk meja GTGaming. Satu konten bisa menjual dua produk (bundle).',
     risiko: 'Pesaing padat & keluhan sandaran patah sering muncul di ulasan → cek rating toko dulu.',
     formatKonten: 'Uji duduk 8 jam vs kursi makan (keluhan punggung)',
     sumber: 'Tarif riil akun (12 Des 2026)',
+    riil: [14],
   },
   {
     id: 'r06',
@@ -161,14 +174,15 @@ export const peluang: Peluang[] = [
     kategori: 'Dapur',
     hargaMin: 400_000,
     hargaMax: 800_000,
-    komisiMinPct: 6,
-    komisiMaxPct: 9,
+    komisiMinPct: 8.67,
+    komisiMaxPct: 8.67,
     status: 'terverifikasi',
     bukti: 'NAIBA di akun Anda 8,67% (Rp51.804).',
     kaitanNiche: 'Dapur sudah jadi isi konten Anda; rak piring adalah pembelian wajib rumah baru (FLPP >270rb unit).',
     risiko: 'Barang ringan tapi makan tempat kirim; sering berkarat pada model baja tipis.',
     formatKonten: 'Dari wastafel penuh → rak terisi 30 piring, hitung waktu beres-beres',
     sumber: 'Tarif riil akun + Alibaba Furniture Report Jul 2026',
+    riil: [5],
   },
 
   // ---------------------------------------------------------------- B. tumbuh di pasar, belum disentuh
@@ -242,14 +256,15 @@ export const peluang: Peluang[] = [
     kategori: 'Kebersihan',
     hargaMin: 300_000,
     hargaMax: 600_000,
-    komisiMinPct: 10,
-    komisiMaxPct: 15.4,
+    komisiMinPct: 15.37,
+    komisiMaxPct: 15.37,
     status: 'terverifikasi',
     bukti: 'Di akun Anda 15,37% (Rp47.450) — tarif tinggi tapi harga produk kecil.',
     kaitanNiche: 'Audiens kos/anak rantau yang sama dengan konten lemari & rak. Sudah ada di katalog Anda.',
     risiko: 'Kualitas pompa sering dikeluhkan. Jangan pakai kata "pengganti mesin cuci".',
     formatKonten: 'Cuci 3 kemeja di kamar mandi kos, bandingkan dengan cuci tangan',
     sumber: 'Tarif riil akun (12 Des 2026)',
+    riil: [18],
   },
   {
     id: 'r12',
@@ -274,15 +289,16 @@ export const peluang: Peluang[] = [
     nama: 'Meja Makan Rotan / Set 4 Kursi (tiket besar)',
     kategori: 'Ruang Tamu',
     hargaMin: 700_000,
-    hargaMax: 1_500_000,
-    komisiMinPct: 2,
-    komisiMaxPct: 5,
+    hargaMax: 900_000,
+    komisiMinPct: 2.15,
+    komisiMaxPct: 2.15,
     status: 'terverifikasi',
     bukti: 'Di akun Anda 2,15% (Rp17.000) — salah satu yang terendah. Ini contoh produk yang TIDAK layak diprioritaskan.',
     kaitanNiche: 'Ruang makan = 31% pasar furnitur, tapi tarif Anda terlalu kecil untuk menutup biaya produksi.',
     risiko: 'Komisi Rp17rb < estimasi biaya produksi Rp45rb → margin negatif per konten.',
     formatKonten: 'Hanya kalau dibundling dengan 2–3 produk lain dalam satu video',
     sumber: 'Tarif riil akun + Mordor Intelligence Mar 2026',
+    riil: [12],
   },
   {
     id: 'r14',
@@ -290,14 +306,15 @@ export const peluang: Peluang[] = [
     kategori: 'Kebersihan',
     hargaMin: 1_600_000,
     hargaMax: 2_100_000,
-    komisiMinPct: 2.4,
-    komisiMaxPct: 4,
+    komisiMinPct: 2.74,
+    komisiMaxPct: 2.74,
     status: 'terverifikasi',
     bukti: 'Di akun Anda 2,74% (Rp51.300). Nominal cukup, persentase rendah.',
     kaitanNiche: 'Cocok untuk konten "kamar lembap & kasur berjamur" — audiens yang sama dengan kasur.',
     risiko: 'Tarif rendah. Tetap layak karena komisi nominal > biaya produksi, asal konten dibuat sekali untuk banyak produk.',
     formatKonten: 'Ukur kelembapan kamar → nyalakan 4 jam → bandingkan',
     sumber: 'Tarif riil akun (12 Des 2026)',
+    riil: [19],
   },
   {
     id: 'r15',
@@ -386,9 +403,29 @@ export function komisiNominal(p: Peluang) {
   return Math.round((hargaTengah(p) * komisiTengahPct(p)) / 100)
 }
 
+/** baris tarif riil yang mendasari peluang ini (kosong kalau masih benchmark) */
+export function tarifRiil(p: Peluang) {
+  return (p.riil ?? []).map((no) => katalog.find((k) => k.no === no)).filter((k): k is NonNullable<typeof k> => !!k)
+}
+
+/**
+ * Komisi nominal yang DIPAKAI untuk skor.
+ * - kalau ada tarif riil → rata-rata komisi rupiah yang benar-benar tercatat
+ * - kalau benchmark → titik tengah rentang pasar
+ * Jadi "Rp per penjualan" di halaman selalu bisa dicocokkan dengan katalog.
+ */
+export function komisiAcuan(p: Peluang) {
+  const riil = tarifRiil(p)
+  if (riil.length) {
+    const total = riil.reduce((a, k) => a + k.komisi, 0)
+    return Math.round(total / riil.length)
+  }
+  return komisiNominal(p)
+}
+
 /** berapa penjualan/bulan untuk mencapai target (asumsi, bukan janji) */
 export function penjualanUntukTarget(p: Peluang, targetRp = 1_000_000) {
-  const per = komisiNominal(p)
+  const per = komisiAcuan(p)
   return per > 0 ? Math.ceil(targetRp / per) : Infinity
 }
 
@@ -400,7 +437,7 @@ export function penjualanUntukTarget(p: Peluang, targetRp = 1_000_000) {
  * Tidak memakai GMV karena tidak ada data GMV per produk yang bisa diverifikasi.
  */
 export function skorPeluang(p: Peluang) {
-  const nominal = komisiNominal(p)
+  const nominal = komisiAcuan(p)
   // Rp300rb ke atas dianggap maksimal (jarang, tiket besar premium)
   const sNominal = Math.min(1, nominal / 300_000)
 
@@ -448,7 +485,7 @@ export function tier(p: { skor: number }): Tier {
 }
 
 export const peluangBerskor = peluang
-  .map((p) => ({ ...p, skor: skorPeluang(p), komisiNominal: komisiNominal(p) }))
+  .map((p) => ({ ...p, skor: skorPeluang(p), komisiNominal: komisiAcuan(p) }))
   .sort((a, b) => b.skor - a.skor)
 
 export const peluangBerskor2 = peluangBerskor.map((p) => ({ ...p, tier: tier(p) }))
@@ -462,14 +499,14 @@ export const peluangPelengkap = peluangBerskor2.filter((p) => p.tier === 'peleng
 
 export function statistikPeluang() {
   const n = peluang.length
-  const nominal = peluang.map(komisiNominal)
+  const nominal = peluang.map(komisiAcuan)
   const rata = Math.round(nominal.reduce((a, b) => a + b, 0) / n)
   const urut = [...nominal].sort((a, b) => a - b)
   const median = urut[Math.floor(n / 2)]
   const terverifikasi = peluang.filter((p) => p.status === 'terverifikasi').length
   const benchmark = peluang.filter((p) => p.status === 'benchmark').length
   const perluCek = peluang.filter((p) => p.status === 'perlu-cek').length
-  const layak = peluang.filter((p) => komisiNominal(p) >= 45_000).length
+  const layak = peluang.filter((p) => komisiAcuan(p) >= 45_000).length
   const perKategori = new Map<Kategori, number>()
   peluang.forEach((p) => perKategori.set(p.kategori, (perKategori.get(p.kategori) ?? 0) + 1))
   return {
@@ -481,7 +518,7 @@ export function statistikPeluang() {
     perluCek,
     layak,
     /** produk yang komisi nominalnya di bawah estimasi biaya produksi (Rp45rb) */
-    rugi: peluang.filter((p) => komisiNominal(p) < 45_000).length,
+    rugi: peluang.filter((p) => komisiAcuan(p) < 45_000).length,
     perKategori: [...perKategori.entries()].sort((a, b) => b[1] - a[1]),
   }
 }
