@@ -10,6 +10,7 @@ import {
   totalTayangan,
   totalUnit,
 } from './data/seed'
+import { useData } from './lib/data'
 import { kandidat } from './data/kandidat'
 import { promptVideo } from './data/prompts'
 import { nf, rp, rpShort } from './lib/format'
@@ -75,6 +76,7 @@ const icons: Record<string, JSX.Element> = {
 }
 
 export default function App() {
+  const { status, reward, aliran: aliranDb, pesan } = useData()
   const [page, setPage] = useState<Page>('ringkasan')
   const [open, setOpen] = useState(false)
   const [focusSku, setFocusSku] = useState<string>('k05')
@@ -96,7 +98,12 @@ export default function App() {
     go('studio')
   }
 
-  const kelengkapan = 73
+  const hariTerisi = new Set(reward.map((d) => d.d)).size
+  const kelengkapan = Math.round((Math.min(hariTerisi, 30) / 30) * 100)
+  const aliranAktif = aliranDb.filter((a) => a.aktif).length
+  const navTampil = nav.map((n) =>
+    n.id === 'pendapatan' ? { ...n, badge: `${aliranAktif}/10` } : n,
+  )
 
   return (
     <div className="min-h-screen lg:grid lg:grid-cols-[248px_1fr]">
@@ -126,11 +133,11 @@ export default function App() {
 
           <nav className="mt-1 flex-1 space-y-0.5 px-2">
             <div className="label px-2.5 pb-1.5 pt-3">Ringkasan</div>
-            {nav.slice(0, 2).map((n) => (
+            {navTampil.slice(0, 2).map((n) => (
               <NavItem key={n.id} n={n} active={page === n.id} onClick={() => go(n.id)} />
             ))}
             <div className="label px-2.5 pb-1.5 pt-3">Kerja Harian</div>
-            {nav.slice(2).map((n) => (
+            {navTampil.slice(2).map((n) => (
               <NavItem key={n.id} n={n} active={page === n.id} onClick={() => go(n.id)} />
             ))}
           </nav>
@@ -143,7 +150,9 @@ export default function App() {
             <div className="mt-2 h-[4px] overflow-hidden rounded-full bg-ink-700">
               <div className="h-full rounded-full bg-gradient-to-r from-amber to-brand" style={{ width: `${kelengkapan}%` }} />
             </div>
-            <p className="mt-2 text-[10.5px] leading-snug text-mute2">22/30 hari terisi · hanya TikTok Affiliate (PC)</p>
+            <p className="mt-2 text-[10.5px] leading-snug text-mute2">
+              {hariTerisi}/30 hari terisi · {status === 'siap' ? 'tersimpan di database' : 'hanya TikTok Affiliate (PC)'}
+            </p>
           </div>
         </div>
       </aside>
@@ -167,8 +176,22 @@ export default function App() {
               <span className="font-semibold text-slate-200">{nav.find((n) => n.id === page)?.label}</span>
             </div>
             <div className="ml-auto flex items-center gap-2">
-              <span className="hidden items-center gap-1.5 rounded-lg border border-brand/20 bg-brand/[0.07] px-2.5 py-1.5 text-[10.5px] font-semibold text-brand sm:flex">
-                <span className="h-1.5 w-1.5 rounded-full bg-brand" /> Data 12 Des 2026
+              <span
+                className={`hidden items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-[10.5px] font-semibold sm:flex ${
+                  status === 'siap'
+                    ? 'border-brand/20 bg-brand/[0.07] text-brand'
+                    : status === 'gagal'
+                      ? 'border-amber/25 bg-amber/[0.07] text-amber'
+                      : 'border-white/10 bg-white/[0.03] text-mute'
+                }`}
+                title={pesan ?? (status === 'siap' ? 'Data dibaca dari Supabase' : 'Memakai data lampiran')}
+              >
+                <span
+                  className={`h-1.5 w-1.5 rounded-full ${
+                    status === 'siap' ? 'bg-brand' : status === 'gagal' ? 'bg-amber' : 'bg-mute2'
+                  }`}
+                />
+                {status === 'siap' ? 'Live · database' : status === 'lokal' ? 'Data lampiran' : status === 'memuat' ? 'Memuat…' : 'Data lampiran'}
               </span>
               <button className="btn btn-primary !py-1.5 !text-[11.5px]" onClick={() => go('input')}>
                 + Input cepat

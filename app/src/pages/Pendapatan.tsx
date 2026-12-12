@@ -1,16 +1,20 @@
-import { aliran, eventTotal, gmvProduk, reward30, reward30Total } from '../data/seed'
+import { turunan, useData } from '../lib/data'
 import { pct, rp, rpShort } from '../lib/format'
 import { Badge, Bar, Kpi, Panel, Sparkline, Td, Th } from '../components/ui'
 
-const tujuhHari = reward30.slice(-7).reduce((s, d) => s + d.r, 0)
-const nonEvent = reward30.filter((d) => d.jenis !== 'event')
-const rataNonEvent = nonEvent.reduce((s, d) => s + d.r, 0) / nonEvent.length
-const eventHari = reward30.filter((d) => d.jenis === 'event')
-const totalGmv = gmvProduk.reduce((s, p) => s + p.gmv, 0)
-const komisiPct = reward30Total / (totalGmv * 30) // proxy kasar untuk ilustrasi
-const orderPerBulan = 12.5
-
 export default function Pendapatan() {
+  const { reward: reward30, gmv: gmvProduk, aliran, status, pesan } = useData()
+  const t = turunan(reward30, gmvProduk)
+  const reward30Total = t.totalReward
+  const eventTotal = t.eventTotal
+  const eventHari = reward30.filter((d) => d.jenis === 'event')
+  const tujuhHari = t.tujuhHari
+  const totalGmv = t.totalGmv
+  const orderPerBulan = 12.5
+  const nonEvent = reward30.filter((d) => d.jenis !== 'event')
+  const rataNonEvent = t.rataNonEvent
+  const komisiPct = totalGmv ? reward30Total / (totalGmv * 30) : 0
+
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-end gap-3">
@@ -20,7 +24,18 @@ export default function Pendapatan() {
             Reward komisi dari TikTok Affiliate · angka otoritatif platform
           </p>
         </div>
-        <div className="ml-auto flex gap-1.5 rounded-xl border border-white/[0.08] bg-ink-900/70 p-1">
+        <div className="ml-auto flex flex-wrap items-center gap-2">
+          <span
+            className={`rounded-lg border px-2 py-1 text-[10.5px] font-semibold ${
+              status === 'siap'
+                ? 'border-brand/25 bg-brand/[0.07] text-brand'
+                : 'border-white/10 bg-white/[0.03] text-mute'
+            }`}
+            title={pesan ?? ''}
+          >
+            {status === 'siap' ? '● live dari database' : '○ data lampiran'}
+          </span>
+          <div className="flex gap-1.5 rounded-xl border border-white/[0.08] bg-ink-900/70 p-1">
           {['7 hari', '30 hari', '60 hari'].map((t, i) => (
             <button
               key={t}
@@ -31,6 +46,7 @@ export default function Pendapatan() {
               {t}
             </button>
           ))}
+          </div>
         </div>
       </div>
 

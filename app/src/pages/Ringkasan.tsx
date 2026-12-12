@@ -1,24 +1,8 @@
-import {
-  aliran,
-  eventTotal,
-  gmvProduk,
-  mcuci,
-  reward30,
-  reward30Total,
-  totalKonten,
-} from '../data/seed'
+import { turunan, useData } from '../lib/data'
 import { kandidatBerskor } from '../data/kandidat'
+import { totalKonten } from '../data/seed'
 import { nf, rp, rpShort } from '../lib/format'
 import { Alert, Badge, Bar, Kpi, Panel, Sparkline, Td, Th } from '../components/ui'
-
-const rataHarian = reward30Total / 30
-const nonEvent = reward30.filter((d) => d.jenis !== 'event')
-const rataNonEvent = nonEvent.reduce((s, d) => s + d.r, 0) / nonEvent.length
-const semua = [...gmvProduk, mcuci]
-const maxTayangan = Math.max(...semua.map((p) => p.tayangan))
-const rewardPerKonten = reward30Total / 86
-const rewardLifetimePerKonten = 2867382 / totalKonten
-const top = kandidatBerskor.slice(0, 3)
 
 export default function Ringkasan({
   onGo,
@@ -27,6 +11,21 @@ export default function Ringkasan({
   onGo: (p: 'pendapatan' | 'riset' | 'studio' | 'input') => void
   onStudio: (sku: string) => void
 }) {
+  const { reward: reward30, gmv: gmvProduk, aliran, status, pesan, muatUlang } = useData()
+  const t = turunan(reward30, gmvProduk)
+  const mcuci = t.mcuci
+  const semua = [...gmvProduk, mcuci]
+  const maxTayangan = Math.max(...semua.map((p) => p.tayangan), 1)
+  const reward30Total = t.totalReward
+  const rataHarian = t.rataHarian
+  const rataNonEvent = t.rataNonEvent
+  const eventTotal = t.eventTotal
+  const rewardPerKonten = reward30Total / 86
+  const rewardLifetimePerKonten = 2867382 / totalKonten
+  const top = kandidatBerskor.slice(0, 3)
+  const nonEvent = reward30.filter((d) => d.jenis !== 'event')
+  const hariTerisi = new Set(reward30.map((d) => d.d)).size
+  const kelengkapan = Math.min(100, Math.round((hariTerisi / 30) * 100))
   const peakIdx = reward30.findIndex((d) => d.r === Math.max(...reward30.map((x) => x.r)))
 
   return (
@@ -289,7 +288,10 @@ export default function Ringkasan({
             </p>
           </Panel>
 
-          <Panel title="Status data" sub="Hanya TikTok Affiliate · akses PC">
+          <Panel
+            title="Status data"
+            sub={status === 'siap' ? 'Tersambung Supabase · tersimpan permanen' : 'Hanya TikTok Affiliate · akses PC'}
+          >
             <div className="flex items-center gap-3">
               <div className="relative">
                 <svg width="52" height="52" viewBox="0 0 44 44" className="-rotate-90">
@@ -303,20 +305,34 @@ export default function Ringkasan({
                     strokeWidth="4"
                     strokeLinecap="round"
                     strokeDasharray={2 * Math.PI * 18}
-                    strokeDashoffset={2 * Math.PI * 18 * (1 - 0.73)}
+                    strokeDashoffset={2 * Math.PI * 18 * (1 - kelengkapan / 100)}
                   />
                 </svg>
-                <span className="num absolute inset-0 grid place-items-center text-[11px] font-bold text-amber">73%</span>
+                <span className="num absolute inset-0 grid place-items-center text-[11px] font-bold text-amber">{kelengkapan}%</span>
               </div>
               <div className="text-[11.5px] leading-relaxed text-mute">
-                22 dari 30 hari terisi.
+                {hariTerisi} dari 30 hari terisi.
                 <br />
-                <span className="text-mute2">Dashboard memakai median periode yang ada — bukan karangan.</span>
+                <span className="text-mute2">
+                  {status === 'siap'
+                    ? 'Dibaca dari database · input baru langsung tampil di halaman ini.'
+                    : 'Memakai data lampiran — hubungkan database agar input tersimpan permanen.'}
+                </span>
               </div>
             </div>
-            <button className="btn mt-3 w-full !text-[11px]" onClick={() => onGo('input')}>
-              Isi hari yang kosong
-            </button>
+            {pesan && (
+              <p className="mt-2 rounded-lg border border-amber/20 bg-amber/[0.06] px-2 py-1.5 text-[10.5px] leading-snug text-amber/90">
+                {pesan}
+              </p>
+            )}
+            <div className="mt-3 flex gap-2">
+              <button className="btn flex-1 !text-[11px]" onClick={() => onGo('input')}>
+                Isi hari yang kosong
+              </button>
+              <button className="btn !px-2 !text-[11px]" onClick={() => void muatUlang()} title="Muat ulang dari database">
+                ⟳
+              </button>
+            </div>
           </Panel>
         </div>
       </div>

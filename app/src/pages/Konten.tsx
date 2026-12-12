@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
-import { gmvProduk, mcuci, totalKonten } from '../data/seed'
+import { totalKonten } from '../data/seed'
+import { useData } from '../lib/data'
 import { nf, rp, rpShort } from '../lib/format'
 import { Badge, Panel, Td, Th } from '../components/ui'
 import { promptVideo } from '../data/prompts'
@@ -13,7 +14,7 @@ interface Baris {
   status: 'juara' | 'duplikat' | 'mati' | 'normal'
 }
 
-const konten: Baris[] = [
+const kontenLokal: Baris[] = [
   { judul: 'Kasur Busa Inoac D23 120×200 Garansi 10 Tahun', akun: 'FADILMUSIKENJOY', suka: 848, komentar: 3, tayangan: null, status: 'juara' },
   { judul: 'SOSEKI Transparan Soy Milk Maker 1.0L', akun: 'FADILBINMADISA', suka: 362, komentar: 3, tayangan: 18300, status: 'normal' },
   { judul: 'PACHE Bracket Standing TV 32–75"', akun: 'wmwtshirt', suka: 265, komentar: 0, tayangan: null, status: 'normal' },
@@ -29,13 +30,26 @@ const konten: Baris[] = [
 export default function Konten() {
   const [q, setQ] = useState('')
   const [filter, setFilter] = useState<'semua' | Baris['status']>('semua')
+  const { konten: dariDb, gmv: gmvProduk, status } = useData()
+  const mcuci = gmvProduk.find((p) => p.sku === 'CUCI-SS-WABOH42') ?? gmvProduk.find((p) => p.gmv === 0) ?? { nama: 'Samsung Mesin Cuci WABOH42 8kg', sku: 'CUCI-SS-WABOH42', brand: 'Samsung', tayangan: 123000, gmv: 0, unit: 0, komisiPct: 4, biayaProduksi: 720000, pctTayangan: 82, pctGmv: 0 }
+
+  const konten: Baris[] = dariDb.length
+    ? dariDb.map((k) => ({
+        judul: k.judul,
+        akun: k.akun,
+        suka: k.suka,
+        komentar: k.komentar,
+        tayangan: k.tayangan,
+        status: k.status,
+      }))
+    : kontenLokal
 
   const hasil = useMemo(
     () =>
       konten
         .filter((k) => k.judul.toLowerCase().includes(q.toLowerCase()) || k.akun.toLowerCase().includes(q.toLowerCase()))
         .filter((k) => filter === 'semua' || k.status === filter),
-    [q, filter],
+    [q, filter, konten],
   )
 
   const totalSuka = konten.reduce((s, k) => s + k.suka, 0)
@@ -47,7 +61,12 @@ export default function Konten() {
       <div className="flex flex-wrap items-end gap-3">
         <div>
           <h1 className="text-[22px] font-semibold tracking-tight">Arsip Konten</h1>
-          <p className="mt-0.5 text-[12.5px] text-mute">{nf(totalKonten)} konten · 12 akun · halaman pertama</p>
+          <p className="mt-0.5 text-[12.5px] text-mute">
+            {nf(totalKonten)} konten · 12 akun ·{' '}
+            <span className={status === 'siap' ? 'text-brand' : 'text-mute2'}>
+              {status === 'siap' ? 'arsip tersambung database' : 'sampel halaman pertama'}
+            </span>
+          </p>
         </div>
         <div className="ml-auto flex gap-2">
           <input className="input !w-52" placeholder="Cari judul / akun" value={q} onChange={(e) => setQ(e.target.value)} />
@@ -58,7 +77,7 @@ export default function Konten() {
         <div className="panel p-3.5">
           <div className="label">Total sampel suka</div>
           <div className="num mt-1.5 text-[20px] font-bold">{nf(totalSuka)}</div>
-          <div className="text-[10.5px] text-mute2">15 konten halaman pertama</div>
+          <div className="text-[10.5px] text-mute2">{konten.length} konten terarsip</div>
         </div>
         <div className="panel p-3.5">
           <div className="label">Total komentar</div>
@@ -158,7 +177,7 @@ export default function Konten() {
 
         <Panel title="Produk dengan bukti pendapatan" sub="Prioritaskan ini">
           <div className="space-y-1.5">
-            {[...gmvProduk, mcuci].map((p) => (
+            {gmvProduk.map((p) => (
               <div key={p.sku} className="flex items-center gap-2 rounded-lg border border-white/[0.05] px-2.5 py-2">
                 <div className="min-w-0 flex-1">
                   <div className="truncate text-[11.5px] font-medium">{p.nama}</div>

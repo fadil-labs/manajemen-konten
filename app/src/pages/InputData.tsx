@@ -1,7 +1,10 @@
 import { useMemo, useState } from 'react'
-import { gmvProduk, reward30 } from '../data/seed'
 import { rp } from '../lib/format'
+import { useData } from '../lib/data'
+import { simpanGmv, simpanReward } from '../lib/repo'
+import { dbAktif, pesanError } from '../lib/db'
 import { Badge, Panel, Td, Th } from '../components/ui'
+import SambungDb from '../components/SambungDb'
 
 interface Baris {
   mentah: string
@@ -73,6 +76,7 @@ function urai(teks: string): Baris[] {
 }
 
 export default function InputData() {
+  const { reward: reward30, gmv: gmvProduk, status, muatUlang } = useData()
   const [teks, setTeks] = useState('')
   const [hasil, setHasil] = useState<Baris[]>([])
   const [tersimpan, setTersimpan] = useState<string[]>([])
@@ -81,15 +85,48 @@ export default function InputData() {
   const [manual, setManual] = useState({ produk: 'TV-XM-55', gmv: '', unit: '1' })
   const [reward, setReward] = useState({ tanggal: '2026-12-12', jumlah: '', jenis: 'biasa' })
 
-  const terisi = useMemo(() => 22 + tersimpan.length, [tersimpan])
+  const [simpanStatus, setSimpanStatus] = useState<{ t: 'ok' | 'err' | 'proses'; m: string } | null>(null)
+  const [dbPanel, setDbPanel] = useState(false)
+
+  const terisi = useMemo(() => new Set(reward30.map((d) => d.d)).size, [reward30])
+  const hariIni = new Date().toISOString().slice(0, 10)
 
   const jalankan = (isi: string) => setHasil(urai(isi))
 
-  const simpan = () => {
-    const baru = hasil.filter((h) => h.yakin).map((h) => h.sku!)
-    setTersimpan((s) => [...new Set([...s, ...baru])])
-    setHasil([])
-    setTeks('')
+  const simpan = async () => {
+    const siap = hasil.filter((h) => h.gmv && h.gmv > 0)
+    if (!siap.length) {
+      setSimpanStatus({ t: 'err', m: 'Belum ada baris dengan GMV. Periksa pemisah kolom.' })
+      return
+    }
+    setSimpanStatus({ t: 'proses', m: `Menyimpan ${siap.length} baris…` })
+    try {
+      if (!dbAktif()) {
+        setTersimpan((s) => [...new Set([...s, ...siap.map((h) => h.sku ?? h.nama)])])
+        setSimpanStatus({
+          t: 'err',
+          m: `${siap.length} baris hanya disimpan di sesi ini — database belum terhubung.`,
+        })
+        return
+      }
+      const n = await simpanGmv(
+        siap.map((h, i) => ({
+          tanggal: hariIni,
+          produkId: h.sku ?? `baru-${Date.now()}-${i}`,
+          nama: h.nama,
+          gmv: h.gmv!,
+          unit: h.unit ?? 1,
+          baru: !h.sku,
+        })),
+      )
+      setTersimpan((s) => [...new Set([...s, ...siap.map((h) => h.sku ?? h.nama)])])
+      await muatUlang()
+      setSimpanStatus({ t: 'ok', m: `${n} baris tersimpan permanen di database (${hariIni}).` })
+      setHasil([])
+      setTeks('')
+    } catch (e) {
+      setSimpanStatus({ t: 'err', m: pesanError(e) })
+    }
   }
 
   return (
@@ -101,11 +138,42 @@ export default function InputData() {
             Hanya dari TikTok Affiliate · akses PC · ± 2,5 menit/hari
           </p>
         </div>
-        <div className="ml-auto flex items-center gap-2">
+        <div className="ml-auto flex flex-wrap items-center gap-2">
           <Badge tone={terisi >= 25 ? 'ok' : 'warn'}>{terisi}/30 hari terisi</Badge>
-          {tersimpan.length > 0 && <Badge tone="info">{tersimpan.length} produk diperbarui</Badge>}
+          {tersimpan.length > 0 && <Badge tone="info">{tersimpan.length} baris diperbarui</Badge>}
+          <button
+            onClick={() => setDbPanel(true)}
+            className={`flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-[10.5px] font-semibold transition ${
+              status === 'siap'
+                ? 'border-brand/25 bg-brand/[0.07] text-brand hover:bg-brand/[0.12]'
+                : 'border-amber/30 bg-amber/[0.08] text-amber hover:bg-amber/[0.14]'
+            }`}
+          >
+            <span className={`h-1.5 w-1.5 rounded-full ${status === 'siap' ? 'bg-brand' : 'bg-amber'}`} />
+            {status === 'siap' ? 'Tersimpan permanen' : 'Belum tersambung'}
+          </button>
         </div>
       </div>
+
+      {simpanStatus && (
+        <div
+          className={`flex items-start gap-2 rounded-xl border px-3 py-2 text-[11.5px] leading-relaxed ${
+            simpanStatus.t === 'ok'
+              ? 'border-brand/25 bg-brand/[0.07] text-brand'
+              : simpanStatus.t === 'err'
+                ? 'border-amber/30 bg-amber/[0.07] text-amber'
+                : 'border-white/10 bg-white/[0.03] text-mute'
+          }`}
+        >
+          <span>{simpanStatus.t === 'ok' ? '✓' : simpanStatus.t === 'err' ? '!' : '⋯'}</span>
+          <span className="flex-1">{simpanStatus.m}</span>
+          <button className="text-mute2 hover:text-slate-200" onClick={() => setSimpanStatus(null)}>
+            ✕
+          </button>
+        </div>
+      )}
+
+      {dbPanel && <SambungDb onTutup={() => setDbPanel(false)} />}
 
       {/* status */}
       <div className="grid gap-3 sm:grid-cols-3">
@@ -271,12 +339,37 @@ export default function InputData() {
               </div>
               <button
                 className="btn btn-primary w-full !text-[11.5px]"
-                onClick={() => {
+                onClick={async () => {
                   if (!manual.gmv) return
                   const p = gmvProduk.find((x) => x.sku === manual.produk)
                   if (!p) return
-                  setTersimpan((s) => [...new Set([...s, p.sku])])
-                  setManual({ ...manual, gmv: '' })
+                  const nilai = parseRupiah(manual.gmv)
+                  if (!nilai) {
+                    setSimpanStatus({ t: 'err', m: 'GMV tidak terbaca. Tulis 5200000 atau 5,2jt.' })
+                    return
+                  }
+                  setSimpanStatus({ t: 'proses', m: 'Menyimpan…' })
+                  try {
+                    if (dbAktif()) {
+                      await simpanGmv([
+                        {
+                          tanggal: hariIni,
+                          produkId: p.id ?? p.sku,
+                          nama: p.nama,
+                          gmv: nilai,
+                          unit: Number(manual.unit) || 1,
+                        },
+                      ])
+                      await muatUlang()
+                      setSimpanStatus({ t: 'ok', m: `${p.nama} tersimpan (${rp(nilai)}).` })
+                    } else {
+                      setSimpanStatus({ t: 'err', m: 'Database belum terhubung — nilai tidak tersimpan permanen.' })
+                    }
+                    setTersimpan((s) => [...new Set([...s, p.sku])])
+                    setManual({ ...manual, gmv: '' })
+                  } catch (e) {
+                    setSimpanStatus({ t: 'err', m: pesanError(e) })
+                  }
                 }}
               >
                 Simpan &amp; lanjut (Enter)
@@ -366,10 +459,29 @@ export default function InputData() {
               </label>
               <button
                 className="btn btn-primary w-full !text-[11.5px]"
-                onClick={() => {
+                onClick={async () => {
                   if (!reward.jumlah) return
-                  setTersimpan((s) => [...new Set([...s, 'hari-' + reward.tanggal])])
-                  setReward({ ...reward, jumlah: '' })
+                  const nilai = parseRupiah(reward.jumlah)
+                  if (!nilai) {
+                    setSimpanStatus({ t: 'err', m: 'Reward tidak terbaca. Tulis 31080 atau 31,1rb.' })
+                    return
+                  }
+                  setSimpanStatus({ t: 'proses', m: 'Menyimpan reward…' })
+                  try {
+                    if (dbAktif()) {
+                      await simpanReward([
+                        { tanggal: reward.tanggal, reward: nilai, jenis: reward.jenis as 'biasa' | 'event' },
+                      ])
+                      await muatUlang()
+                      setSimpanStatus({ t: 'ok', m: `Reward ${rp(nilai)} tersimpan untuk ${reward.tanggal}.` })
+                    } else {
+                      setSimpanStatus({ t: 'err', m: 'Database belum terhubung — reward tidak tersimpan permanen.' })
+                    }
+                    setTersimpan((s) => [...new Set([...s, 'hari-' + reward.tanggal])])
+                    setReward({ ...reward, jumlah: '' })
+                  } catch (e) {
+                    setSimpanStatus({ t: 'err', m: pesanError(e) })
+                  }
                 }}
               >
                 Simpan reward

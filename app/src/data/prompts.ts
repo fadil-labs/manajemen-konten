@@ -1,3 +1,5 @@
+import { promptTambahan } from './promptsTambahan'
+
 export type Durasi = 10 | 15
 
 export interface Segmen {
@@ -21,7 +23,7 @@ export interface PromptVideo {
   cta: string
 }
 
-export const promptVideo: PromptVideo[] = [
+const promptInti: PromptVideo[] = [
   // ================= XIAOMI TV A PRO 55 =================
   {
     id: 'p01',
@@ -216,10 +218,27 @@ export const skuKeId: Record<string, string> = {
   'KSR-AVENCO-160': 'k04',
   'PALOMA-DLP6202': 'k05',
   'MIXER-ECOHOME-ESM999': 'k06',
+  'KSR-MOSSWOOD-S1': 'k07',
+  'KOMPOR-ADV-GD8802': 'k08',
+  'MEJA-GTG-120': 'k09',
+  'TV-XM-43': 'k10',
+  'KURSI-VELOMAX': 'k11',
+  'SINK-FOGFIT': 'k12',
+  'BLENDER-OKAYAMA': 'k13',
+  'TV-SS-32IB501': 'k14',
+  'SOSEKI-SOY-10': 'k15',
+  'KSR-INOAC-D23': 'k16',
+  'TV-CC-32': 'k17',
 }
+
+/** seluruh prompt: 10 inti (k01–k06) + 11 tambahan (k07–k17) */
+export const promptVideo: PromptVideo[] = [...promptInti, ...promptTambahan]
 
 /** cari prompt berdasarkan id kandidat ATAU sku produk */
 export function promptUntuk(kunci: string): PromptVideo[] {
   const id = skuKeId[kunci] ?? kunci
   return promptVideo.filter((p) => p.sku === id || (skuKeId[p.sku] ?? p.sku) === id)
 }
+
+/** jumlah kandidat yang sudah punya prompt — dipakai untuk badge di UI */
+export const jumlahProdukBerprompt = new Set(Object.values(skuKeId)).size
