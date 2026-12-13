@@ -55,8 +55,12 @@ export const produkRiil: ProdukRiil[] = [
     toko: 'Azzam Foam',
     tarif: [4, 8.5],
     gmv: 32121356,
+    // 678.495 = uang bersih yang diterima (44 dari 96 pesanan lunas).
+    // komisiPotensi dihitung dari "Perkiraan komisi standar + Iklan Toko":
+    // bila 35 pesanan batal ikut lunas → Rp 1.532.136 (rate 4,77%).
+    // Kolom "Perkiraan acuan komisi" di ekspor = HARGA, bukan komisi.
     komisi: 678495,
-    komisiPotensi: 678495,
+    komisiPotensi: 1532136,
     pesanan: 96,
     unit: 99,
     bayar: 44,
@@ -73,7 +77,7 @@ export const produkRiil: ProdukRiil[] = [
     tarif: [3],
     gmv: 18093289,
     komisi: 0,
-    komisiPotensi: 542799,
+    komisiPotensi: 534682,
     pesanan: 7,
     unit: 7,
     bayar: 0,
@@ -90,7 +94,7 @@ export const produkRiil: ProdukRiil[] = [
     tarif: [1],
     gmv: 17029390,
     komisi: 29231,
-    komisiPotensi: 170294,
+    komisiPotensi: 168408,
     pesanan: 6,
     unit: 6,
     bayar: 1,
@@ -107,7 +111,7 @@ export const produkRiil: ProdukRiil[] = [
     tarif: [1],
     gmv: 6227173,
     komisi: 39543,
-    komisiPotensi: 62272,
+    komisiPotensi: 62752,
     pesanan: 3,
     unit: 3,
     bayar: 2,
@@ -124,7 +128,7 @@ export const produkRiil: ProdukRiil[] = [
     tarif: [1],
     gmv: 5211111,
     komisi: 0,
-    komisiPotensi: 52111,
+    komisiPotensi: 51579,
     pesanan: 1,
     unit: 1,
     bayar: 0,
@@ -141,7 +145,7 @@ export const produkRiil: ProdukRiil[] = [
     tarif: [10],
     gmv: 4038382,
     komisi: 0,
-    komisiPotensi: 403838,
+    komisiPotensi: 399840,
     pesanan: 2,
     unit: 2,
     bayar: 0,
@@ -158,7 +162,7 @@ export const produkRiil: ProdukRiil[] = [
     tarif: [2, 8],
     gmv: 3783662,
     komisi: 0,
-    komisiPotensi: 302693,
+    komisiPotensi: 187490,
     pesanan: 2,
     unit: 2,
     bayar: 0,
@@ -175,7 +179,7 @@ export const produkRiil: ProdukRiil[] = [
     tarif: [3, 6],
     gmv: 2729699,
     komisi: 0,
-    komisiPotensi: 163782,
+    komisiPotensi: 103664,
     pesanan: 11,
     unit: 11,
     bayar: 0,
@@ -192,7 +196,7 @@ export const produkRiil: ProdukRiil[] = [
     tarif: [3],
     gmv: 2440463,
     komisi: 0,
-    komisiPotensi: 73214,
+    komisiPotensi: 72489,
     pesanan: 1,
     unit: 1,
     bayar: 0,
@@ -209,7 +213,7 @@ export const produkRiil: ProdukRiil[] = [
     tarif: [2],
     gmv: 1986024,
     komisi: 0,
-    komisiPotensi: 39720,
+    komisiPotensi: 39327,
     pesanan: 1,
     unit: 1,
     bayar: 0,
@@ -226,7 +230,7 @@ export const produkRiil: ProdukRiil[] = [
     tarif: [1],
     gmv: 1690453,
     komisi: 0,
-    komisiPotensi: 16905,
+    komisiPotensi: 16895,
     pesanan: 1,
     unit: 1,
     bayar: 0,
@@ -243,7 +247,7 @@ export const produkRiil: ProdukRiil[] = [
     tarif: [3, 10],
     gmv: 1357230,
     komisi: 0,
-    komisiPotensi: 95149,
+    komisiPotensi: 87696,
     pesanan: 2,
     unit: 2,
     bayar: 0,
@@ -260,7 +264,7 @@ export const produkRiil: ProdukRiil[] = [
     tarif: [5],
     gmv: 1344600,
     komisi: 33565,
-    komisiPotensi: 67230,
+    komisiPotensi: 67130,
     pesanan: 2,
     unit: 2,
     bayar: 1,
@@ -277,7 +281,7 @@ export const produkRiil: ProdukRiil[] = [
     tarif: [5],
     gmv: 904150,
     komisi: 0,
-    komisiPotensi: 45208,
+    komisiPotensi: 44195,
     pesanan: 2,
     unit: 2,
     bayar: 0,
@@ -294,7 +298,7 @@ export const produkRiil: ProdukRiil[] = [
     tarif: [6],
     gmv: 742531,
     komisi: 38367,
-    komisiPotensi: 44552,
+    komisiPotensi: 42777,
     pesanan: 7,
     unit: 7,
     bayar: 3,
@@ -311,7 +315,7 @@ export const produkRiil: ProdukRiil[] = [
     tarif: [6],
     gmv: 446556,
     komisi: 0,
-    komisiPotensi: 26794,
+    komisiPotensi: 26528,
     pesanan: 1,
     unit: 1,
     bayar: 0,
@@ -328,7 +332,7 @@ export const produkRiil: ProdukRiil[] = [
     tarif: [5],
     gmv: 319900,
     komisi: 0,
-    komisiPotensi: 15995,
+    komisiPotensi: 15945,
     pesanan: 1,
     unit: 1,
     bayar: 0,
@@ -345,7 +349,7 @@ export const produkRiil: ProdukRiil[] = [
     tarif: [3],
     gmv: 244420,
     komisi: 7257,
-    komisiPotensi: 7333,
+    komisiPotensi: 7257,
     pesanan: 1,
     unit: 1,
     bayar: 1,
@@ -362,7 +366,7 @@ export const produkRiil: ProdukRiil[] = [
     tarif: [8],
     gmv: 45851,
     komisi: 0,
-    komisiPotensi: 3668,
+    komisiPotensi: 2960,
     pesanan: 1,
     unit: 1,
     bayar: 0,
@@ -446,8 +450,9 @@ export const temuanRiil: { judul: string; isi: string; nada: 'ok' | 'warn' | 'ba
     judul: 'Tarif di layar ≠ uang yang masuk',
     isi:
       `Rata-rata tarif di katalog 8,4%. Yang benar-benar cair dari 148 pesanan: ` +
-      `${(ringkasRiil.rateEfektif * 100).toFixed(2)}% dari GMV. Selisihnya bukan salah hitung — ` +
-      `hampir 4 dari 10 pesanan batal dibayar, dan sebagian produk tarifnya cuma 1–3%.`,
+      `${(ringkasRiil.rateEfektif * 100).toFixed(2)}% dari GMV. Bahkan bila semua pesanan lunas pun ` +
+      `hanya ${(ringkasRiil.ratePotensi * 100).toFixed(2)}% — karena sebagian produk tarifnya cuma 1–3%. ` +
+      `Angka 8,4% itu tidak pernah nyata di akun ini.`,
     nada: 'bad',
   },
   {
@@ -461,9 +466,9 @@ export const temuanRiil: { judul: string; isi: string; nada: 'ok' | 'warn' | 'ba
   {
     judul: 'Satu video menghasilkan 70% komisi',
     isi:
-      'Konten 7676285376478121234 (kasur 3 orang Azzam Foam) memberi 82 pesanan dan Rp 580.111 — ' +
-      'dari total Rp 826.458. Video lain rata-rata di bawah Rp 20 rb. Menambah video baru tanpa ' +
-      'mengulang pola video ini adalah cara paling mahal untuk sibuk.',
+      'Konten 7676285376478121234 (kasur 3 orang Azzam Foam) memberi 82 dari 96 pesanan produk itu ' +
+      'dan menyumbang Rp 580.111 — 70% dari total komisi Rp 826.458. Rata-rata video lain di bawah ' +
+      'Rp 20 rb. Menambah video baru tanpa mengulang pola ini adalah cara termahal untuk sibuk.',
     nada: 'ok',
   },
   {
@@ -484,9 +489,9 @@ export const temuanRiil: { judul: string; isi: string; nada: 'ok' | 'warn' | 'ba
   {
     judul: 'Viewing turun 55%, GMV turun 41% — bukan berhenti',
     isi:
-      '7 hari terakhir: 267 video, 136,5K tayangan, GMV Rp 27,6 jt, 27 unit. Naik dari periode ' +
-      'sebelumnya pada GMV (+282%) walau tayangan turun. Artinya yang bekerja bukan jumlah video, ' +
-      'tapi video yang tepat.',
+      '6–12 Des: 151 video, 68,2K tayangan, 23 unit → 6,6 video per penjualan. Dibanding pekan ' +
+      'sebelumnya GMV +282% walau tayangan −23%. Artinya yang bekerja bukan jumlah video, tapi ' +
+      'video yang tepat. (Angka 1–12 Des: 267 video, 136,5K tayangan, 27 unit.)',
     nada: 'info',
   },
 ]
@@ -498,7 +503,11 @@ export interface EfisiensiKonten {
   tayangan: number
   gmv: number
   unit: number
-  /** GMV per 1.000 tayangan — angka paling jujur untuk membandingkan konten */
+  /**
+   * GMV per 1.000 tayangan. PERINGATAN: video bertayangan sangat kecil
+   * (27–100 views) menghasilkan angka puluhan juta yang menyesatkan —
+   * lihat fungsi `gmvPerSeratus` untuk pembacaan yang lebih wajar.
+   */
   gmvPer1k: number
 }
 
@@ -523,13 +532,47 @@ export const efisiensiKonten: EfisiensiKonten[] = [
   { video: 'Xiaomi A Pro 43', judul: 'Xiaomi TV A Pro 43 QLED', tayangan: 87, gmv: 0, unit: 0, gmvPer1k: 0 },
 ]
 
+/** GMV per 100 tayangan — lebih stabil untuk video bertayangan kecil */
+export const gmvPerSeratus = (k: EfisiensiKonten) => k.gmv / Math.max(k.tayangan, 1) * 100
+
 /**
  * Dashboard "Video" pekan berjalan. Dipakai untuk menampilkan konteks:
  * berapa banyak video yang harus dibuat untuk satu penjualan.
  */
-export const dashboardPekan = [
-  { periode: '6–12 Des 2026', gmv: 23500000, tayangan: 68200, video: 151, unit: 23, sku: 19, deltaGmv: '+282%', deltaTayangan: '-23,4%' },
-  { periode: '1–12 Des 2026', gmv: 27600000, tayangan: 136500, video: 267, unit: 27, sku: 22, deltaGmv: '-41%', deltaTayangan: '-54,8%' },
+export const dashboardPekan: {
+  periode: string
+  gmv: number
+  tayangan: number
+  video: number
+  unit: number
+  sku: number
+  deltaGmv: string
+  deltaTayangan: string
+  deltaDari: string
+}[] = [
+  {
+    periode: '6–12 Des 2026',
+    gmv: 23500000,
+    tayangan: 68200,
+    video: 151,
+    unit: 23,
+    sku: 22,
+    deltaGmv: '+282%',
+    deltaTayangan: '−23,4%',
+    /** dashboard menyebut "vs periode sebelumnya" tanpa menyebut rentangnya */
+    deltaDari: 'vs pekan sebelumnya',
+  },
+  {
+    periode: '1–12 Des 2026',
+    gmv: 27600000,
+    tayangan: 136500,
+    video: 267,
+    unit: 27,
+    sku: 22,
+    deltaGmv: '−41,3%',
+    deltaTayangan: '−54,8%',
+    deltaDari: 'vs 1–12 Nov',
+  },
 ]
 
 /** konversi kasar: berapa video untuk satu penjualan */

@@ -87,7 +87,7 @@ export default function Pendapatan() {
           progress={10}
         />
         <Kpi
-          label="Belum cair"
+          label="Komisi tidak cair"
           value={rpShort(r.potensi - r.komisi).replace('Rp ', '')}
           delta={`${ringkasRiil.pesanan - ringkasRiil.bayar - ringkasRiil.batal} pesanan masih proses`}
           tone="down"
@@ -97,7 +97,7 @@ export default function Pendapatan() {
 
       <div className="grid gap-4 xl:grid-cols-[1.4fr_1fr]">
         <div className="space-y-4">
-          <Panel title="Komisi cair per hari" sub="12 Nov – 12 Des · komisi masuk hanya di 3 hari">
+          <Panel title="Komisi cair per hari" sub="12 Nov – 12 Des · komisi masuk hanya di 3 hari dari 31">
             <Sparkline data={kurva} height={126} markers={[{ index: 20, label: '2 Des', color: '#fbbf24' }]} />
             <div className="mt-4 grid grid-cols-3 gap-2">
               <div className="rounded-xl border border-white/[0.06] bg-ink-950/40 p-2.5">

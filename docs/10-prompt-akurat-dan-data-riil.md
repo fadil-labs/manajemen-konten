@@ -122,20 +122,21 @@ tidak ikut repo) + 21 screenshot dashboard.
 | GMV 148 pesanan | Rp 100.756.240 |
 | Komisi benar-benar cair | **Rp 826.458** |
 | Rate efektif | **0,82%** |
-| Rate bila semua lunas | 2,79% |
+| Rate bila semua lunas | 3,44% |
 | Tarif rata-rata di katalog | 8,43% |
 | Pesanan batal | **57 (39%)** |
 | AOV | Rp 680.785 |
 
 Tarif 8,43% di katalog tidak pernah menjadi uang 8,43%. Yang masuk 0,82%.
-Sebabnya dua: hampir 4 dari 10 pesanan tidak dibayar, dan sebagian produk
-yang paling banyak dilihat justru bertarif 1–3%.
+Bahkan bila semua pesanan lunas pun hanya 3,44%. Sebabnya dua: hampir 4 dari
+10 pesanan tidak dibayar, dan sebagian produk yang paling banyak dilihat
+justru bertarif 1–3%.
 
 ### Siapa yang benar-benar membayar
 
 | Produk | GMV | Komisi cair |
 |---|---|---|
-| Kasur Busa 3 Orang (Azzam Foam) | Rp 32,1 jt | **Rp 678.495** |
+| Kasur Busa 3 Orang (Azzam Foam) | Rp 32,1 jt | **Rp 678.495** (potensi Rp 1,53 jt) |
 | Xiaomi TV A 43" | Rp 17,0 jt | Rp 29.231 |
 | HETCH V10 Vacuum | Rp 1,34 jt | Rp 33.565 |
 | HAN RIVER Humidifier | Rp 742 rb | Rp 38.367 |
@@ -148,9 +149,10 @@ menghasilkan apa pun.
 
 ### Satu video menghasilkan 70% komisi
 
-Konten `7676285376478121234` (kasur 3 orang, Azzam Foam): **82 pesanan**,
-Rp 580.111 komisi, berjalan sejak 16 Sep 2026. Video lain rata-rata di bawah
-Rp 20 rb. Pola yang bekerja: orang nyata, barang nyata, menjawab ukuran.
+Konten `7676285376478121234` (kasur 3 orang, Azzam Foam): 82 dari 96 pesanan
+produk itu, **Rp 580.111 komisi = 70% dari total Rp 826.458**, masih berjalan
+sejak 16 Sep 2026. Rata-rata video lain di bawah Rp 20 rb. Pola yang bekerja:
+orang nyata, barang nyata, menjawab ukuran.
 
 ### Efisiensi, bukan jumlah video
 
@@ -179,6 +181,12 @@ pola yang sudah terbukti, dan pakai rate efektif untuk memilih produk.
 - Ekspor 148 pesanan, 16 Sep – 12 Des 2026. Status "Dalam proses" dan
   "AwaitingPayment" masih bisa berubah.
 - Tayangan per video hanya terbaca untuk 14 video dari screenshot; sisanya
-  tidak dipetakan.
+  tidak dipetakan. Video bertayangan <200 menghasilkan "GMV per 1.000
+  tayangan" puluhan juta rupiah — itu satu pembeli, bukan efisiensi. Halaman
+  Data Riil memakai per-100 tayangan dan memberi peringatan.
+- Kolom **"Perkiraan acuan komisi"** di ekspor berisi **harga produk**, bukan
+  komisi. Menganggapnya komisi membuat rate menjadi 93–100% dan total potensi
+  meleset jadi Rp 98 jt. Potensi di aplikasi dihitung dari "Perkiraan komisi
+  standar + Iklan Toko" = Rp 3.463.750.
 - Angka ini menggantikan benchmark kategori **untuk keputusan**, bukan
   mengubah riwayat pesanan.

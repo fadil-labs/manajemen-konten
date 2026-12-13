@@ -39,8 +39,9 @@ export default function Ringkasan({
   const porsiKasur = produkRiil.find((p) => p.kategori === 'kasur')!
 
   // kurva komisi 30 hari: sebagian besar hari Rp 0 — itu temuannya, bukan kekurangan data
+  // 12 Nov – 12 Des (31 hari): komisi cair per tanggal pesanan
   const kurva = [
-    0, 0, 0, 10350, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 29325, 0, 0, 0, 0, 0, 74802, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 10350, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 29325, 0, 0, 0, 0, 0, 74802, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
   ]
   const hariBerbayar = kurva.filter((x) => x > 0).length
 
@@ -81,10 +82,10 @@ export default function Ringkasan({
           progress={Math.max(2, (r.komisi / r.potensi) * 100)}
         />
         <Kpi
-          label="Hilang karena batal"
+          label="Komisi tidak cair"
           value={rpShort(r.potensi - r.komisi).replace('Rp ', '')}
-          unit="· potensi"
-          delta={`${r.batal} pesanan tidak dibayar`}
+          unit="· batal & proses"
+          delta={`dari potensi ${rpShort(r.potensi)}`}
           tone="down"
           progress={74}
         />
@@ -161,13 +162,13 @@ export default function Ringkasan({
 
           <Panel
             title="Komisi cair per hari — 30 hari"
-            sub={`Hanya ${hariBerbayar} dari 30 hari ada komisi masuk. Selebihnya Rp 0.`}
+            sub={`Hanya ${hariBerbayar} dari ${kurva.length} hari ada komisi masuk. Selebihnya Rp 0.`}
             right={<Badge tone="warn">bukan aliran stabil</Badge>}
           >
             <Sparkline data={kurva} height={104} markers={[{ index: 20, label: '2 Des', color: '#fbbf24' }]} />
             <div className="mt-3 grid grid-cols-3 gap-2">
               {[
-                { k: 'Hari berbayar', v: `${hariBerbayar}/30`, s: 'sisanya Rp 0', c: 'text-amber' },
+                { k: 'Hari berbayar', v: `${hariBerbayar}/${kurva.length}`, s: 'sisanya Rp 0', c: 'text-amber' },
                 { k: 'Hari terbaik', v: rp(74802), s: '2 Des · 3 pesanan', c: 'text-brand' },
                 { k: 'Rata-rata', v: rp(Math.round(114477 / 30)), s: 'per hari kalender', c: 'text-slate-100' },
               ].map((x) => (

@@ -3,6 +3,7 @@ import { rp, rpShort, nf } from '../lib/format'
 import { Alert, Badge, Bar, Panel, Td, Th } from '../components/ui'
 import {
   dashboardPekan,
+  gmvPerSeratus,
   efisiensiKonten,
   jebakanGmv,
   produkRiil,
@@ -67,7 +68,7 @@ export default function DataRiil() {
           {
             l: 'Komisi bila semua lunas',
             v: rp(r.potensi),
-            s: `${((r.potensi - r.komisi) / 1000).toFixed(0)} rb hilang karena batal`,
+            s: `${rp(r.potensi - r.komisi)} tidak pernah cair`,
             t: 'amber',
           },
           {
@@ -118,7 +119,10 @@ export default function DataRiil() {
               <span className="num font-bold text-amber">{(r.ratePotensi * 100).toFixed(2)}%</span>
             </div>
             <div className="mt-1 h-2 overflow-hidden rounded-full bg-ink-700">
-              <div className="h-full rounded-full bg-amber" style={{ width: `${(r.ratePotensi / 0.0843) * 100}%` }} />
+              <div
+                className="h-full rounded-full bg-amber"
+                style={{ width: `${Math.min(100, (r.ratePotensi / 0.0843) * 100)}%` }}
+              />
             </div>
           </div>
           <div>
@@ -219,7 +223,7 @@ export default function DataRiil() {
                         ratePotensi(p) >= 6 ? 'text-brand' : ratePotensi(p) >= 3 ? 'text-amber' : 'text-rose'
                       }`}
                     >
-                      {ratePotensi(p).toFixed(1)}%
+                      {ratePotensi(p).toFixed(2)}%
                     </span>
                     <div className="text-[9px] text-mute2">cair {rateEfektif(p).toFixed(2)}%</div>
                   </Td>
@@ -262,7 +266,7 @@ export default function DataRiil() {
         </Panel>
 
         <div className="space-y-4">
-          <Panel title="Efisiensi konten" sub="GMV per 1.000 tayangan — angka paling jujur untuk membandingkan video">
+          <Panel title="Efisiensi konten" sub="GMV per 100 tayangan — jangan pakai per-1.000 untuk video <200 views">
             <div className="space-y-2">
               {[...efisiensiKonten]
                 .sort((a, b) => b.gmvPer1k - a.gmvPer1k)
@@ -272,14 +276,14 @@ export default function DataRiil() {
                     <div className="flex items-baseline justify-between gap-2">
                       <span className="min-w-0 flex-1 truncate text-[11px] text-slate-200">{k.judul}</span>
                       <span className={`num text-[11px] font-bold ${k.gmv > 0 ? 'text-brand' : 'text-rose'}`}>
-                        {k.gmv > 0 ? rpShort(k.gmvPer1k) : 'Rp 0'}
+                        {k.gmv > 0 ? rpShort(gmvPerSeratus(k)) : 'Rp 0'}
                       </span>
                     </div>
                     <div className="mt-0.5 flex items-center gap-2">
                       <div className="h-[4px] flex-1 overflow-hidden rounded-full bg-ink-700">
                         <div
                           className="h-full rounded-full bg-gradient-to-r from-brand-2 to-brand"
-                          style={{ width: `${(k.gmvPer1k / 85185185) * 100}%` }}
+                          style={{ width: `${Math.min(100, (gmvPerSeratus(k) / 2000000) * 100)}%` }}
                         />
                       </div>
                       <span className="num w-[68px] shrink-0 text-right text-[9px] text-mute2">
@@ -290,8 +294,10 @@ export default function DataRiil() {
                 ))}
             </div>
             <p className="mt-2.5 text-[10.5px] leading-relaxed text-mute2">
-              Video “TV 32 inch Samsung” hanya 27 tayangan tapi GMV Rp 2,3 jt. Video kasur 26 Agustus 3.800 tayangan
-              tapi 5 unit. Keduanya bekerja — dengan cara berbeda. Yang tidak bekerja: 151 video lain tanpa penjualan.
+              Video “TV 32 inch Samsung” hanya 27 tayangan tapi GMV Rp 2,3 jt — artinya satu orang yang tepat membeli,
+              bukan bahwa video ini efisien. Video kasur 26 Agustus 3.800 tayangan → 5 unit adalah bukti yang lebih
+              kuat. Yang tidak bekerja: {dashboardPekan[0].video} video pekan ini yang hanya menghasilkan{' '}
+              {dashboardPekan[0].unit} unit.
             </p>
           </Panel>
 
@@ -311,7 +317,7 @@ export default function DataRiil() {
                   </div>
                   <div className="mt-1 flex gap-2 text-[9px]">
                     <span className={d.deltaGmv.startsWith('+') ? 'text-brand' : 'text-rose'}>
-                      GMV {d.deltaGmv}
+                      GMV {d.deltaGmv} {d.deltaDari}
                     </span>
                     <span className={d.deltaTayangan.startsWith('+') ? 'text-brand' : 'text-rose'}>
                       tayangan {d.deltaTayangan}

@@ -24,12 +24,14 @@ PY
 
 - `GMV` = jumlah seluruh GMV pesanan, **termasuk** yang batal.
 - `Komisi cair` = kolom *Total penghasilan akhir* untuk pesanan berstatus **Sudah dibayar**.
-- `Komisi potensi` = *Perkiraan acuan komisi* bila semua lunas. Hanya dipakai
-  untuk menunjukkan uang yang hilang karena batal.
+- `Komisi potensi` = *Perkiraan komisi standar* + *Perkiraan komisi Iklan Toko*
+  bila semua lunas = Rp 3.463.750. **Jangan** pakai kolom *Perkiraan acuan
+  komisi*: isinya harga produk, bukan komisi (kolom ini yang dulu membuat rate
+  tampak 93–100%).
 - **Rate efektif = komisi cair ÷ GMV** — ini angka yang dipakai memilih produk.
 
 Angka kunci: GMV Rp 100.756.240 · komisi cair Rp 826.458 (0,82%) ·
-komisi potensi Rp 2.812.052 (2,79%) · 57 dari 148 pesanan batal.
+komisi potensi Rp 3.463.750 (3,44%) · 57 dari 148 pesanan batal.
 
 ## Catatan
 
