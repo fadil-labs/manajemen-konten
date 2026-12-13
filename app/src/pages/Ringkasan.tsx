@@ -116,7 +116,7 @@ export default function Ringkasan({
                     <Th>Produk</Th>
                     <Th right>GMV</Th>
                     <Th right>Komisi cair</Th>
-                    <Th right>Rate</Th>
+                    <Th right>Rate cair</Th>
                     <Th>Status</Th>
                   </tr>
                 </thead>
@@ -140,6 +140,9 @@ export default function Ringkasan({
                       </Td>
                       <Td right className="!text-[11px]">
                         {((p.komisi / p.gmv) * 100).toFixed(2)}%
+                        <div className="text-[9px] text-mute2">
+                          potensi {((p.komisiPotensi / p.gmv) * 100).toFixed(1)}%
+                        </div>
                       </Td>
                       <Td>
                         {p.komisi > 0 ? <Badge tone="ok">membayar</Badge> : <Badge tone="bad">nol</Badge>}
