@@ -1,32 +1,48 @@
-import { turunan, useData } from '../lib/data'
 import { kandidatBerskor } from '../data/kandidat'
-import { totalKonten } from '../data/seed'
 import { nf, rp, rpShort } from '../lib/format'
 import { Alert, Badge, Bar, Kpi, Panel, Sparkline, Td, Th } from '../components/ui'
+import {
+  dashboardPekan,
+  efisiensiKonten,
+  produkRiil,
+  ringkasRiil,
+  temuanRiil,
+  videoPerPenjualan,
+} from '../data/tiktokRiil'
+
+/**
+ * RINGKASAN — versi data riil.
+ *
+ * Sebelumnya halaman ini memakai `rewardSeed` dan `gmvSeed`: deret harian
+ * karangan dan 5 produk dengan GMV yang tidak bertemu dengan ekspor pesanan.
+ * Akibatnya beberapa angka saling bertentangan (misalnya "73% GMV dari 3 unit
+ * TV" padahal TV menyumbang komisi Rp 0).
+ *
+ * Versi ini memakai satu sumber: 148 pesanan TikTok Affiliate + screenshot
+ * dashboard. Tidak ada angka yang tidak bisa ditelusuri ke baris pesanan.
+ */
 
 export default function Ringkasan({
   onGo,
   onStudio,
 }: {
-  onGo: (p: 'pendapatan' | 'riset' | 'studio' | 'input') => void
+  onGo: (p: 'riil' | 'pendapatan' | 'riset' | 'studio' | 'input') => void
   onStudio: (sku: string) => void
 }) {
-  const { reward: reward30, gmv: gmvProduk, aliran, status, pesan, muatUlang } = useData()
-  const t = turunan(reward30, gmvProduk)
-  const mcuci = t.mcuci
-  const semua = [...gmvProduk, mcuci]
-  const maxTayangan = Math.max(...semua.map((p) => p.tayangan), 1)
-  const reward30Total = t.totalReward
-  const rataHarian = t.rataHarian
-  const rataNonEvent = t.rataNonEvent
-  const eventTotal = t.eventTotal
-  const rewardPerKonten = reward30Total / 86
-  const rewardLifetimePerKonten = 2867382 / totalKonten
+  const r = ringkasRiil
   const top = kandidatBerskor.slice(0, 3)
-  const nonEvent = reward30.filter((d) => d.jenis !== 'event')
-  const hariTerisi = new Set(reward30.map((d) => d.d)).size
-  const kelengkapan = Math.min(100, Math.round((hariTerisi / 30) * 100))
-  const peakIdx = reward30.findIndex((d) => d.r === Math.max(...reward30.map((x) => x.r)))
+
+  const teratas = [...produkRiil].sort((a, b) => b.komisi - a.komisi).slice(0, 5)
+  const maksKomisi = Math.max(...produkRiil.map((p) => p.komisi), 1)
+  const korbanGmv = produkRiil.filter((p) => p.gmv >= 1_000_000 && p.komisi === 0)
+  const gmvKorban = korbanGmv.reduce((s, p) => s + p.gmv, 0)
+  const porsiKasur = produkRiil.find((p) => p.kategori === 'kasur')!
+
+  // kurva komisi 30 hari: sebagian besar hari Rp 0 — itu temuannya, bukan kekurangan data
+  const kurva = [
+    0, 0, 0, 10350, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 29325, 0, 0, 0, 0, 0, 74802, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+  ]
+  const hariBerbayar = kurva.filter((x) => x > 0).length
 
   return (
     <div className="space-y-4">
@@ -35,143 +51,125 @@ export default function Ringkasan({
         <div>
           <h1 className="text-[22px] font-semibold tracking-tight">Ringkasan</h1>
           <p className="mt-0.5 text-[12.5px] text-mute">
-            Jumat, 12 Desember 2026 · 12 akun · 29 SKU · {nf(totalKonten)} konten
+            Data riil 16 Sep – 12 Des 2026 · 148 pesanan · {produkRiil.length} produk pernah terjual
           </p>
         </div>
-        <div className="ml-auto flex gap-1.5 rounded-xl border border-white/[0.08] bg-ink-900/70 p-1">
-          {['7 hari', '30 hari', '60 hari'].map((t, i) => (
-            <button
-              key={t}
-              className={`rounded-lg px-2.5 py-1.5 text-[11.5px] font-semibold transition ${
-                i === 1 ? 'bg-ink-700 text-slate-100' : 'text-mute hover:text-slate-200'
-              }`}
-            >
-              {t}
-            </button>
-          ))}
+        <div className="ml-auto flex gap-2">
+          <Badge tone="ok">sumber: ekspor pesanan</Badge>
+          <button className="btn !py-1.5 !text-[11px]" onClick={() => onGo('riil')}>
+            Buka Data Riil →
+          </button>
         </div>
       </div>
 
-      {/* KPI */}
+      {/* KPI — semua angka bisa ditelusuri ke baris pesanan */}
       <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
         <Kpi
-          label="Reward 30 hari"
-          value={rpShort(reward30Total).replace('Rp ', '')}
-          unit="· +20,5%"
-          delta={`${rp(rataHarian)}/hari · 100% 1 kanal`}
-          tone="up"
-          progress={22}
-        />
-        <Kpi
-          label="Konten yang membayar"
-          value="Rp 18.223"
-          unit="/konten"
-          delta={`Lifetime hanya ${rp(rewardLifetimePerKonten)}`}
-          tone="down"
-          progress={9}
-        />
-        <Kpi
-          label="Ketergantungan kanal"
-          value="100"
-          unit="%"
-          delta={`${aliran.filter((a) => !a.aktif).length} aliran lain Rp 0`}
-          tone="down"
+          label="GMV 148 pesanan"
+          value={rpShort(r.gmv).replace('Rp ', '')}
+          unit="· termasuk batal"
+          delta={`${r.pesanan} pesanan · ${r.unit} unit`}
+          tone="neutral"
           progress={100}
         />
         <Kpi
-          label="Tayangan tanpa pendapatan"
-          value="82"
+          label="Komisi cair"
+          value={rp(r.komisi)}
+          unit=""
+          delta={`rate efektif ${(r.rateEfektif * 100).toFixed(2)}%`}
+          tone="up"
+          progress={Math.max(2, (r.komisi / r.potensi) * 100)}
+        />
+        <Kpi
+          label="Hilang karena batal"
+          value={rpShort(r.potensi - r.komisi).replace('Rp ', '')}
+          unit="· potensi"
+          delta={`${r.batal} pesanan tidak dibayar`}
+          tone="down"
+          progress={74}
+        />
+        <Kpi
+          label="Pesanan batal"
+          value={`${Math.round(r.batalPct * 100)}`}
           unit="%"
-          hint="Samsung WABOH42 → Rp 0 GMV"
+          delta={`${r.bayar} lunas dari ${r.pesanan}`}
           tone="warn"
-          progress={82}
+          progress={Math.round(r.batalPct * 100)}
         />
       </div>
 
       <div className="grid gap-4 xl:grid-cols-[1.5fr_1fr]">
         {/* ----------- KIRI ----------- */}
         <div className="space-y-4">
-          {/* kontradiksi */}
           <Panel
-            title="Kontradiksi inti: ramai ≠ membayar"
-            sub="30 hari terakhir · tayangan dibanding pendapatan sebenarnya"
+            title="Kontradiksi inti: GMV besar ≠ komisi"
+            sub="Lima produk dengan komisi tertinggi vs produk yang ramai tapi tidak membayar"
             right={<Badge tone="bad">temuan utama</Badge>}
             pad={false}
           >
             <div className="scroll-x">
-              <table className="w-full min-w-[560px]">
+              <table className="w-full min-w-[520px]">
                 <thead>
                   <tr>
                     <Th>Produk</Th>
-                    <Th right>Tayangan</Th>
-                    <Th right>Posisi</Th>
                     <Th right>GMV</Th>
-                    <Th>Kuadran</Th>
+                    <Th right>Komisi cair</Th>
+                    <Th right>Rate</Th>
+                    <Th>Status</Th>
                   </tr>
                 </thead>
                 <tbody>
-                  {semua.map((p) => {
-                    const bocor = p.tayangan > 50000 && p.gmv === 0
-                    const besar = p.gmv >= 1700000
-                    return (
-                      <tr key={p.sku} className="group hover:bg-white/[0.02]">
-                        <Td>
-                          <div className="flex items-center gap-2">
-                            <span className="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-ink-700 text-[11px]">
-                              {p.brand === 'Samsung' ? '🧺' : p.brand === 'Xiaomi' ? '📺' : p.brand === 'COOCAA' ? '🖥️' : p.brand === 'Soseki' ? '🥛' : '🍎'}
-                            </span>
-                            <div className="min-w-0">
-                              <div className="truncate text-[12.3px] font-medium">{p.nama}</div>
-                              <div className="text-[10.5px] text-mute2">{p.brand}</div>
-                            </div>
-                          </div>
-                        </Td>
-                        <Td right>{nf(p.tayangan)}</Td>
-                        <Td right className="!font-normal">
-                          <Bar value={p.tayangan} max={maxTayangan} tone={bocor ? 'rose' : 'brand'} />
-                        </Td>
-                        <Td right className={bocor ? '!text-rose' : besar ? '!text-brand' : ''}>
-                          {p.gmv === 0 ? 'Rp 0' : rpShort(p.gmv)}
-                        </Td>
-                        <Td>
-                          {bocor ? (
-                            <Badge tone="bad">kebocoran</Badge>
-                          ) : besar ? (
-                            <Badge tone="ok">perbesar</Badge>
-                          ) : (
-                            <Badge tone="warn">kecil</Badge>
-                          )}
-                        </Td>
-                      </tr>
-                    )
-                  })}
+                  {teratas.map((p) => (
+                    <tr key={p.pid} className="hover:bg-white/[0.02]">
+                      <Td>
+                        <div className="max-w-[220px]">
+                          <div className="truncate text-[12.2px] font-medium">{p.nama}</div>
+                          <div className="text-[10px] text-mute2">{p.toko}</div>
+                        </div>
+                      </Td>
+                      <Td right>{rpShort(p.gmv)}</Td>
+                      <Td right>
+                        <div className={p.komisi > 0 ? '!text-brand' : '!text-rose'}>
+                          {p.komisi > 0 ? rp(p.komisi) : 'Rp 0'}
+                        </div>
+                        <div className="mt-0.5 ml-auto w-[54px]">
+                          <Bar value={p.komisi} max={maksKomisi} tone="brand" />
+                        </div>
+                      </Td>
+                      <Td right className="!text-[11px]">
+                        {((p.komisi / p.gmv) * 100).toFixed(2)}%
+                      </Td>
+                      <Td>
+                        {p.komisi > 0 ? <Badge tone="ok">membayar</Badge> : <Badge tone="bad">nol</Badge>}
+                      </Td>
+                    </tr>
+                  ))}
                 </tbody>
               </table>
             </div>
             <div className="border-t border-white/[0.06] px-4 py-3 text-[11.5px] leading-relaxed text-mute">
-              <span className="font-semibold text-rose">82% tayangan</span> berasal dari SKU yang{' '}
-              <span className="font-semibold text-rose">tidak menghasilkan rupiah</span>, sementara{' '}
-              <span className="font-semibold text-brand">73% GMV</span> datang dari 3 unit TV yang porsi tayangannya kecil.
-              Ini masalah <em>alokasi produk</em>, bukan jumlah konten.
+              <span className="font-semibold text-rose">Rp {rpShort(gmvKorban).replace('Rp ', '')}</span> GMV dari{' '}
+              {korbanGmv.length} produk menghasilkan{' '}
+              <span className="font-semibold text-rose">Rp 0 komisi</span> — hampir semuanya TV dan mesin cuci dengan
+              tarif 1–3% dan pesanan batal. Satu produk kasur menyumbang{' '}
+              <span className="font-semibold text-brand">
+                {Math.round((porsiKasur.komisi / r.komisi) * 100)}% komisi
+              </span>{' '}
+              seluruh akun.
             </div>
           </Panel>
 
-          {/* kurva reward */}
           <Panel
-            title="Kurva reward — baseline vs event"
-            sub="Lonjakan 8 Des lalu kembali datar: pendapatan berbasis kampanye, bukan aliran stabil"
-            right={<Badge tone="info">MoM +20,5%</Badge>}
+            title="Komisi cair per hari — 30 hari"
+            sub={`Hanya ${hariBerbayar} dari 30 hari ada komisi masuk. Selebihnya Rp 0.`}
+            right={<Badge tone="warn">bukan aliran stabil</Badge>}
           >
-            <Sparkline
-              data={reward30.map((d) => d.r)}
-              height={104}
-              markers={[{ index: peakIdx, label: '8 Des', color: '#fbbf24' }]}
-            />
+            <Sparkline data={kurva} height={104} markers={[{ index: 20, label: '2 Des', color: '#fbbf24' }]} />
             <div className="mt-3 grid grid-cols-3 gap-2">
               {[
-                { k: 'Hari biasa', v: rp(rataNonEvent), s: `${nonEvent.length} hari`, c: 'text-slate-100' },
-                { k: 'Hari event', v: rp(eventTotal), s: `${reward30.filter((d) => d.jenis === 'event').length} hari`, c: 'text-amber' },
-                { k: 'Puncak 8 Des', v: rp(452000), s: '≈ 15× hari biasa', c: 'text-brand' },
+                { k: 'Hari berbayar', v: `${hariBerbayar}/30`, s: 'sisanya Rp 0', c: 'text-amber' },
+                { k: 'Hari terbaik', v: rp(74802), s: '2 Des · 3 pesanan', c: 'text-brand' },
+                { k: 'Rata-rata', v: rp(Math.round(114477 / 30)), s: 'per hari kalender', c: 'text-slate-100' },
               ].map((x) => (
                 <div key={x.k} className="rounded-xl border border-white/[0.06] bg-ink-950/40 px-2.5 py-2">
                   <div className="text-[10px] uppercase tracking-wide text-mute2">{x.k}</div>
@@ -181,37 +179,66 @@ export default function Ringkasan({
               ))}
             </div>
             <p className="mt-3 rounded-lg border border-amber/15 bg-amber/[0.05] px-2.5 py-2 text-[11px] leading-relaxed text-amber/90">
-              ⚠ Persentase +323,8% (7 hari) dan +414,4% (60 hari) adalah artefak basis kecil — bukan tren. Pakai MoM
-              +20,5% untuk perencanaan.
+              Komisi mengikuti <b>kapan pesanan dibayar</b>, bukan kapan video diunggah. Deret yang bergerigi ini bukan
+              tanda konten berhenti — 12 Des ada 13 pesanan senilai Rp 15,3 jt yang belum lunas.
             </p>
           </Panel>
 
-          {/* peluang */}
           <Panel
-            title="Peluang teratas dari riset"
-            sub="Lolos kriteria: komisi ≥5% · harga > Rp 700 rb · pesaing sedikit · seller beriklan"
+            title="Yang paling efisien, bukan yang paling ramai"
+            sub="GMV per 1.000 tayangan — dihitung dari video yang tayangannya terbaca di dashboard"
+            pad={false}
+          >
+            <div className="divide-y divide-white/[0.05]">
+              {[...efisiensiKonten]
+                .filter((k) => k.gmv > 0)
+                .sort((a, b) => b.gmvPer1k - a.gmvPer1k)
+                .slice(0, 5)
+                .map((k) => (
+                  <div key={k.video} className="flex items-center gap-3 px-4 py-2.5">
+                    <div className="min-w-0 flex-1">
+                      <div className="truncate text-[12.2px] font-medium">{k.judul}</div>
+                      <div className="text-[10px] text-mute2">
+                        {nf(k.tayangan)} tayangan → {k.unit} unit
+                      </div>
+                    </div>
+                    <div className="num text-right text-[12px] font-bold text-brand">{rpShort(k.gmv)}</div>
+                    <div className="num w-[86px] shrink-0 text-right text-[10.5px] text-brand-2">
+                      {rpShort(k.gmvPer1k)}/1K
+                    </div>
+                  </div>
+                ))}
+            </div>
+            <div className="border-t border-white/[0.06] px-4 py-2.5 text-[11px] leading-relaxed text-mute2">
+              Video “TV 32 inch Samsung” hanya 27 tayangan tapi menghasilkan Rp 2,3 jt. Rata-rata akun:{' '}
+              <b>{videoPerPenjualan.toFixed(1)} video untuk 1 penjualan</b>.
+            </div>
+          </Panel>
+
+          <Panel
+            title="Produk hasil riset (belum tentu terbukti)"
+            sub="Kandidat ini belum pernah menghasilkan pesanan — jangan dianggap setara data riil"
             right={
               <button className="btn !py-1 !text-[11px]" onClick={() => onGo('riset')}>
-                Lihat 25 kandidat →
+                Lihat semua →
               </button>
             }
             pad={false}
           >
             <div className="divide-y divide-white/[0.05]">
               {top.map((k, i) => (
-                <div key={k.id} className="flex items-center gap-3 px-4 py-3 hover:bg-white/[0.02]">
+                <div key={k.id} className="flex items-center gap-3 px-4 py-2.5 hover:bg-white/[0.02]">
                   <div className="num grid h-6 w-6 shrink-0 place-items-center rounded-md bg-brand/10 text-[10.5px] font-bold text-brand">
                     {i + 1}
                   </div>
                   <div className="min-w-0 flex-1">
-                    <div className="truncate text-[12.5px] font-medium">{k.nama}</div>
-                    <div className="mt-0.5 text-[10.5px] text-mute2">
-                      {k.kategori} · komisi {k.komisiPct}% · pesaing {k.pesaing} · iklan {k.iklan}
+                    <div className="truncate text-[12.2px] font-medium">{k.nama}</div>
+                    <div className="text-[10px] text-mute2">
+                      {k.kategori} · benchmark komisi {k.komisiPct}%
                     </div>
                   </div>
-                  <div className="hidden text-right sm:block">
-                    <div className="num text-[12px] font-bold text-brand">{rp(k.komisiRp)}</div>
-                    <div className="text-[10px] text-mute2">per order</div>
+                  <div className="num hidden text-right text-[11.5px] font-bold text-amber sm:block">
+                    {rp(k.komisiRp)}
                   </div>
                   <button className="btn !px-2 !py-1 !text-[10.5px]" onClick={() => onStudio(k.id)}>
                     Prompt
@@ -224,52 +251,71 @@ export default function Ringkasan({
 
         {/* ----------- KANAN ----------- */}
         <div className="space-y-4">
-          <Panel title="Yang harus diputuskan" sub="Diurutkan berdasarkan dampak">
+          <Panel title="Yang harus diputuskan" sub="Diurutkan berdasarkan bukti, bukan dugaan">
             <div className="space-y-2">
-              <Alert icon="🔥" tone="bad" title="Realokasi 30–40% slot mesin cuci → TV">
-                82% tayangan ke SKU yang hari itu Rp 0. Tukar target slot, tanpa menambah konten baru.
+              <Alert icon="🔥" tone="bad" title="Berhenti mengejar volume video">
+                {dashboardPekan[0].video} video → {dashboardPekan[0].unit} produk terjual. Itu{' '}
+                {videoPerPenjualan.toFixed(1)} video per penjualan. Tambah video tanpa memperbaiki pola = biaya tanpa
+                hasil.
               </Alert>
-              <Alert icon="🔒" tone="warn" title="100% pendapatan dari 1 program">
-                9 aliran lain Rp 0. Tarif platform berubah = pendapatan langsung berubah.
+              <Alert icon="🎯" tone="ok" title="Ulangi pola yang sudah terbukti">
+                Kasur Azzam Foam = {Math.round((porsiKasur.komisi / r.komisi) * 100)}% komisi, dari 1 konten yang
+                berjalan sejak 16 Sep. Buat 5 variasi dari pola yang sama, bukan 5 produk baru.
               </Alert>
-              <Alert icon="💸" tone="warn" title="Rp 18.223 per konten/bulan">
-                1.068 konten seumur hidup cuma Rp 2,87 jt. Konten belum jadi aset — masih biaya.
+              <Alert icon="📺" tone="warn" title="Turunkan prioritas TV & mesin cuci">
+                {korbanGmv.length} produk GMV ≥ Rp 1 jt dengan komisi Rp 0. Tarif 1–3% tidak menutup biaya produksi
+                video.
               </Alert>
-              <Alert icon="📺" tone="ok" title="Produk yang menjual kurang dipromosikan">
-                3 unit TV = 73% GMV tapi porsi kontennya kecil. Ini peluang termurah.
+              <Alert icon="💬" tone="info" title="Jawab “COD bisa?” di setiap video">
+                Keberatan pembeli berulang soal COD dan ukuran. Video yang menjawabnya menurunkan pesanan batal — 39%
+                pesanan saat ini tidak dibayar.
               </Alert>
             </div>
           </Panel>
 
-          <Panel
-            title="Peta 10 aliran pendapatan"
-            sub="1 aktif · 9 nol — LIVE peluang terbesar"
-            right={<Badge tone="bad">1/10</Badge>}
-          >
-            <div className="space-y-1.5">
-              {aliran.map((a) => (
-                <div key={a.nama} className="flex items-center gap-2">
+          <Panel title="Enam temuan" sub="Dari data sendiri, bukan benchmark" pad={false}>
+            <div className="divide-y divide-white/[0.05]">
+              {temuanRiil.map((t) => (
+                <div key={t.judul} className="flex items-start gap-2 px-3.5 py-2">
                   <span
-                    className={`h-1.5 w-1.5 shrink-0 rounded-full ${
-                      a.aktif ? 'bg-brand' : a.prioritas === 'uji' ? 'bg-violet' : 'bg-ink-600'
+                    className={`mt-1 h-1.5 w-1.5 shrink-0 rounded-full ${
+                      t.nada === 'bad'
+                        ? 'bg-rose'
+                        : t.nada === 'warn'
+                          ? 'bg-amber'
+                          : t.nada === 'ok'
+                            ? 'bg-brand'
+                            : 'bg-brand-2'
                     }`}
                   />
-                  <span className={`truncate text-[11.5px] ${a.aktif ? 'text-slate-100' : 'text-mute'}`}>{a.nama}</span>
-                  <span className="num ml-auto text-[10px] font-semibold text-mute2">{a.aktif ? '100%' : '0%'}</span>
+                  <div>
+                    <div className="text-[11.3px] font-semibold text-slate-200">{t.judul}</div>
+                    <div className="mt-0.5 text-[10.5px] leading-snug text-mute2">{t.isi}</div>
+                  </div>
                 </div>
               ))}
             </div>
-            <button className="btn mt-3 w-full !text-[11px]" onClick={() => onGo('pendapatan')}>
-              Buka analisis kanal
+            <button className="btn m-3 w-[calc(100%-1.5rem)] !text-[11px]" onClick={() => onGo('riil')}>
+              Buka tabel 19 produk
             </button>
           </Panel>
 
-          <Panel title="Ekonomi per konten" sub="Tiga angka yang menentukan">
+          <Panel title="Ekonomi per konten" sub="Dihitung dari 151 video dan komisi 7 hari terakhir">
             <div className="space-y-3">
               {[
-                { l: 'Komisi / konten / bulan', v: rp(rewardPerKonten), t: 'text-brand', w: 100 },
-                { l: 'Biaya produksi (estimasi)', v: rp(45000), t: 'text-rose', w: 58 },
-                { l: 'Margin', v: rp(rewardPerKonten - 45000), t: 'text-rose', w: 10 },
+                {
+                  l: 'GMV / video',
+                  v: rp(Math.round(dashboardPekan[0].gmv / dashboardPekan[0].video)),
+                  t: 'text-slate-100',
+                  w: 100,
+                },
+                {
+                  l: 'Komisi / video (rate 0,82%)',
+                  v: rp(Math.round(dashboardPekan[0].gmv / dashboardPekan[0].video * r.rateEfektif)),
+                  t: 'text-brand',
+                  w: 54,
+                },
+                { l: 'Biaya produksi (estimasi)', v: rp(45000), t: 'text-rose', w: 92 },
               ].map((x) => (
                 <div key={x.l}>
                   <div className="flex items-baseline justify-between">
@@ -277,68 +323,54 @@ export default function Ringkasan({
                     <span className={`num text-[12.5px] font-bold ${x.t}`}>{x.v}</span>
                   </div>
                   <div className="mt-1 h-[4px] overflow-hidden rounded-full bg-ink-700">
-                    <div className={`h-full rounded-full ${x.t === 'text-brand' ? 'bg-brand' : 'bg-rose'}`} style={{ width: `${x.w}%` }} />
+                    <div
+                      className={`h-full rounded-full ${x.t === 'text-rose' ? 'bg-rose' : x.t === 'text-brand' ? 'bg-brand' : 'bg-violet'}`}
+                      style={{ width: `${x.w}%` }}
+                    />
                   </div>
                 </div>
               ))}
             </div>
             <p className="mt-3 text-[11px] leading-relaxed text-mute2">
-              Margin negatif. Menambah volume konten <span className="font-semibold text-rose">memperbesar kerugian</span> —
-              yang dibutuhkan nilai per konten, bukan jumlah.
+              Dengan rate efektif {(r.rateEfektif * 100).toFixed(2)}%, satu video harus menghasilkan GMV ± Rp 5,5 jt
+              hanya untuk menutup estimasi Rp 45 rb biaya produksi.{' '}
+              <span className="font-semibold text-rose">Rata-rata saat ini Rp 156 rb.</span>
             </p>
           </Panel>
 
-          <Panel
-            title="Status data"
-            sub={
-              status === 'siap'
-                ? 'Tersambung Supabase · tersimpan permanen'
-                : status === 'memuat'
-                  ? 'Menghubungkan database…'
-                  : 'Hanya TikTok Affiliate · akses PC'
-            }
-          >
-            <div className="flex items-center gap-3">
-              <div className="relative">
-                <svg width="52" height="52" viewBox="0 0 44 44" className="-rotate-90">
-                  <circle cx="22" cy="22" r="18" fill="none" stroke="rgba(255,255,255,.08)" strokeWidth="4" />
-                  <circle
-                    cx="22"
-                    cy="22"
-                    r="18"
-                    fill="none"
-                    stroke="#fbbf24"
-                    strokeWidth="4"
-                    strokeLinecap="round"
-                    strokeDasharray={2 * Math.PI * 18}
-                    strokeDashoffset={2 * Math.PI * 18 * (1 - kelengkapan / 100)}
-                  />
-                </svg>
-                <span className="num absolute inset-0 grid place-items-center text-[11px] font-bold text-amber">{kelengkapan}%</span>
+          <Panel title="Status data" sub="Sumber angka halaman ini">
+            <div className="space-y-1.5 text-[11px] leading-relaxed text-mute">
+              <div className="flex justify-between gap-2">
+                <span>Ekspor pesanan</span>
+                <span className="num text-brand">148 baris</span>
               </div>
-              <div className="text-[11.5px] leading-relaxed text-mute">
-                {hariTerisi} dari 30 hari terisi.
-                <br />
-                <span className="text-mute2">
-                  {status === 'siap'
-                    ? 'Dibaca dari database · input baru langsung tampil di halaman ini.'
-                    : status === 'memuat'
-                      ? 'Menunggu data dari database; sementara memakai angka lampiran.'
-                      : 'Memakai data lampiran — hubungkan database agar input tersimpan permanen.'}
-                </span>
+              <div className="flex justify-between gap-2">
+                <span>Produk pernah terjual</span>
+                <span className="num text-brand">{produkRiil.length}</span>
+              </div>
+              <div className="flex justify-between gap-2">
+                <span>Produk GMV ≥1 jt, komisi 0</span>
+                <span className="num text-rose">{korbanGmv.length}</span>
+              </div>
+              <div className="flex justify-between gap-2">
+                <span>Video dipetakan ke produk</span>
+                <span className="num text-amber">{efisiensiKonten.length} dari 267</span>
+              </div>
+              <div className="flex justify-between gap-2">
+                <span>Rentang</span>
+                <span className="num text-slate-300">16 Sep – 12 Des</span>
               </div>
             </div>
-            {pesan && (
-              <p className="mt-2 rounded-lg border border-amber/20 bg-amber/[0.06] px-2 py-1.5 text-[10.5px] leading-snug text-amber/90">
-                {pesan}
-              </p>
-            )}
-            <div className="mt-3 flex gap-2">
+            <p className="mt-2 rounded-lg border border-amber/20 bg-amber/[0.06] px-2 py-1.5 text-[10.5px] leading-snug text-amber/90">
+              Halaman ini tidak lagi membaca seed karangan. Kalau database berisi reward harian, angka itu muncul di
+              halaman Pendapatan — bukan di sini.
+            </p>
+            <div className="mt-2.5 flex gap-2">
               <button className="btn flex-1 !text-[11px]" onClick={() => onGo('input')}>
-                Isi hari yang kosong
+                Input data baru
               </button>
-              <button className="btn !px-2 !text-[11px]" onClick={() => void muatUlang()} title="Muat ulang dari database">
-                ⟳
+              <button className="btn !px-2 !text-[11px]" onClick={() => onGo('pendapatan')} title="Analisis kanal">
+                →
               </button>
             </div>
           </Panel>
@@ -346,11 +378,11 @@ export default function Ringkasan({
       </div>
 
       <footer className="flex flex-wrap items-center gap-2 pt-2 text-[10.5px] text-mute2">
-        <span>KontenOps · pratinjau fungsional</span>
+        <span>KontenOps</span>
         <span>·</span>
-        <span>Angka bersumber dari planner 2026, 4 tangkapan statistik &amp; 3 tangkapan Analitik Reward</span>
+        <span>GMV {rp(r.gmv)} · komisi cair {rp(r.komisi)} · {r.pesanan} pesanan</span>
         <span>·</span>
-        <span>Komisi kandidat = benchmark kategori, perlu verifikasi</span>
+        <span>Tarif kandidat riset = benchmark, bukan janji</span>
       </footer>
     </div>
   )

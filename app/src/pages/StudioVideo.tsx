@@ -3,10 +3,13 @@ import { kandidatBerskor } from '../data/kandidat'
 import { promptVideo, promptUntuk, skuKeId, type PromptVideo } from '../data/prompts'
 import { rp, rpShort } from '../lib/format'
 import { Badge, Panel } from '../components/ui'
+import { UnggahReferensi } from '../components/UnggahReferensi'
+import { PembuatPrompt } from '../components/PembuatPrompt'
+import { produkRiil } from '../data/tiktokRiil'
 
 export default function StudioVideo({ focusSku }: { focusSku: string }) {
   const [sku, setSku] = useState(focusSku)
-  const [mode, setMode] = useState<'struktur' | 'ai' | 'naskah'>('struktur')
+  const [mode, setMode] = useState<'struktur' | 'ai' | 'naskah' | 'buat'>('struktur')
   const [copied, setCopied] = useState<string | null>(null)
 
   useEffect(() => setSku(focusSku), [focusSku])
@@ -22,6 +25,18 @@ export default function StudioVideo({ focusSku }: { focusSku: string }) {
   }, [])
 
   const prompts = promptUntuk(sku)
+  // produk riil yang cocok, dipakai sebagai kunci penyimpanan gambar referensi
+  const produkCocok = useMemo(() => {
+    const nama = (prompts[0]?.produk ?? '').toLowerCase()
+    const kunci = ['kasur', 'sofa', 'tv', 'mesin cuci', 'blender', 'humidifier', 'vacuum', 'kompor', 'rice cooker']
+    const ketemu = kunci.find((k) => nama.includes(k))
+    if (!ketemu) return produkRiil[0]
+    return (
+      produkRiil.find((p) => p.nama.toLowerCase().includes(ketemu.split(' ')[0])) ??
+      produkRiil.find((p) => p.kategori.includes(ketemu.split(' ')[0])) ??
+      produkRiil[0]
+    )
+  }, [prompts])
   const kandidat = kandidatBerskor.find((k) => k.id === sku)
   const produkAktif = prompts[0]?.produk ?? daftarProduk[0]?.nama ?? ''
 
@@ -123,6 +138,7 @@ export default function StudioVideo({ focusSku }: { focusSku: string }) {
                 ['struktur', 'Tabel segmen'],
                 ['ai', 'Prompt AI'],
                 ['naskah', 'Naskah lengkap'],
+                ['buat', 'Buat prompt baru'],
               ] as const
             ).map(([v, l]) => (
               <button
@@ -146,6 +162,12 @@ export default function StudioVideo({ focusSku }: { focusSku: string }) {
           </div>
         </Panel>
       )}
+
+      {/* referensi visual + pembuat prompt multi-generator */}
+      <div className="grid gap-4 xl:grid-cols-2">
+        <UnggahReferensi produkKunci={produkCocok.pid} />
+        <PembuatPrompt produkAwal={produkCocok.pid} />
+      </div>
 
       <div className="grid gap-4 xl:grid-cols-2">
         {prompts.map((p) => (

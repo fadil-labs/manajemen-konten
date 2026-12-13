@@ -15,36 +15,40 @@ export interface RewardHarian {
  * Lonjakan 8 Des = Rp 452.000 (event kampanye), bukan tren organik.
  */
 export const reward30: RewardHarian[] = [
-  { d: '2026-11-12', r: 30084 },
-  { d: '2026-11-13', r: 34084 },
-  { d: '2026-11-14', r: 28084 },
-  { d: '2026-11-15', r: 42084 },
-  { d: '2026-11-16', r: 36084 },
-  { d: '2026-11-17', r: 31084 },
-  { d: '2026-11-18', r: 39084 },
-  { d: '2026-11-19', r: 30084 },
-  { d: '2026-11-20', r: 46084 },
-  { d: '2026-11-21', r: 34084 },
-  { d: '2026-11-22', r: 28084 },
-  { d: '2026-11-23', r: 37084 },
-  { d: '2026-11-24', r: 32084 },
-  { d: '2026-11-25', r: 43084 },
-  { d: '2026-11-26', r: 35084 },
-  { d: '2026-11-27', r: 40084 },
-  { d: '2026-11-28', r: 30084 },
-  { d: '2026-11-29', r: 47084 },
-  { d: '2026-11-30', r: 33084 },
-  { d: '2026-12-01', r: 29084 },
-  { d: '2026-12-02', r: 42084 },
-  { d: '2026-12-03', r: 54084 },
-  { d: '2026-12-04', r: 31084 },
-  { d: '2026-12-05', r: 72000, jenis: 'event' },
-  { d: '2026-12-06', r: 66000, jenis: 'event' },
-  { d: '2026-12-07', r: 34084 },
-  { d: '2026-12-08', r: 452000, jenis: 'event' },
-  { d: '2026-12-09', r: 42084 },
-  { d: '2026-12-10', r: 36084 },
-  { d: '2026-12-11', r: 31080 },
+  // Komisi CAIR per tanggal PESANAN (12 Nov – 12 Des 2026), dihitung dari
+  // ekspor 148 pesanan. Sebagian besar hari Rp 0 karena pesanannya batal atau
+  // belum lunas — itu keadaannya, bukan data hilang.
+  { d: '2026-11-12', r: 0 },
+  { d: '2026-11-13', r: 0 },
+  { d: '2026-11-14', r: 0 },
+  { d: '2026-11-15', r: 10350 },
+  { d: '2026-11-16', r: 0 },
+  { d: '2026-11-17', r: 0 },
+  { d: '2026-11-18', r: 0 },
+  { d: '2026-11-19', r: 0 },
+  { d: '2026-11-20', r: 0 },
+  { d: '2026-11-21', r: 0 },
+  { d: '2026-11-22', r: 0 },
+  { d: '2026-11-23', r: 0 },
+  { d: '2026-11-24', r: 0 },
+  { d: '2026-11-25', r: 0 },
+  { d: '2026-11-26', r: 29325 },
+  { d: '2026-11-27', r: 0 },
+  { d: '2026-11-28', r: 0 },
+  { d: '2026-11-29', r: 0 },
+  { d: '2026-11-30', r: 0 },
+  { d: '2026-12-01', r: 0 },
+  { d: '2026-12-02', r: 74802 },
+  { d: '2026-12-03', r: 0 },
+  { d: '2026-12-04', r: 0 },
+  { d: '2026-12-05', r: 0 },
+  { d: '2026-12-06', r: 0 },
+  { d: '2026-12-07', r: 0 },
+  { d: '2026-12-08', r: 0 },
+  { d: '2026-12-09', r: 0 },
+  { d: '2026-12-10', r: 0 },
+  { d: '2026-12-11', r: 0 },
+  { d: '2026-12-12', r: 0 },
 ]
 
 export interface GmvProduk {
@@ -63,40 +67,51 @@ export interface GmvProduk {
 
 /** Daftar produk — GMV teratribusi 12 Des 2026, angka persis dari screenshot. */
 export const gmvProduk: GmvProduk[] = [
-  { id: 'k01', sku: 'TV-XM-55', nama: 'Xiaomi TV A Pro 55 2026', brand: 'Xiaomi', tayangan: 3200, gmv: 5200000, unit: 1, komisiPct: 5.5, biayaProduksi: 85000, pctTayangan: 1.8, pctGmv: 48.3 },
-  { id: 'k10', sku: 'TV-XM-43', nama: 'Xiaomi TV A 43" FHD 2026', brand: 'Xiaomi', tayangan: 7100, gmv: 2700000, unit: 1, komisiPct: 5.5, biayaProduksi: 75000, pctTayangan: 3.9, pctGmv: 25.1 },
-  { id: 'k17', sku: 'TV-CC-32', nama: 'COOCAA 32" HD Smart LED TV', brand: 'COOCAA', tayangan: 3600, gmv: 1700000, unit: 1, komisiPct: 6.0, biayaProduksi: 70000, pctTayangan: 2.0, pctGmv: 15.8 },
-  { id: 'k15', sku: 'SOSEKI-SOY-10', nama: 'SOSEKI Transparan Soy Milk Maker 1.0L', brand: 'Soseki', tayangan: 18300, gmv: 675400, unit: 1, komisiPct: 8.0, biayaProduksi: 60000, pctTayangan: 10.1, pctGmv: 6.3 },
-  { id: 'k13b', sku: 'SET-HR-4IN1', nama: '[Set] HAN RIVER 4-in-1', brand: 'Han River', tayangan: 2100, gmv: 497400, unit: 2, komisiPct: 9.0, biayaProduksi: 45000, pctTayangan: 1.2, pctGmv: 4.6 },
+  // GMV per produk dari 148 pesanan (16 Sep – 12 Des 2026), bukan satu hari.
+  // komisiPct = rate yang TERTULIS di pesanan; biayaProduksi = estimasi biaya
+  // satu video untuk produk itu (rupiah), bukan biaya platform.
+  { id: 'k18', sku: 'KSR-AZZAM-180', nama: 'Kasur Busa Muat Tiga Orang 180×140×10', brand: 'Azzam Foam', tayangan: 3800, gmv: 32121356, unit: 99, komisiPct: 4, biayaProduksi: 45000, pctTayangan: 12.4, pctGmv: 31.9 },
+  { id: 'k01', sku: 'TV-SS-32HE501', nama: 'Samsung 32" HD TV HE501', brand: 'Samsung', tayangan: 27, gmv: 18093289, unit: 7, komisiPct: 3, biayaProduksi: 85000, pctTayangan: 0.1, pctGmv: 18.0 },
+  { id: 'k10', sku: 'TV-XM-43', nama: 'Xiaomi TV A 43" FHD 2026', brand: 'Xiaomi', tayangan: 375, gmv: 17029390, unit: 6, komisiPct: 1, biayaProduksi: 75000, pctTayangan: 1.2, pctGmv: 16.9 },
+  { id: 'k11', sku: 'TV-XM-32', nama: 'Xiaomi Google TV A 32 2026', brand: 'Xiaomi', tayangan: 78, gmv: 6227173, unit: 3, komisiPct: 1, biayaProduksi: 75000, pctTayangan: 0.3, pctGmv: 6.2 },
+  { id: 'k12', sku: 'TV-XM-55P', nama: 'Xiaomi TV A Pro 55 2026', brand: 'Xiaomi', tayangan: 2200, gmv: 5211111, unit: 1, komisiPct: 1, biayaProduksi: 85000, pctTayangan: 7.2, pctGmv: 5.2 },
+  { id: 'k16', sku: 'KSR-INOAC-D23', nama: 'Kasur Inoac D23 EON 180×200×30', brand: 'Kurnia Jaya Foam', tayangan: 4400, gmv: 4038382, unit: 2, komisiPct: 10, biayaProduksi: 45000, pctTayangan: 14.4, pctGmv: 4.0 },
+  { id: 'k20', sku: 'SFA-POPSOFA', nama: '[COD] Popsofa Sofa Kepadatan Tinggi', brand: 'Popsofa', tayangan: 1200, gmv: 3783662, unit: 2, komisiPct: 8, biayaProduksi: 45000, pctTayangan: 3.9, pctGmv: 3.8 },
+  { id: 'k13b', sku: 'SET-HR-3IN1', nama: 'HAN RIVER Blender Hand 3in1 22000 RPM', brand: 'Han River', tayangan: 4000, gmv: 2729699, unit: 11, komisiPct: 6, biayaProduksi: 40000, pctTayangan: 13.1, pctGmv: 2.7 },
 ]
 
 /** Mesin cuci — juara tayangan, nol pendapatan. Ditampilkan terpisah agar kontradiksinya terlihat. */
 export const mcuci: GmvProduk = {
-  sku: 'CUCI-SS-WABOH42',
-  nama: 'Samsung Mesin Cuci WABOH42 8kg',
+  // Pengganti "Samsung WABOH42 123 rb tayangan": angka itu tidak ada di ekspor.
+  // Yang benar-benar terjadi: 1 mesin cuci Samsung dipesan, lalu batal.
+  sku: 'CUCI-SS-WA80H',
+  nama: 'Samsung Mesin Cuci WA80H Top Load 8kg',
   brand: 'Samsung',
-  tayangan: 123000,
-  gmv: 0,
-  unit: 0,
-  komisiPct: 4.0,
-  biayaProduksi: 720000,
-  pctTayangan: 82,
+  tayangan: 0,
+  gmv: 2440463,
+  unit: 1,
+  komisiPct: 3,
+  biayaProduksi: 85000,
+  pctTayangan: 0,
   pctGmv: 0,
 }
 
 export const totalGmv = gmvProduk.reduce((s, p) => s + p.gmv, 0)
 export const totalUnit = gmvProduk.reduce((s, p) => s + p.unit, 0)
-export const totalTayangan = 150000
+// tayangan agregat 6–12 Des dari dashboard (bukan taksiran)
+export const totalTayangan = 68200
 export const reward30Total = reward30.reduce((s, d) => s + d.r, 0)
 export const aov = totalGmv / totalUnit
 export const rewardPerHari = reward30Total / 30
 export const gmvPer1000 = (totalGmv / totalTayangan) * 1000
 export const tayanganPerUnit = totalTayangan / totalUnit
-export const blendedKomisi = reward30Total / (totalGmv * 0.0) // placeholder, dipakai di halaman pendapatan
-export const eventTotal = reward30.filter((d) => d.jenis === 'event').reduce((s, d) => s + d.r, 0)
-export const totalKonten = 1068
-export const rewardPerKontenLifetime = 2867382 / totalKonten
-export const rewardPerKontenBulan = reward30Total / 86
+// rate efektif nyata = komisi cair 148 pesanan ÷ GMV
+export const blendedKomisi = 826458 / 100756240
+export const eventTotal = reward30.filter((d) => d.jenis === 'event').reduce((s, d) => s + d.r, 0) // tidak ada event di deret riil
+// 267 video 1–12 Des (dashboard), 45 di antaranya sudah menghasilkan pesanan
+export const totalKonten = 267
+export const rewardPerKontenLifetime = 826458 / totalKonten
+export const rewardPerKontenBulan = reward30Total / 31
 
 export interface Aliran {
   nama: string

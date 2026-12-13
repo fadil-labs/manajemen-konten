@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { totalKonten } from '../data/seed'
 import { useData } from '../lib/data'
-import { nf, rp, rpShort } from '../lib/format'
+import { nf, rpShort } from '../lib/format'
 import { Badge, Panel, Td, Th } from '../components/ui'
 import { promptVideo } from '../data/prompts'
 
@@ -23,7 +23,7 @@ const kontenLokal: Baris[] = [
   { judul: 'HITCH VIO Wet & Dry Vacuum Blower', akun: 'FADHIEL2009', suka: 201, komentar: 2, tayangan: null, status: 'normal' },
   { judul: 'SOSEKI Soy Milk Maker 0.6–1.0L', akun: 'FADILBINMADISA', suka: 133, komentar: 0, tayangan: null, status: 'duplikat' },
   { judul: 'JANGAN LEWATKAN PROMO GUNUNG 12.12', akun: 'AMIRACAN2025', suka: 93, komentar: 0, tayangan: null, status: 'normal' },
-  { judul: 'Samsung Mesin Cuci WABOH42 Top Load 8kg', akun: 'FADILBINMADISA', suka: 28, komentar: 0, tayangan: 123000, status: 'mati' },
+  { judul: 'Samsung Mesin Cuci Top Load 8kg', akun: 'FADILBINMADISA', suka: 28, komentar: 0, tayangan: null, status: 'mati' },
   { judul: 'Kasur Lantai Busa Mixta Top Tunggal', akun: 'FADILMUSIKENJOY', suka: 5, komentar: 0, tayangan: null, status: 'mati' },
 ]
 
@@ -31,7 +31,8 @@ export default function Konten() {
   const [q, setQ] = useState('')
   const [filter, setFilter] = useState<'semua' | Baris['status']>('semua')
   const { konten: dariDb, gmv: gmvProduk, status } = useData()
-  const mcuci = gmvProduk.find((p) => p.sku === 'CUCI-SS-WABOH42') ?? gmvProduk.find((p) => p.gmv === 0) ?? { nama: 'Samsung Mesin Cuci WABOH42 8kg', sku: 'CUCI-SS-WABOH42', brand: 'Samsung', tayangan: 123000, gmv: 0, unit: 0, komisiPct: 4, biayaProduksi: 720000, pctTayangan: 82, pctGmv: 0 }
+  // produk dengan tayangan tinggi tapi komisi nol — diambil dari data riil
+  const bocor = gmvProduk.find((p) => p.sku === 'TV-SS-32HE501') ?? gmvProduk[1]
 
   const konten: Baris[] = dariDb.length
     ? dariDb.map((k) => ({
@@ -193,7 +194,8 @@ export default function Konten() {
             ))}
           </div>
           <p className="mt-2 text-[10.5px] leading-relaxed text-mute2">
-            Mesin cuci: {nf(mcuci.tayangan)} tayangan → {rp(0)}. Biaya produksi estimasi {rpShort(mcuci.biayaProduksi)} = kerugian.
+            {bocor.nama}: {rpShort(bocor.gmv)} GMV tapi komisi Rp 0 (tarif {bocor.komisiPct}%, sebagian besar pesanan
+            batal). Biaya produksi estimasi {rpShort(bocor.biayaProduksi)} — kerugian walau tayangannya laku.
           </p>
         </Panel>
       </div>

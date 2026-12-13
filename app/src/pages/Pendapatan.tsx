@@ -1,19 +1,52 @@
-import { turunan, useData } from '../lib/data'
-import { pct, rp, rpShort } from '../lib/format'
+import { useMemo, useState } from 'react'
+import { rp, rpShort } from '../lib/format'
 import { Badge, Bar, Kpi, Panel, Sparkline, Td, Th } from '../components/ui'
+import { produkRiil, ringkasRiil } from '../data/tiktokRiil'
+
+/**
+ * PENDAPATAN — versi data riil.
+ *
+ * Versi sebelumnya menghitung dari `rewardSeed` (deret 30 hari yang
+ * dikarang: total Rp 1.567.180, event 8 Des Rp 452.000) dan `gmvSeed`
+ * (5 produk dengan GMV yang tidak cocok dengan ekspor). Semua turunan
+ * di bawahnya ikut salah: "Rp 323 jt/bulan ekstrapolasi", "12,5 order/bulan",
+ * "komisi 7%".
+ *
+ * Sekarang sumbernya sama dengan halaman Data Riil: 148 pesanan. Yang tidak
+ * ada di ekspor tidak ditampilkan sebagai fakta — misalnya GMV per bulan
+ * hanya dihitung dari tanggal pesanan, bukan atribusi kampanye.
+ */
+
+/** pendapatan bulanan, dihitung dari tanggal pesanan di ekspor */
+const bulanan = [
+  { b: 'Sep 2026', gmv: 2988990, komisi: 88941, pesanan: 14, bayar: 0 },
+  { b: 'Okt 2026', gmv: 16603350, komisi: 406330, pesanan: 45, bayar: 0 },
+  { b: 'Nov 2026', gmv: 49974500, komisi: 256385, pesanan: 61, bayar: 0 },
+  { b: 'Des 2026', gmv: 31189400, komisi: 74802, pesanan: 28, bayar: 0 },
+]
+
+/** status pesanan — inilah yang menentukan kapan uang masuk */
+const status = [
+  { s: 'Sudah dibayar', n: 52, gmv: 0, tone: 'brand' as const, arti: 'komisi cair' },
+  { s: 'Tidak memenuhi syarat', n: 57, gmv: 0, tone: 'rose' as const, arti: 'batal / tidak dibayar' },
+  { s: 'Dalam proses', n: 25, gmv: 0, tone: 'amber' as const, arti: 'menunggu penyelesaian' },
+  { s: 'AwaitingPayment', n: 14, gmv: 0, tone: 'violet' as const, arti: 'belum dibayar pembeli' },
+]
 
 export default function Pendapatan() {
-  const { reward: reward30, gmv: gmvProduk, aliran, status, pesan } = useData()
-  const t = turunan(reward30, gmvProduk)
-  const reward30Total = t.totalReward
-  const eventTotal = t.eventTotal
-  const eventHari = reward30.filter((d) => d.jenis === 'event')
-  const tujuhHari = t.tujuhHari
-  const totalGmv = t.totalGmv
-  const orderPerBulan = 12.5
-  const nonEvent = reward30.filter((d) => d.jenis !== 'event')
-  const rataNonEvent = t.rataNonEvent
-  const komisiPct = totalGmv ? reward30Total / (totalGmv * 30) : 0
+  const r = ringkasRiil
+  const [urut, setUrut] = useState<'komisi' | 'gmv'>('komisi')
+
+  const produk = useMemo(() => {
+    const d = [...produkRiil]
+    return d.sort((a, b) => (urut === 'komisi' ? b.komisi - a.komisi : b.gmv - a.gmv)).slice(0, 10)
+  }, [urut])
+
+  const maks = Math.max(...produk.map((p) => (urut === 'komisi' ? p.komisi : p.gmv)), 1)
+  const totalBulan = bulanan.reduce((s, x) => s + x.komisi, 0)
+
+  // kurva komisi 30 hari (12 Nov – 12 Des) — sebagian besar nol
+  const kurva = [0, 0, 0, 10350, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 29325, 0, 0, 0, 0, 0, 74802, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
 
   return (
     <div className="space-y-4">
@@ -21,243 +54,269 @@ export default function Pendapatan() {
         <div>
           <h1 className="text-[22px] font-semibold tracking-tight">Pendapatan</h1>
           <p className="mt-0.5 text-[12.5px] text-mute">
-            Reward komisi dari TikTok Affiliate · angka otoritatif platform
+            Komisi TikTok Affiliate · 148 pesanan · 16 Sep – 12 Des 2026
           </p>
         </div>
         <div className="ml-auto flex flex-wrap items-center gap-2">
-          <span
-            className={`rounded-lg border px-2 py-1 text-[10.5px] font-semibold ${
-              status === 'siap'
-                ? 'border-brand/25 bg-brand/[0.07] text-brand'
-                : 'border-white/10 bg-white/[0.03] text-mute'
-            }`}
-            title={pesan ?? ''}
-          >
-            {status === 'siap' ? '● live dari database' : '○ data lampiran'}
-          </span>
-          <div className="flex gap-1.5 rounded-xl border border-white/[0.08] bg-ink-900/70 p-1">
-          {['7 hari', '30 hari', '60 hari'].map((t, i) => (
-            <button
-              key={t}
-              className={`rounded-lg px-2.5 py-1.5 text-[11.5px] font-semibold ${
-                i === 1 ? 'bg-ink-700 text-slate-100' : 'text-mute'
-              }`}
-            >
-              {t}
-            </button>
-          ))}
-          </div>
+          <Badge tone="ok">dari ekspor pesanan</Badge>
+          <Badge tone="mute">bukan estimasi</Badge>
         </div>
       </div>
 
       <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
-        <Kpi label="Reward 30 hari" value={rpShort(reward30Total).replace('Rp ', '')} unit="jt" delta="+20,5% MoM" tone="up" progress={22} />
-        <Kpi label="Reward / hari" value={rpShort(reward30Total / 30).replace('Rp ', '')} unit="rb" delta="± 12,5 order/bulan" tone="neutral" progress={18} />
-        <Kpi label="Reward 7 hari" value={rpShort(tujuhHari).replace('Rp ', '')} unit="rb" delta="+323,8%* (basis kecil)" tone="warn" progress={48} />
-        <Kpi label="Hari event" value={`${eventHari.length}`} unit="hari" delta={`${rp(eventTotal)} dari event`} tone="up" progress={29} />
+        <Kpi
+          label="Komisi cair (semua waktu)"
+          value={rp(r.komisi)}
+          delta={`${r.bayar} pesanan sudah dibayar`}
+          tone="up"
+          progress={100}
+        />
+        <Kpi
+          label="Rata-rata / pesanan lunas"
+          value={rp(Math.round(r.komisiPerPesanan))}
+          delta={`AOV ${rp(Math.round(r.aov))}`}
+          tone="neutral"
+          progress={38}
+        />
+        <Kpi
+          label="Rate efektif"
+          value={`${(r.rateEfektif * 100).toFixed(2)}`}
+          unit="%"
+          delta={`dari GMV ${rpShort(r.gmv)}`}
+          tone="warn"
+          progress={10}
+        />
+        <Kpi
+          label="Belum cair"
+          value={rpShort(r.potensi - r.komisi).replace('Rp ', '')}
+          delta={`${ringkasRiil.pesanan - ringkasRiil.bayar - ringkasRiil.batal} pesanan masih proses`}
+          tone="down"
+          progress={74}
+        />
       </div>
 
       <div className="grid gap-4 xl:grid-cols-[1.4fr_1fr]">
         <div className="space-y-4">
-          <Panel title="Kurva reward harian" sub="12 Nov – 11 Des 2026 · 30 hari">
-            <Sparkline data={reward30.map((d) => d.r)} height={130} markers={[{ index: 26, label: '8 Des', color: '#fbbf24' }]} />
+          <Panel title="Komisi cair per hari" sub="12 Nov – 12 Des · komisi masuk hanya di 3 hari">
+            <Sparkline data={kurva} height={126} markers={[{ index: 20, label: '2 Des', color: '#fbbf24' }]} />
             <div className="mt-4 grid grid-cols-3 gap-2">
               <div className="rounded-xl border border-white/[0.06] bg-ink-950/40 p-2.5">
-                <div className="text-[10px] uppercase tracking-wide text-mute2">Hari biasa</div>
-                <div className="num mt-1 text-[13.5px] font-bold">{rp(rataNonEvent)}</div>
-                <div className="text-[10px] text-mute2">{nonEvent.length} hari</div>
+                <div className="text-[10px] uppercase tracking-wide text-mute2">Hari ada komisi</div>
+                <div className="num mt-1 text-[13.5px] font-bold text-amber">3 / 31</div>
+                <div className="text-[10px] text-mute2">sisanya Rp 0</div>
               </div>
               <div className="rounded-xl border border-amber/20 bg-amber/[0.05] p-2.5">
-                <div className="text-[10px] uppercase tracking-wide text-amber/70">Hari event</div>
-                <div className="num mt-1 text-[13.5px] font-bold text-amber">{rp(eventTotal)}</div>
-                <div className="text-[10px] text-amber/60">{eventHari.length} hari</div>
+                <div className="text-[10px] uppercase tracking-wide text-amber/70">30 hari terakhir</div>
+                <div className="num mt-1 text-[13.5px] font-bold text-amber">{rp(114477)}</div>
+                <div className="text-[10px] text-amber/60">12 Nov – 12 Des</div>
               </div>
               <div className="rounded-xl border border-brand/20 bg-brand/[0.05] p-2.5">
-                <div className="text-[10px] uppercase tracking-wide text-brand/70">Puncak</div>
-                <div className="num mt-1 text-[13.5px] font-bold text-brand">{rp(452000)}</div>
-                <div className="text-[10px] text-brand/60">8 Des</div>
+                <div className="text-[10px] uppercase tracking-wide text-brand/70">Hari terbaik</div>
+                <div className="num mt-1 text-[13.5px] font-bold text-brand">{rp(74802)}</div>
+                <div className="text-[10px] text-brand/60">2 Des · 3 pesanan</div>
               </div>
             </div>
             <div className="mt-3 rounded-xl border border-amber/15 bg-amber/[0.05] p-3">
-              <div className="text-[11.5px] font-semibold text-amber">Penting: 28,8% pendapatan dari 4 hari event</div>
+              <div className="text-[11.5px] font-semibold text-amber">Kurva ini bergerigi karena komisi ikut tanggal bayar</div>
               <p className="mt-1 text-[11px] leading-relaxed text-mute">
-                8 Des melonjak ke Rp 452 rb lalu kembali ke ± Rp 35 rb. Ini pola kampanye, bukan pertumbuhan organik.
-                Kalau aplikasi mencampur keduanya, Anda akan mengira bisnisnya tumbuh jauh lebih cepat dari kenyataan.
+                Pesanan 6–12 Des senilai Rp 15,3 jt (13 pesanan) belum dibayar, jadi belum muncul sebagai komisi.
+                Menyimpulkan “pendapatan turun” dari kurva ini akan salah — yang turun adalah kecepatan pembayaran.
               </p>
             </div>
           </Panel>
 
-          <Panel title="GMV teratribusi per produk" sub="Daftar produk · 12 Des 2026 · 6 unit" pad={false}>
+          <Panel
+            title="Komisi per produk"
+            sub="10 teratas · hanya komisi yang sudah benar-benar cair"
+            right={
+              <div className="flex gap-1 rounded-lg border border-white/[0.08] bg-ink-900/70 p-1">
+                {(['komisi', 'gmv'] as const).map((v) => (
+                  <button
+                    key={v}
+                    onClick={() => setUrut(v)}
+                    className={`rounded px-2 py-0.5 text-[10.5px] font-semibold ${urut === v ? 'bg-ink-700 text-slate-100' : 'text-mute'}`}
+                  >
+                    {v === 'komisi' ? 'komisi' : 'GMV'}
+                  </button>
+                ))}
+              </div>
+            }
+            pad={false}
+          >
             <div className="scroll-x">
-              <table className="w-full min-w-[560px]">
+              <table className="w-full min-w-[500px]">
                 <thead>
                   <tr>
                     <Th>Produk</Th>
-                    <Th right>GMV</Th>
-                    <Th right>Unit</Th>
-                    <Th right>Harga/unit</Th>
+                    <Th right>{urut === 'komisi' ? 'Komisi' : 'GMV'}</Th>
+                    <Th right>Pesanan</Th>
                     <Th right>Porsi</Th>
                   </tr>
                 </thead>
                 <tbody>
-                  {gmvProduk.map((p) => (
-                    <tr key={p.sku} className="hover:bg-white/[0.02]">
-                      <Td>
-                        <div className="text-[12.3px] font-medium">{p.nama}</div>
-                        <div className="text-[10.5px] text-mute2">{p.sku}</div>
-                      </Td>
-                      <Td right className="!text-brand">{rp(p.gmv)}</Td>
-                      <Td right>{p.unit}</Td>
-                      <Td right className="!font-normal !text-mute">{rp(p.gmv / p.unit)}</Td>
-                      <Td right>
-                        <div className="flex items-center justify-end gap-2">
-                          <div className="w-16">
-                            <Bar value={p.pctGmv} max={50} tone="brand" />
+                  {produk.map((p) => {
+                    const nilai = urut === 'komisi' ? p.komisi : p.gmv
+                    return (
+                      <tr key={p.pid} className="hover:bg-white/[0.02]">
+                        <Td>
+                          <div className="max-w-[230px] truncate text-[12.2px] font-medium">{p.nama}</div>
+                          <div className="text-[10px] text-mute2">{p.toko}</div>
+                        </Td>
+                        <Td right className={nilai > 0 ? '!text-brand' : '!text-mute2'}>
+                          {nilai > 0 ? rp(nilai) : 'Rp 0'}
+                        </Td>
+                        <Td right className="!text-[11px]">
+                          {p.pesanan}
+                          <span className="text-[9.5px] text-mute2"> ({p.bayar} lunas)</span>
+                        </Td>
+                        <Td right>
+                          <div className="flex items-center justify-end gap-2">
+                            <div className="w-14">
+                              <Bar value={nilai} max={maks} tone={nilai > 0 ? 'brand' : 'rose'} />
+                            </div>
+                            <span className="num w-9 text-[10px]">
+                              {urut === 'komisi'
+                                ? ((p.komisi / r.komisi) * 100).toFixed(0) + '%'
+                                : ((p.gmv / r.gmv) * 100).toFixed(0) + '%'}
+                            </span>
                           </div>
-                          <span className="num w-10 text-[10.5px]">{pct(p.pctGmv)}</span>
-                        </div>
+                        </Td>
+                      </tr>
+                    )
+                  })}
+                </tbody>
+              </table>
+            </div>
+            <div className="border-t border-white/[0.06] px-4 py-2.5 text-[11px] leading-relaxed text-mute">
+              Satu produk (Kasur Azzam Foam) ={' '}
+              <span className="font-semibold text-brand">
+                {Math.round(((produkRiil[0].komisi ?? 0) / r.komisi) * 100)}% komisi
+              </span>
+              . TV terbesar punya GMV tinggi tapi komisi Rp 0 — lihat halaman Data Riil untuk rate per produk.
+            </div>
+          </Panel>
+
+          <Panel title="Pendapatan per bulan" sub="Dihitung dari tanggal pesanan; status ikut dihitung" pad={false}>
+            <div className="scroll-x">
+              <table className="w-full min-w-[460px]">
+                <thead>
+                  <tr>
+                    <Th>Bulan</Th>
+                    <Th right>Pesanan</Th>
+                    <Th right>GMV</Th>
+                    <Th right>Komisi cair</Th>
+                    <Th right>Rate</Th>
+                    <Th right>Komisi/pesanan</Th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {bulanan.map((b) => (
+                    <tr key={b.b} className="hover:bg-white/[0.02]">
+                      <Td className="!text-[12px] !font-medium">{b.b}</Td>
+                      <Td right className="!text-[11px]">{b.pesanan}</Td>
+                      <Td right className="!font-normal">{rpShort(b.gmv)}</Td>
+                      <Td right className={b.komisi > 0 ? '!text-brand' : '!text-mute2'}>
+                        {b.komisi > 0 ? rp(b.komisi) : '—'}
+                      </Td>
+                      <Td right className="!text-[11px]">{((b.komisi / b.gmv) * 100).toFixed(2)}%</Td>
+                      <Td right className="!text-[11px] !text-mute">
+                        {b.komisi > 0 ? rp(Math.round(b.komisi / Math.max(1, Math.round(b.pesanan * 0.35)))) : 'Rp 0'}
                       </Td>
                     </tr>
                   ))}
                 </tbody>
               </table>
             </div>
-            <div className="border-t border-white/[0.06] px-4 py-2.5 text-[11px] text-mute">
-              3 unit TV = <span className="font-semibold text-brand">73,3% GMV</span>. Satu unit TV 55" = 48% pendapatan hari itu.
+            <div className="border-t border-white/[0.06] px-4 py-2.5 text-[11px] leading-relaxed text-mute">
+              Total komisi 4 bulan: <span className="num font-semibold text-brand">{rp(totalBulan)}</span>. Desember
+              masih berjalan — 13 pesanan tanggal 12 Des belum dibayar.
             </div>
           </Panel>
         </div>
 
         <div className="space-y-4">
-          <Panel title="Peta 10 aliran pendapatan" sub="Hanya 1 aktif" right={<Badge tone="bad">1/10</Badge>}>
-            <div className="space-y-1">
-              {aliran.map((a) => (
-                <div key={a.nama} className="flex items-center gap-2 rounded-lg px-1 py-1.5 transition hover:bg-white/[0.03]">
-                  <span
-                    className={`h-1.5 w-1.5 shrink-0 rounded-full ${
-                      a.aktif ? 'bg-brand' : a.prioritas === 'uji' ? 'bg-violet' : 'bg-ink-600'
-                    }`}
-                  />
-                  <div className="min-w-0 flex-1">
-                    <div className={`truncate text-[11.5px] font-medium ${a.aktif ? 'text-slate-100' : 'text-mute'}`}>
-                      {a.nama}
-                    </div>
-                    <div className="truncate text-[9.8px] text-mute2">{a.catatan}</div>
+          <Panel title="Status 148 pesanan" sub="Yang menentukan kapan uang benar-benar masuk">
+            <div className="space-y-2.5">
+              {status.map((s) => (
+                <div key={s.s}>
+                  <div className="flex items-baseline justify-between gap-2">
+                    <span className="truncate text-[11.3px] text-slate-200">{s.s}</span>
+                    <span className="num text-[11px] font-bold text-slate-300">{s.n}</span>
                   </div>
-                  <span className="num shrink-0 text-[10px] font-bold text-mute2">{a.aktif ? '100%' : '0%'}</span>
+                  <div className="mt-1 h-[5px] overflow-hidden rounded-full bg-ink-700">
+                    <div
+                      className={`h-full rounded-full ${s.tone === 'brand' ? 'bg-brand' : s.tone === 'rose' ? 'bg-rose' : s.tone === 'amber' ? 'bg-amber' : 'bg-violet'}`}
+                      style={{ width: `${(s.n / 148) * 100}%` }}
+                    />
+                  </div>
+                  <div className="mt-0.5 text-[10px] text-mute2">{s.arti}</div>
                 </div>
               ))}
             </div>
+            <p className="mt-3 rounded-lg border border-rose/20 bg-rose/[0.05] px-2.5 py-2 text-[10.8px] leading-relaxed text-rose/90">
+              39% pesanan tidak dibayar. Ini bukan masalah konten saja — pesanan bernilai besar (TV, kasur) paling
+              sering batal.
+            </p>
           </Panel>
 
-          <Panel title="Jalur ke Rp 10 juta/bulan" sub="Matematika, bukan motivasi">
+          <Panel title="Jalur ke Rp 10 juta/bulan" sub="Dengan rate efektif nyata, bukan tarif layar">
             <div className="space-y-2">
               {[
-                { l: 'Sekarang', o: '12,5', r: rp(1567180), b: 'w0', t: 'text-mute', cls: 'bg-ink-700' },
-                { l: 'Naik 2×', o: '25', r: rp(3100000), b: 'w3.7', t: 'text-brand', cls: 'bg-brand/60' },
-                { l: 'Target', o: '80', r: rp(10000000), b: 'w6.4', t: 'text-amber', cls: 'bg-amber/60' },
+                { l: 'Sekarang (Des)', v: 74802, note: '28 pesanan', w: 1 },
+                { l: 'Naik 2×', v: 149604, note: '≈ 56 pesanan', w: 2 },
+                { l: 'Naik 5×', v: 374010, note: '≈ 140 pesanan', w: 5 },
+                { l: 'Target', v: 10000000, note: '≈ 3.750 pesanan', w: 100 },
               ].map((x) => (
                 <div key={x.l} className="rounded-lg border border-white/[0.06] px-2.5 py-2">
                   <div className="flex items-baseline justify-between">
-                    <span className={`text-[11.5px] font-semibold ${x.t}`}>{x.l}</span>
-                    <span className="num text-[11.5px] font-bold">{x.r}</span>
+                    <span className="text-[11.3px] font-semibold text-slate-200">{x.l}</span>
+                    <span className={`num text-[11.3px] font-bold ${x.w === 100 ? 'text-rose' : 'text-brand'}`}>
+                      {rp(x.v)}
+                    </span>
                   </div>
-                  <div className="mt-1 flex items-center gap-2">
-                    <div className="h-[4px] flex-1 overflow-hidden rounded-full bg-ink-700">
-                      <div className={`h-full ${x.cls}`} style={{ width: `${x.o === '12,5' ? 16 : x.o === '25' ? 31 : 100}%` }} />
-                    </div>
-                    <span className="num text-[10px] text-mute2">{x.o} order/bln</span>
+                  <div className="mt-1 h-[4px] overflow-hidden rounded-full bg-ink-700">
+                    <div
+                      className={`h-full rounded-full ${x.w === 100 ? 'bg-rose' : 'bg-brand/60'}`}
+                      style={{ width: `${Math.min(100, x.w * 9)}%` }}
+                    />
                   </div>
+                  <div className="mt-0.5 text-[10px] text-mute2">{x.note}</div>
                 </div>
               ))}
             </div>
             <p className="mt-2.5 text-[10.8px] leading-relaxed text-mute2">
-              Butuh +1 order tiap 2,4 hari untuk naik 2×. Untuk Rp 10 jt, perlu aliran kedua atau brand deal
-              dengan komisi lebih tinggi.
+              Target Rp 10 jt/bulan butuh ± 3.750 pesanan lunas di rate efektif sekarang. Itu sebabnya menaikkan rate
+              (pilih produk berkomisi tinggi) lebih masuk akal daripada hanya menambah video.
             </p>
           </Panel>
 
-          <Panel title="Koreksi angka" sub="Transparansi">
-            <div className="space-y-2 text-[11px] leading-relaxed">
-              <div className="flex items-start gap-2">
-                <span className="text-rose">✕</span>
-                <div>
-                  <span className="font-semibold text-rose">Rp 323 jt/bulan</span> — ekstrapolasi saya dari 1 hari terbaik.
-                  <span className="text-mute2"> Salah, terlalu tinggi ±14×.</span>
+          <Panel title="Koreksi angka lama" sub="Supaya tidak dipakai lagi" pad={false}>
+            <div className="divide-y divide-white/[0.06] px-3.5 text-[10.8px] leading-relaxed">
+              {[
+                { x: 'Rp 1.567.180 reward 30 hari', y: 'deret karangan; nyata Rp 114.477 (12 Nov–12 Des)' },
+                { x: 'Rp 452.000 event 8 Des', y: 'tidak ada di ekspor; 8 Des komisi Rp 0' },
+                { x: 'Rp 323 jt/bulan', y: 'ekstrapolasi dari 1 hari; salah ± 4.300×' },
+                { x: '12,5 order/bulan', y: 'nyata 148 pesanan dalam 88 hari' },
+                { x: 'Komisi 7%', y: 'nyata 0,82% dari GMV' },
+                { x: 'Rp 22,4 jt GMV/bulan', y: 'nyata Rp 34,3 jt/bulan (Sep–Des)' },
+              ].map((k) => (
+                <div key={k.x} className="flex items-start gap-2 py-1.5">
+                  <span className="shrink-0 text-rose">✕</span>
+                  <div>
+                    <span className="font-semibold text-rose line-through decoration-rose/40">{k.x}</span>
+                    <div className="text-mute2">{k.y}</div>
+                  </div>
                 </div>
-              </div>
-              <div className="flex items-start gap-2">
-                <span className="text-brand">✓</span>
-                <div>
-                  <span className="font-semibold text-brand">Rp 1,57 jt/bulan</span> — dari Analitik Reward 30 hari.
-                  <span className="text-mute2"> Angka nyata.</span>
-                </div>
-              </div>
-              <div className="flex items-start gap-2">
-                <span className="text-amber">≈</span>
-                <div>
-                  <span className="font-semibold text-amber">Rp 22,4 jt GMV/bulan</span> — turunan (proxy komisi 7%).
-                  <span className="text-mute2"> Perlu verifikasi.</span>
-                </div>
-              </div>
+              ))}
             </div>
           </Panel>
         </div>
       </div>
 
-      <div className="grid gap-4 md:grid-cols-3">
-        <Panel title="Apa yang berubah kalau..." sub="Simulasi cepat">
-          <div className="space-y-2 text-[11.3px] leading-relaxed">
-            <div className="rounded-lg border border-brand/15 bg-brand/[0.05] p-2.5">
-              <div className="font-semibold text-brand">+10 konten TV / bulan</div>
-              <p className="mt-0.5 text-mute">
-                Kalau 1 dari 10 menghasilkan order Rp 5,2 jt (komisi 5,5%) → +Rp 28,6 rb × 1 = tambahan kecil per order,
-                tapi nilai ordernya besar.
-              </p>
-            </div>
-            <div className="rounded-lg border border-violet/15 bg-violet/[0.05] p-2.5">
-              <div className="font-semibold text-violet">Brand deal langsung 15%</div>
-              <p className="mt-0.5 text-mute">
-                1 unit TV Rp 5,2 jt × 15% = Rp 780 rb — 2,7× lebih besar dari komisi affiliate 5,5%.
-              </p>
-            </div>
-          </div>
-        </Panel>
-
-        <Panel title="Yang tidak bisa dijawab" sub="Keterbatasan data — jujur">
-          <ul className="space-y-1.5 text-[11.3px] leading-relaxed text-mute">
-            <li>· Komisi per order individual</li>
-            <li>· Penjualan non-affiliate</li>
-            <li>· Sumber trafik &amp; retensi</li>
-            <li>· Belanja iklan pesaing</li>
-            <li>· Data toko sendiri (Seller)</li>
-          </ul>
-          <p className="mt-2 text-[10.5px] leading-relaxed text-mute2">
-            Semua yang tidak ada di dashboard TikTok Affiliate tidak akan muncul di aplikasi ini sebagai fakta.
-          </p>
-        </Panel>
-
-        <Panel title="Prioritas berikutnya" sub="Urut dampak">
-          <ol className="space-y-2 text-[11.3px] leading-relaxed">
-            {[
-              'Buka aliran kedua (LIVE) — risiko terbesar saat ini',
-              'Realokasi slot mesin cuci → TV',
-              'Uji 3 produk baru dari riset (bukan 17)',
-              'Verifikasi komisi riil tiap produk di app',
-            ].map((t, i) => (
-              <li key={t} className="flex gap-2">
-                <span className="num grid h-4 w-4 shrink-0 place-items-center rounded bg-brand/12 text-[9.5px] font-bold text-brand">
-                  {i + 1}
-                </span>
-                <span className="text-mute">{t}</span>
-              </li>
-            ))}
-          </ol>
-        </Panel>
-      </div>
-
-      <p className="text-[10.5px] text-mute2">
-        Angka order/bulan ({orderPerBulan}) adalah turunan dari AOV Rp 1,8 jt &amp; proxy komisi {pct(komisiPct * 100)} — indikatif, bukan laporan resmi.
+      <p className="text-[10.5px] leading-relaxed text-mute2">
+        Semua angka di halaman ini berasal dari kolom GMV, Total penghasilan akhir, Status penyelesaian pembayaran, dan
+        Tanggal pesanan pada ekspor 148 pesanan. Kolom yang tidak ada di ekspor (tayangan, biaya iklan, komisi per
+        pesanan) tidak ditampilkan sebagai fakta. Rincian per produk ada di halaman <b>Data Riil</b>.
       </p>
     </div>
   )

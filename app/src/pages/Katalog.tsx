@@ -3,6 +3,7 @@ import { katalog, katalogUrutKomisi, statistikKatalog, temuanKatalog } from '../
 import { kandidat } from '../data/kandidat'
 import { promptUntuk } from '../data/prompts'
 import { nf, rp, rpShort } from '../lib/format'
+import { cocokkanProdukRiil, linkCari, linkProduk, linkToko } from '../data/tiktokRiil'
 import { Alert, Badge, Bar, Panel, Td, Th } from '../components/ui'
 
 type Urut = 'komisi' | 'nominal' | 'harga'
@@ -11,6 +12,24 @@ export default function Katalog() {
   const [urut, setUrut] = useState<Urut>('komisi')
   const [cari, setCari] = useState('')
   const [hanyaBukti, setHanyaBukti] = useState(false)
+  // link afiliasi milik pengguna, disimpan lokal. Kalau diisi, link inilah yang
+  // dibuka — lebih akurat daripada link pencarian.
+  const [linkAf, setLinkAf] = useState<Record<string, string>>(() => {
+    try {
+      return JSON.parse(localStorage.getItem('kontenops.linkaf.v1') ?? '{}') as Record<string, string>
+    } catch {
+      return {}
+    }
+  })
+  const simpanLink = (no: number, v: string) => {
+    const baru = { ...linkAf, [String(no)]: v.trim() }
+    setLinkAf(baru)
+    try {
+      localStorage.setItem('kontenops.linkaf.v1', JSON.stringify(baru))
+    } catch {
+      /* kuota penuh — abaikan, link tetap dipakai di sesi ini */
+    }
+  }
   const s = statistikKatalog()
 
   const baris = useMemo(() => {
@@ -107,7 +126,7 @@ export default function Katalog() {
             </button>
           </div>
           <div className="scroll-x">
-            <table className="w-full min-w-[600px]">
+            <table className="w-full min-w-[820px]">
               <thead>
                 <tr>
                   <Th>Produk</Th>
@@ -115,6 +134,7 @@ export default function Katalog() {
                   <Th right>Komisi</Th>
                   <Th right>Tarif</Th>
                   <Th>Bukti</Th>
+                  <Th>Link produk</Th>
                 </tr>
               </thead>
               <tbody>
@@ -162,6 +182,51 @@ export default function Katalog() {
                       ) : (
                         <span className="text-[10px] text-mute2">belum</span>
                       )}
+                    </Td>
+                    <Td>
+                      {(() => {
+                        const riil = cocokkanProdukRiil(k.nama, k.brand)
+                        const manual = linkAf[String(k.no)]
+                        const tujuan = manual || (riil ? linkProduk(riil) : linkCari(`${k.nama} ${k.brand}`))
+                        return (
+                          <div className="flex min-w-[150px] flex-col gap-1">
+                            <div className="flex items-center gap-1.5">
+                              <a
+                                href={tujuan}
+                                target="_blank"
+                                rel="noreferrer"
+                                className={`inline-flex items-center gap-1 rounded-md border px-1.5 py-0.5 text-[9.5px] font-semibold transition ${
+                                  manual
+                                    ? 'border-brand/35 bg-brand/[0.09] text-brand'
+                                    : 'border-white/10 text-brand-2 hover:border-brand/30 hover:text-brand'
+                                }`}
+                                title={manual ? 'Link afiliasi Anda' : 'Buka pencarian produk di TikTok'}
+                              >
+                                {manual ? 'link afiliasi ↗' : 'buka produk ↗'}
+                              </a>
+                              {riil && (
+                                <a
+                                  href={linkToko(riil)}
+                                  target="_blank"
+                                  rel="noreferrer"
+                                  className="text-[9.5px] text-mute2 underline decoration-dotted underline-offset-2 hover:text-slate-200"
+                                  title="Cari toko ini di TikTok"
+                                >
+                                  toko
+                                </a>
+                              )}
+                            </div>
+                            <input
+                              className="input !px-1.5 !py-0.5 !text-[9.5px]"
+                              placeholder="tempel link afiliasi…"
+                              defaultValue={manual ?? ''}
+                              onBlur={(e) => {
+                                if (e.target.value.trim() !== (manual ?? '')) simpanLink(k.no, e.target.value)
+                              }}
+                            />
+                          </div>
+                        )
+                      })()}
                     </Td>
                   </tr>
                 ))}

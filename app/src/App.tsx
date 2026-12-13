@@ -25,12 +25,14 @@ import InputData from './pages/InputData'
 import Konten from './pages/Konten'
 import Katalog from './pages/Katalog'
 import Jadwal from './pages/Jadwal'
+import DataRiil from './pages/DataRiil'
 
-type Page = 'ringkasan' | 'pendapatan' | 'riset' | 'katalog' | 'studio' | 'jadwal' | 'input' | 'konten'
+type Page = 'ringkasan' | 'pendapatan' | 'riil' | 'riset' | 'katalog' | 'studio' | 'jadwal' | 'input' | 'konten'
 
 const nav: { id: Page; label: string; icon: string; badge?: string }[] = [
   { id: 'ringkasan', label: 'Ringkasan', icon: 'grid' },
   { id: 'pendapatan', label: 'Pendapatan', icon: 'wallet' },
+  { id: 'riil', label: 'Data Riil', icon: 'chart', badge: '148 order' },
   { id: 'riset', label: 'Riset Produk', icon: 'search', badge: `${peluangBerskor2.filter((p) => p.tier === 'inti').length} inti` },
   { id: 'katalog', label: 'Katalog & Tarif', icon: 'tag', badge: `${katalog.length}` },
   { id: 'studio', label: 'Studio Video', icon: 'film', badge: `${promptVideo.length}` },
@@ -83,6 +85,11 @@ const icons: Record<string, JSX.Element> = {
     <>
       <path d="M20.6 12.6 12.9 20.3a2 2 0 0 1-2.8 0l-6.4-6.4a2 2 0 0 1-.6-1.5l.3-6.1a2 2 0 0 1 1.9-1.9l6.1-.3a2 2 0 0 1 1.5.6l6.4 6.4a2 2 0 0 1 .3 2.1z" />
       <path d="M8.5 8.5h.01" />
+    </>
+  ),
+  chart: (
+    <>
+      <path d="M4 20V10M10 20V4M16 20v-7M22 20H2" />
     </>
   ),
   calendar: (
@@ -247,6 +254,7 @@ export default function App() {
         <main className="px-4 py-5 lg:px-6 lg:py-6">
           {page === 'ringkasan' && <Ringkasan onGo={go} onStudio={bukaStudio} />}
           {page === 'pendapatan' && <Pendapatan />}
+          {page === 'riil' && <DataRiil />}
           {page === 'riset' && <RisetProduk onStudio={bukaStudio} />}
           {page === 'katalog' && <Katalog />}
           {page === 'studio' && <StudioVideo focusSku={focusSku} />}
