@@ -3,7 +3,7 @@ import { katalog, katalogUrutKomisi, statistikKatalog, temuanKatalog } from '../
 import { kandidat } from '../data/kandidat'
 import { promptUntuk } from '../data/prompts'
 import { nf, rp, rpShort } from '../lib/format'
-import { cocokkanProdukRiil, linkCari, linkProduk, linkToko } from '../data/tiktokRiil'
+import { linkCari, linkProduk, produkRiilUntukKatalog } from '../data/tiktokRiil'
 import { Alert, Badge, Bar, Panel, Td, Th } from '../components/ui'
 
 type Urut = 'komisi' | 'nominal' | 'harga'
@@ -133,7 +133,7 @@ export default function Katalog() {
                   <Th right>Harga</Th>
                   <Th right>Komisi</Th>
                   <Th right>Tarif</Th>
-                  <Th>Bukti</Th>
+                  <Th>Bukti riil</Th>
                   <Th>Link produk</Th>
                 </tr>
               </thead>
@@ -174,18 +174,37 @@ export default function Katalog() {
                       </span>
                     </Td>
                     <Td>
-                      {k.kandidat ? (
-                        <div className="flex items-center gap-1">
-                          <Badge tone="ok">konten</Badge>
-                          {promptUntuk(k.kandidat).length > 0 && <span className="text-[9.5px] text-mute2">prompt ✓</span>}
-                        </div>
-                      ) : (
-                        <span className="text-[10px] text-mute2">belum</span>
-                      )}
+                      {(() => {
+                        const riil = produkRiilUntukKatalog(k.no)
+                        if (riil && riil.komisi > 0) {
+                          return (
+                            <div>
+                              <Badge tone="ok">pernah cair</Badge>
+                              <div className="num mt-0.5 text-[9.5px] text-brand">{rp(riil.komisi)}</div>
+                            </div>
+                          )
+                        }
+                        if (riil) {
+                          return (
+                            <div>
+                              <Badge tone="warn">0 komisi</Badge>
+                              <div className="num mt-0.5 text-[9.5px] text-mute2">
+                                GMV {rpShort(riil.gmv)}
+                              </div>
+                            </div>
+                          )
+                        }
+                        return (
+                          <div className="flex items-center gap-1">
+                            <span className="text-[10px] text-mute2">belum</span>
+                            {k.kandidat && <Badge tone="mute">ada prompt</Badge>}
+                          </div>
+                        )
+                      })()}
                     </Td>
                     <Td>
                       {(() => {
-                        const riil = cocokkanProdukRiil(k.nama, k.brand)
+                        const riil = produkRiilUntukKatalog(k.no)
                         const manual = linkAf[String(k.no)]
                         const tujuan = manual || (riil ? linkProduk(riil) : linkCari(`${k.nama} ${k.brand}`))
                         return (
@@ -206,13 +225,13 @@ export default function Katalog() {
                               </a>
                               {riil && (
                                 <a
-                                  href={linkToko(riil)}
+                                  href={linkProduk(riil)}
                                   target="_blank"
                                   rel="noreferrer"
                                   className="text-[9.5px] text-mute2 underline decoration-dotted underline-offset-2 hover:text-slate-200"
-                                  title="Cari toko ini di TikTok"
+                                  title={`Cari produk riil yang cocok: ${riil.nama}`}
                                 >
-                                  toko
+                                  produk riil
                                 </a>
                               )}
                             </div>

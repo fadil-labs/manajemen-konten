@@ -4,6 +4,7 @@ import { Alert, Badge, Bar, Kpi, Panel, Sparkline, Td, Th } from '../components/
 import {
   dashboardPekan,
   efisiensiKonten,
+  gmvPerSeratus,
   produkRiil,
   ringkasRiil,
   temuanRiil,
@@ -161,7 +162,7 @@ export default function Ringkasan({
           </Panel>
 
           <Panel
-            title="Komisi cair per hari — 30 hari"
+            title="Komisi cair per hari — 31 hari"
             sub={`Hanya ${hariBerbayar} dari ${kurva.length} hari ada komisi masuk. Selebihnya Rp 0.`}
             right={<Badge tone="warn">bukan aliran stabil</Badge>}
           >
@@ -187,7 +188,7 @@ export default function Ringkasan({
 
           <Panel
             title="Yang paling efisien, bukan yang paling ramai"
-            sub="GMV per 1.000 tayangan — dihitung dari video yang tayangannya terbaca di dashboard"
+            sub="GMV per 100 tayangan — video di bawah 200 views terlalu kecil untuk dibandingkan"
             pad={false}
           >
             <div className="divide-y divide-white/[0.05]">
@@ -205,14 +206,14 @@ export default function Ringkasan({
                     </div>
                     <div className="num text-right text-[12px] font-bold text-brand">{rpShort(k.gmv)}</div>
                     <div className="num w-[86px] shrink-0 text-right text-[10.5px] text-brand-2">
-                      {rpShort(k.gmvPer1k)}/1K
+                      {rpShort(gmvPerSeratus(k))}/100
                     </div>
                   </div>
                 ))}
             </div>
             <div className="border-t border-white/[0.06] px-4 py-2.5 text-[11px] leading-relaxed text-mute2">
-              Video “TV 32 inch Samsung” hanya 27 tayangan tapi menghasilkan Rp 2,3 jt. Rata-rata akun:{' '}
-              <b>{videoPerPenjualan.toFixed(1)} video untuk 1 penjualan</b>.
+              Angka per-100 tetap besar pada video 22–78 tayangan karena <b>satu pembeli</b>, bukan karena efisiensi.
+              Yang bisa dipercaya: <b>{videoPerPenjualan.toFixed(1)} video untuk 1 penjualan</b> di 151 video terakhir.
             </div>
           </Panel>
 

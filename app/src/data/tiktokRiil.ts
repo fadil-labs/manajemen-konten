@@ -487,7 +487,7 @@ export const temuanRiil: { judul: string; isi: string; nada: 'ok' | 'warn' | 'ba
     nada: 'ok',
   },
   {
-    judul: 'Viewing turun 55%, GMV turun 41% — bukan berhenti',
+    judul: 'Tayangan turun, GMV naik 282%',
     isi:
       '6–12 Des: 151 video, 68,2K tayangan, 23 unit → 6,6 video per penjualan. Dibanding pekan ' +
       'sebelumnya GMV +282% walau tayangan −23%. Artinya yang bekerja bukan jumlah video, tapi ' +
@@ -584,32 +584,44 @@ export const videoPerPenjualan = (() => {
 // ------------------------------------------------------- pencocokan ke katalog
 
 /**
- * Menghubungkan baris Katalog (hasil screenshot "Produk show") ke produk riil
- * (yang sudah menghasilkan pesanan). Pencocokan lewat irisan kata kunci —
- * sengaja konservatif: lebih baik tidak ketemu daripada salah tempel link.
+ * Pemetaan EKSPLISIT baris Katalog (20 produk "Produk show") ke produk riil
+ * (19 produk yang pernah menghasilkan pesanan).
+ *
+ * Kenapa eksplisit, bukan pencocokan kata kunci: percobaan pertama memakai
+ * irisan kata dan hasilnya salah pasang — DOOMIS Sofa tertaut ke Popsofa,
+ * PANDAGOMA mesin cuci tertaut ke Samsung hanya karena sama-sama "mesin cuci".
+ * Tautan salah lebih buruk daripada tidak ada tautan, jadi tabel ini ditulis
+ * tangan dan hanya berisi pasangan yang benar-benar produk yang sama.
+ *
+ * `null` = tidak ada padanan riil. Baris itu tetap mendapat tombol "buka
+ * produk" berupa pencarian nama+brand (selalu hidup), tanpa klaim apa pun.
  */
-export function cocokkanProdukRiil(namaKatalog: string, brandKatalog: string): ProdukRiil | undefined {
-  const teks = `${namaKatalog} ${brandKatalog}`.toLowerCase()
-  const kataKunci: [string, string[]][] = [
-    ['kasur', ['kasur', 'matras', 'spring bed', 'busa']],
-    ['sofa', ['sofa', 'kursi tamu']],
-    ['tv', ['tv ', 'televisi', 'smart tv', 'google tv', 'led tv']],
-    ['dapur', ['blender', 'rice cooker', 'kompor', 'mixer', 'sink', 'dish rack', 'rak piring']],
-    ['pendingin', ['humidifier', 'dehumidifier']],
-    ['mesin-cuci', ['mesin cuci', 'washing']],
-    ['elektronik', ['vacuum', 'bracket', 'standing tv', 'lemari', 'rak', 'lampu', 'meja', 'kursi']],
-  ]
-  for (const [kategori, kata] of kataKunci) {
-    if (!kata.some((k) => teks.includes(k))) continue
-    const kandidat = produkRiil.filter((p) => p.kategori === kategori)
-    if (kandidat.length === 0) continue
-    // pilih yang namanya paling banyak beririsan kata
-    const skor = (p: ProdukRiil) =>
-      p.nama
-        .toLowerCase()
-        .split(/[^a-z0-9]+/)
-        .filter((w) => w.length > 3 && teks.includes(w)).length
-    return [...kandidat].sort((a, b) => skor(b) - skor(a) || b.gmv - a.gmv)[0]
-  }
-  return undefined
+export const petaKatalog: Record<number, string | null> = {
+  1: '1730782494042850622', // PACHE Bracket Standing TV → PACPIE Bracket
+  2: null, // DOOMIS Sofa — belum pernah ada pesanan
+  3: null, // Lemari Besi Pandora
+  4: null, // iDCal Novila IceMint
+  5: null, // NAIBA Dish Rack
+  6: null, // ANTBOOK Lemari Tas
+  7: null, // Okayama Blender (beda merek dari HAN RIVER)
+  8: null, // GTGaming Meja Komputer
+  9: null, // iDCal D40 20 cm
+  10: null, // Mosswood Cool C1
+  11: null, // iDCal D40 + bantal
+  12: null, // Meja Makan Rotan
+  13: null, // SANKEN SW-9000
+  14: null, // VeloMax Kursi
+  15: null, // Calic Lemari LUNA
+  16: '1729605464120986582', // Inoac D23 180×200 → Inoac D23 EON 180×200×30
+  17: null, // INoac D23 "Density 23" tanpa ukuran — varian tidak pasti, jangan ditautkan
+  18: null, // PANDAGOMA mesin cuci mini
+  19: null, // Xiaomi Dehumidifier (belum pernah terjual)
+  20: null, // Ecohome Stand Mixer
+}
+
+/** cari produk riil untuk satu baris katalog, hanya lewat pemetaan eksplisit */
+export function produkRiilUntukKatalog(no: number): ProdukRiil | undefined {
+  const pid = petaKatalog[no]
+  if (!pid) return undefined
+  return produkRiil.find((p) => p.pid === pid)
 }
